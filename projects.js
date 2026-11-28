@@ -1,13 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════
-   PROJECTS DATA — the single source of truth for the Projects section.
+   PROJECTS DATA: the single source of truth for the Projects section.
    ────────────────────────────────────────────────────────────────────
    Each record drives: the card, the filter counts, the case-file modal
-   (Overview / Architecture / Stack / Concept Demo / Timeline) and the
-   terminal `projects` command.
+   (Overview / Architecture / Stack / Concept Demo / Live Demo /
+   Timeline).
 
    UPDATING ZIP-ARCHIVED PROJECTS
-   Finance App, Incubator Monitoring App and the Facial Recognition
-   Visitor System are currently stored as .zip archives in
+   The Incubator Monitoring App and the Facial Recognition Visitor
+   System are currently stored as .zip archives in
    C:\Personal_Projects, and their live source lives in another
    directory. Their records carry `source.updatePending: true`, which
    shows a "Source archived · update pending" tag on the card.
@@ -21,9 +21,11 @@
      category   'academic' | 'casual' | 'longterm'
      status     'Completed' | 'In Progress' | 'Prototype' | 'In Design'
      glyph      1–2 characters shown in the card's moon emblem
-     flow       architecture diagram — nodes are placed in columns by `col`
+     flow       architecture diagram; nodes are placed in columns by `col`
      langs      approximate language mix in percent (sums to ~100)
      widget     key of the bespoke concept demo in viz.js
+     media      optional { video, shots[] } of real recordings: adds the
+                Live Demo tab (files live in static/media/<id>/)
    ════════════════════════════════════════════════════════════════════ */
 window.PROJECTS = [
 
@@ -44,7 +46,7 @@ window.PROJECTS = [
     'Chatbot "Red": 6-turn memory, 10 msgs/min limit, 3 suggested replies, 65 s offline mode on quota errors',
     'Kiosk mode: 8 s carousel, 2-minute screensaver, thumb-sized bottom nav, shortcut lockdown',
     'Security: login rate limiting, CSRF, HTML sanitising, audit log and password-reset tokens',
-    'Deployed with Docker Compose — PostgreSQL 16 behind a Cloudflare Tunnel'
+    'Deployed with Docker Compose: PostgreSQL 16 behind a Cloudflare Tunnel'
   ],
   stack: {
     'Backend':  ['Python', 'Flask 3', 'SQLAlchemy 2', 'Flask-SocketIO', 'Flask-Login', 'eventlet', 'gunicorn'],
@@ -62,10 +64,10 @@ window.PROJECTS = [
   ],
   flow: {
     nodes: [
-      { id: 'admin', label: 'Admin Panel', col: 0, detail: '21 Jinja templates — announcements, tournaments, events, users, logs.' },
+      { id: 'admin', label: 'Admin Panel', col: 0, detail: '21 Jinja templates: announcements, tournaments, events, users, logs.' },
       { id: 'kiosk', label: 'Kiosk Tablet', col: 0, detail: 'Touch carousel, brackets, chatbot, screensaver and lockdown.' },
-      { id: 'flask', label: 'Flask Routes', col: 1, detail: 'admin.py, kiosk.py and a JSON API — rate limited and CSRF protected.' },
-      { id: 'ai', label: 'AI Service', col: 2, detail: 'Gemini 2.0 Flash for categorising, seeding and chat — keyword fallback when offline.' },
+      { id: 'flask', label: 'Flask Routes', col: 1, detail: 'admin.py, kiosk.py and a JSON API, rate limited and CSRF protected.' },
+      { id: 'ai', label: 'AI Service', col: 2, detail: 'Gemini 2.0 Flash for categorising, seeding and chat, with a keyword fallback when offline.' },
       { id: 'bracket', label: 'Bracket Engine', col: 2, detail: 'Single / double elimination and round-robin with auto-advance.' },
       { id: 'db', label: 'PostgreSQL', col: 3, detail: '12 models, including Tournament, Match, ChatLog and ActivityLog.' },
       { id: 'ws', label: 'Socket.IO Push', col: 3, detail: 'Broadcasts announcement_update / tournament_update to every kiosk.' }
@@ -73,7 +75,7 @@ window.PROJECTS = [
     edges: [['admin','flask'],['kiosk','flask'],['flask','ai'],['flask','bracket'],['ai','db'],['bracket','db'],['db','ws'],['ws','kiosk']]
   },
   timeline: [
-    { date: 'Mar 2026', label: 'Project start — data models and admin panel' },
+    { date: 'Mar 2026', label: 'Project start: data models and admin panel' },
     { date: 'Apr 2026', label: 'Bracket engine and kiosk UI' },
     { date: 'May 2026', label: 'Gemini chatbot "Red" and AI automations' },
     { date: 'Jul 2026', label: 'Dockerised and deployed through a Cloudflare Tunnel' }
@@ -118,7 +120,7 @@ window.PROJECTS = [
     nodes: [
       { id: 'cam', label: 'Gate Camera', col: 0, detail: 'Browser canvas streams frames for live alignment feedback.' },
       { id: 'detect', label: 'RetinaFace', col: 1, detail: 'Face detection at 0.65 confidence, plus 7 fallback preprocessing passes.' },
-      { id: 'live', label: 'MiniFASNet', col: 1, detail: 'Liveness score — anything below 0.5 is rejected as a spoof.' },
+      { id: 'live', label: 'MiniFASNet', col: 1, detail: 'Liveness score: anything below 0.5 is rejected as a spoof.' },
       { id: 'embed', label: 'Facenet512', col: 2, detail: 'Produces a normalised 512-dimension face embedding.' },
       { id: 'faiss', label: 'FAISS Index', col: 2, detail: 'Top-5 cosine search; ≥ 0.85 counts as a returning visitor.' },
       { id: 'db', label: 'PostgreSQL', col: 3, detail: 'visitors, users, office_notifications, fcm_tokens.' },
@@ -143,8 +145,8 @@ window.PROJECTS = [
   category: 'academic',
   status: 'Completed',
   glyph: 'DL',
-  pitch: 'Upload a spreadsheet and get a finished audit-grade report — a dual-mode offline analytics platform for businesses and Philippine government offices.',
-  overview: 'A technopreneurship capstone (codename "Sentrix") that automates the path from a raw CSV, Excel or JSON upload to a PDF or HTML report. A schema detector maps columns by fuzzy-matching more than 200 known name variants, a cleaner scores data quality from 0 to 100, and a mode router sends the data to the right engines. Business mode covers sales, forecasting, segmentation, inventory, HR and anomalies. Government mode covers procurement red flags aligned with Commission on Audit practice — Benford\'s Law, split-transaction detection and vendor concentration — plus budget utilisation and ledger audits. Every upload is SHA-256 hashed for the audit trail.',
+  pitch: 'Upload a spreadsheet and get a finished audit-grade report: a dual-mode offline analytics platform for businesses and Philippine government offices.',
+  overview: 'A technopreneurship capstone (codename "Sentrix") that automates the path from a raw CSV, Excel or JSON upload to a PDF or HTML report. A schema detector maps columns by fuzzy-matching more than 200 known name variants, a cleaner scores data quality from 0 to 100, and a mode router sends the data to the right engines. Business mode covers sales, forecasting, segmentation, inventory, HR and anomalies. Government mode covers procurement red flags aligned with Commission on Audit practice (Benford\'s Law, split-transaction detection and vendor concentration), plus budget utilisation and ledger audits. Every upload is SHA-256 hashed for the audit trail.',
   features: [
     'Schema intelligence: fuzzy matching of 200+ column-name variants',
     'Data-quality score with imputation, deduplication and outlier tagging',
@@ -169,7 +171,7 @@ window.PROJECTS = [
   ],
   flow: {
     nodes: [
-      { id: 'up', label: 'Upload', col: 0, detail: 'CSV, XLSX or JSON — hashed with SHA-256 for the audit trail.' },
+      { id: 'up', label: 'Upload', col: 0, detail: 'CSV, XLSX or JSON, hashed with SHA-256 for the audit trail.' },
       { id: 'schema', label: 'Schema Detector', col: 1, detail: 'Fuzzy-maps columns onto canonical dimensions.' },
       { id: 'clean', label: 'Data Cleaner', col: 1, detail: 'Imputation, dedupe, date normalisation, quality score 0–100.' },
       { id: 'router', label: 'Mode Router', col: 2, detail: 'Business or Government mode, chosen once at onboarding.' },
@@ -196,7 +198,7 @@ window.PROJECTS = [
   status: 'Prototype',
   glyph: 'In',
   pitch: 'A solar-ready smart egg incubator: ESP32 firmware streams live chamber data to a Flutter farmer app, backed by a physics-based simulator.',
-  overview: 'IncuWatch automates the 21-day chicken incubation cycle for off-grid farmers. An ESP32 reads a DHT22 temperature and humidity sensor every 2 seconds, drives the heater, lamp and fan with hysteresis control, and turns the eggs with two mirrored servos. It moves through four stages automatically — Pre-Heat, Setter, Hatcher (lockdown) and Complete — and the app reminds the farmer of each milestone. A Flask-SocketIO simulator speaks the exact same protocol, so the Flutter app can switch between the simulator and the real hardware just by changing an IP address.',
+  overview: 'IncuWatch automates the 21-day chicken incubation cycle for off-grid farmers. An ESP32 reads a DHT22 temperature and humidity sensor every 2 seconds, drives the heater, lamp and fan with hysteresis control, and turns the eggs with two mirrored servos. It moves through four stages automatically: Pre-Heat, Setter, Hatcher (lockdown) and Complete, and the app reminds the farmer of each milestone. A Flask-SocketIO simulator speaks the exact same protocol, so the Flutter app can switch between the simulator and the real hardware just by changing an IP address.',
   features: [
     'Automatic 4-stage incubation programme over 21 days',
     'Heater, lamp and fan hysteresis control with egg turning every 2 hours',
@@ -247,7 +249,7 @@ window.PROJECTS = [
   category: 'casual',
   status: 'Completed',
   glyph: 'Cd',
-  pitch: 'Cause-and-effect graph learning written from scratch — the PC algorithm and BIC hill-climbing — benchmarked against the causal-learn library.',
+  pitch: 'Cause-and-effect graph learning written from scratch (the PC algorithm and BIC hill-climbing), benchmarked against the causal-learn library.',
   overview: 'CausalLab is a small Python library plus a web demo that learns causal graphs from observational data. The PC algorithm is implemented from scratch: skeleton discovery with Fisher-Z conditional-independence tests, v-structure orientation and Meek\'s rules. A score-based hill-climber searches DAGs using a Gaussian BIC score. Synthetic data comes from random structural causal models, and a benchmark compares both methods with causal-learn on structural Hamming distance, F1 and runtime. In the Flask demo the learned graph is drawn over the true one, with every edge marked correct, reversed, extra or missing.',
   features: [
     'PC algorithm from scratch with separating sets and CI-test counting',
@@ -289,13 +291,13 @@ window.PROJECTS = [
 },
 {
   id: 'gestify',
-  title: 'Gestify — Gesture-Controlled Music Player',
+  title: 'Gestify: Gesture-Controlled Music Player',
   short: 'Gestify',
   category: 'casual',
   status: 'Completed',
   glyph: 'Ge',
-  pitch: 'A desktop music player you control entirely with hand gestures through your webcam — fully offline, with a classifier you train on your own hand.',
-  overview: 'A webcam feed goes through MediaPipe Hands, which finds 21 landmarks on your hand. Static poses are recognised by finger-geometry rules or by a small neural network you train yourself, and swipes are recognised from the hand\'s path across frames. Ten gestures control playback. The design rule: frequent actions get effortless gestures, while rare or irreversible ones need a deliberate hold. A training wizard captures samples in bursts, augments them, trains the classifier and reports cross-validated accuracy. Everything runs locally in a native window — no server, no network.',
+  pitch: 'A desktop music player you control entirely with hand gestures through your webcam, fully offline, with a classifier you train on your own hand.',
+  overview: 'A webcam feed goes through MediaPipe Hands, which finds 21 landmarks on your hand. Static poses are recognised by finger-geometry rules or by a small neural network you train yourself, and swipes are recognised from the hand\'s path across frames. Ten gestures control playback. The design rule: frequent actions get effortless gestures, while rare or irreversible ones need a deliberate hold. A training wizard captures samples in bursts, augments them, trains the classifier and reports cross-validated accuracy. Everything runs locally in a native window, with no server and no network.',
   features: [
     '10 gestures mapped by how often each action is used',
     'Two recognition modes: rule-based geometry or a personal MLP classifier',
@@ -329,7 +331,7 @@ window.PROJECTS = [
     edges: [['cam','mp'],['mp','det'],['det','map'],['map','player'],['map','ui']]
   },
   timeline: [
-    { date: 'Feb 2026', label: 'Built over a weekend — detector, player and trainer' }
+    { date: 'Feb 2026', label: 'Built over a weekend: detector, player and trainer' }
   ],
   source: { type: 'folder', path: 'C:\\Personal_Projects\\Gestify', updatePending: false },
   widget: 'gestures'
@@ -341,8 +343,8 @@ window.PROJECTS = [
   category: 'casual',
   status: 'In Design',
   glyph: 'Li',
-  pitch: 'Chat with your own documents, completely offline — retrieval-augmented generation with Ollama, LlamaIndex and ChromaDB in a native desktop window.',
-  overview: 'A privacy-first desktop app, currently in the design phase. You add PDFs, Word files, text, Markdown and HTML, then ask questions in plain language and get answers with source citations — no cloud and no API keys. Documents are split into 512-token chunks with overlap, embedded locally with all-MiniLM-L6-v2 and stored in a persistent ChromaDB index. A question is embedded the same way, the five most similar chunks are retrieved, and a prompt that only allows answers from those documents goes to a local Ollama model.',
+  pitch: 'Chat with your own documents, completely offline, using retrieval-augmented generation with Ollama, LlamaIndex and ChromaDB in a native desktop window.',
+  overview: 'A privacy-first desktop app, currently in the design phase. You add PDFs, Word files, text, Markdown and HTML, then ask questions in plain language and get answers with source citations, with no cloud and no API keys. Documents are split into 512-token chunks with overlap, embedded locally with all-MiniLM-L6-v2 and stored in a persistent ChromaDB index. A question is embedded the same way, the five most similar chunks are retrieved, and a prompt that only allows answers from those documents goes to a local Ollama model.',
   features: [
     'Multi-format ingestion: PDF, DOCX, TXT, Markdown, HTML',
     'Semantic search over a persistent local vector index',
@@ -367,7 +369,7 @@ window.PROJECTS = [
   flow: {
     nodes: [
       { id: 'docs', label: 'Your Documents', col: 0, detail: 'PDF, DOCX, TXT, MD, HTML.' },
-      { id: 'split', label: 'Chunker', col: 1, detail: 'SentenceSplitter — 512 tokens with 50-token overlap.' },
+      { id: 'split', label: 'Chunker', col: 1, detail: 'SentenceSplitter: 512 tokens with 50-token overlap.' },
       { id: 'emb', label: 'MiniLM Embeddings', col: 2, detail: 'all-MiniLM-L6-v2, 384 dimensions, local.' },
       { id: 'chroma', label: 'ChromaDB', col: 3, detail: 'Persistent vector index with file/page metadata.' },
       { id: 'q', label: 'Your Question', col: 2, detail: 'Embedded the same way, top-5 by cosine similarity.' },
@@ -377,20 +379,20 @@ window.PROJECTS = [
   },
   timeline: [
     { date: 'Feb 2026', label: 'Project overview and 5-phase plan written' },
-    { date: 'Next', label: 'Phase 1 — RAG pipeline in the terminal' }
+    { date: 'Next', label: 'Phase 1: RAG pipeline in the terminal' }
   ],
   source: { type: 'folder', path: 'C:\\Personal_Projects\\Librarian_A.I', updatePending: false },
   widget: 'rag'
 },
 {
   id: 'local-llm',
-  title: 'Local LLM — ARIA Desktop Companion',
+  title: 'Local LLM: ARIA Desktop Companion',
   short: 'Local LLM (ARIA)',
   category: 'casual',
   status: 'Completed',
   glyph: 'Ar',
   pitch: 'An offline AI companion with a Live2D avatar that runs Llama 3.2 locally and reads your PC\'s live health data before every reply.',
-  overview: 'ARIA pairs a local LLM running in Ollama with an animated Live2D Cubism avatar. Before every message, a live system snapshot — CPU, RAM, GPU, disk, network, temperatures, battery and top processes — is injected into the prompt, and recent Windows Event Log errors are added when you mention a crash. The result is a witty, casual assistant that can actually explain what your computer is doing. It greets you once a day by comparing today\'s snapshot with yesterday\'s, and the avatar matches its expression and lip-sync to the reply.',
+  overview: 'ARIA pairs a local LLM running in Ollama with an animated Live2D Cubism avatar. Before every message, a live system snapshot (CPU, RAM, GPU, disk, network, temperatures, battery and top processes) is injected into the prompt, and recent Windows Event Log errors are added when you mention a crash. The result is a witty, casual assistant that can actually explain what your computer is doing. It greets you once a day by comparing today\'s snapshot with yesterday\'s, and the avatar matches its expression and lip-sync to the reply.',
   features: [
     'Local inference: Llama 3.2 3B by default, Mistral 7B as a heavy mode',
     'Live psutil / NVML system data injected into every prompt',
@@ -437,7 +439,7 @@ window.PROJECTS = [
   category: 'casual',
   status: 'In Design',
   glyph: 'Pm',
-  pitch: 'Predict how many cycles a jet engine has left — a live desktop dashboard where a health gauge sinks toward red as sensors drift.',
+  pitch: 'Predict how many cycles a jet engine has left, on a live desktop dashboard where a health gauge sinks toward red as sensors drift.',
   overview: 'A planned offline desktop app built on NASA\'s CMAPSS turbofan dataset. The pipeline computes each engine\'s remaining useful life (capped at 125 cycles), builds rolling-window features from 14 informative sensors, and trains three model families: an Isolation Forest for unusual readings, a classifier for Healthy / Warning / Critical, and XGBoost plus an LSTM for cycles remaining. SHAP explains which sensors drive each prediction. The simulator replays a test engine cycle by cycle and streams predictions to a live dashboard.',
   features: [
     'Live replay of an engine\'s sensor feed at 1×, 2× or 5× speed',
@@ -486,9 +488,9 @@ window.PROJECTS = [
   status: 'In Design',
   glyph: 'Ps',
   pitch: 'A screening layer that flags medical scans which look normal but may carry the earliest signatures of disease.',
-  overview: 'An expert-level medical imaging design, intended as a screening aid rather than a diagnostic tool. Stage one is a convolutional autoencoder trained only on healthy scans — high reconstruction error reveals subtle anomalies. Stage two uses contrastive learning to compare a scan\'s embedding against normal and pre-symptomatic clusters. Stage three is a survival-analysis head that estimates a time-to-diagnosis distribution. The outputs combine into a 0–100 risk score with tiers, an error heatmap and a clinician flag queue, with separate weights for brain MRI, lung CT and chest X-ray.',
+  overview: 'An expert-level medical imaging design, intended as a screening aid rather than a diagnostic tool. Stage one is a convolutional autoencoder trained only on healthy scans, so high reconstruction error reveals subtle anomalies. Stage two uses contrastive learning to compare a scan\'s embedding against normal and pre-symptomatic clusters. Stage three is a survival-analysis head that estimates a time-to-diagnosis distribution. The outputs combine into a 0–100 risk score with tiers, an error heatmap and a clinician flag queue, with separate weights for brain MRI, lung CT and chest X-ray.',
   features: [
-    'Autoencoder trained on healthy scans — reconstruction error as anomaly signal',
+    'Autoencoder trained on healthy scans, using reconstruction error as the anomaly signal',
     'Contrastive embeddings (SimCLR / SupCon) against reference clusters',
     'DeepSurv-style survival head estimating onset windows',
     'Composite 0–100 risk score with Low / Moderate / High / Critical tiers',
@@ -533,7 +535,7 @@ window.PROJECTS = [
   category: 'casual',
   status: 'Prototype',
   glyph: 'Tp',
-  pitch: 'Reads a patient\'s scans over time and projects what a future scan may look like — with explanations and honest uncertainty.',
+  pitch: 'Reads a patient\'s scans over time and projects what a future scan may look like, with explanations and honest uncertainty.',
   overview: 'A clinician uploads three or more dated scans and picks a 30, 60 or 90-day horizon. A five-stage background job (register → CNN → LSTM → decode → Grad-CAM) returns a clearly watermarked synthetic future scan, a heatmap showing what drove the prediction, a progression-velocity score, a risk tier and Monte-Carlo-dropout confidence. The prototype was built "mock-first": the async job system, progress tracking and every screen are real, while each model stage returns fixture data behind a single switch where the PyTorch model will plug in.',
   features: [
     'Async Celery jobs with stage-by-stage progress',
@@ -576,54 +578,6 @@ window.PROJECTS = [
   widget: 'temporal'
 },
 {
-  id: 'finance',
-  title: 'Zenith — Savings Planner (Finance App)',
-  short: 'Finance App',
-  category: 'casual',
-  status: 'In Progress',
-  glyph: 'Ze',
-  pitch: 'A private, offline savings and investment planner whose monthly targets rebalance themselves. No accounts, no ads.',
-  overview: 'A Flutter app for Android. Users create "funds" across ten-plus asset classes — savings, UITF, REIT, stocks, bonds, crypto, precious metals and tokenised uranium — each with an optional target amount and date. The monthly recommendation spreads what is left over the remaining months, so skipping a month raises it and overpaying lowers it. Totals are converted into a base currency (Philippine peso by default) using free exchange-rate feeds with offline caching. It also tracks expenses, transfers and recurring plans, and exports JSON backups and PDF statements.',
-  features: [
-    'Adaptive monthly targets that rebalance after every deposit',
-    'Goal progress capped per fund, so one surplus can\'t hide another shortfall',
-    'Multi-currency, metals, crypto and uranium priced through one rate map',
-    'Free rate feeds with fallbacks and offline cache',
-    'Analytics: diversification, cash flow, assets over time',
-    'JSON backup, PDF statements and a one-time Pro upgrade'
-  ],
-  stack: {
-    'Mobile':   ['Flutter', 'Dart 3', 'provider', 'fl_chart'],
-    'Storage':  ['shared_preferences', 'path_provider'],
-    'Services': ['Exchange-rate APIs', 'CoinGecko', 'Google Play Billing'],
-    'Export':   ['pdf', 'share_plus', 'file_picker']
-  },
-  langs: [['Dart', 100]],
-  metrics: [
-    { label: 'Asset classes', value: '10+' },
-    { label: 'Dart files', value: '38' },
-    { label: 'Tests', value: '34' },
-    { label: 'Lines of code', value: '~9.2k' }
-  ],
-  flow: {
-    nodes: [
-      { id: 'api', label: 'Rate Feeds', col: 0, detail: 'Currency API → mirror → open.er-api, CoinGecko for uranium.' },
-      { id: 'ex', label: 'ExchangeService', col: 1, detail: 'Per-USD rate map with offline cache.' },
-      { id: 'prov', label: 'FundsProvider', col: 2, detail: 'State for funds, expenses, transfers and plans.' },
-      { id: 'store', label: 'Local Storage', col: 2, detail: 'shared_preferences and JSON backups.' },
-      { id: 'an', label: 'Analytics', col: 3, detail: 'Base-currency totals, targets and diversification.' },
-      { id: 'ui', label: 'Flutter Screens', col: 4, detail: 'Plan, Assets, Expenses, Analytics, Settings.' }
-    ],
-    edges: [['api','ex'],['ex','prov'],['store','prov'],['prov','an'],['an','ui']]
-  },
-  timeline: [
-    { date: 'Jun 2026', label: 'Core planner, funds and analytics' },
-    { date: 'Jun 2026', label: 'Pro tier, PDF statements and Play Store listing drafted' }
-  ],
-  source: { type: 'zip', path: 'C:\\Personal_Projects\\Finance_App.zip', updatePending: true },
-  widget: 'savings'
-},
-{
   id: 'system-diagnostic',
   title: 'System Diagnostic',
   short: 'System Diagnostic',
@@ -662,7 +616,7 @@ window.PROJECTS = [
     edges: [['os','sample'],['sample','rules'],['sample','db'],['rules','out'],['db','out']]
   },
   timeline: [
-    { date: 'Aug 2026', label: 'Project folder created — scope defined from ARIA\'s diagnostics layer' },
+    { date: 'Aug 2026', label: 'Project folder created, scope defined from ARIA\'s diagnostics layer' },
     { date: 'Next', label: 'Sampler and alert rules' }
   ],
   source: { type: 'folder', path: 'C:\\Personal_Projects\\System_Diagnostic', updatePending: false },
@@ -670,16 +624,16 @@ window.PROJECTS = [
 },
 {
   id: 'vault',
-  title: 'Vault — Ouroboros Second Brain',
+  title: 'Vault: Ouroboros Second Brain',
   short: 'Vault',
   category: 'casual',
   status: 'Ongoing',
   glyph: 'Va',
   progress: 80,
-  pitch: 'An Obsidian-style second brain over plain Markdown files it never converts — with the Ouroboros, a 3D serpent of your notes where the tail is the oldest thought and the head the newest.',
+  pitch: 'An Obsidian-style second brain over plain Markdown files it never converts, plus the Ouroboros, a 3D serpent of your notes where the tail is the oldest thought and the head the newest.',
   overview: 'Vault opens an ordinary folder of Markdown notes and treats it the way Obsidian does: the files stay exactly as they are, and the app\'s own data lives in a hidden .vault folder beside them. On top of that folder it builds a link index, a search index and a timeline of when each note first appeared. The Flutter workspace gives you tabs, a file tree, search, bookmarks, tags, backlinks, an outline and properties, plus an editor with live highlighting and [[ autocomplete. Its signature is the Ouroboros: every note becomes a gem on a serpent eating its own tail, ordered from oldest to newest and coloured by project, with a time scrubber that replays how the vault grew. A newer web edition (v2) makes the serpent the whole interface, infers links between notes that never mention each other, and watches the folder live.',
   features: [
-    'Wikilinks with headings, aliases and paths — renaming or moving a note rewrites every link to it',
+    'Wikilinks with headings, aliases and paths; renaming or moving a note rewrites every link to it',
     'Backlinks with unlinked mentions and a one-click "Link" action',
     'Search operators: "phrase", -exclude, tag:, path:, file:, line:',
     'Editor with live Markdown highlighting, [[ and #tag autocomplete, list continuation',
@@ -706,7 +660,7 @@ window.PROJECTS = [
   flow: {
     nodes: [
       { id: 'md', label: 'Markdown Folder', col: 0, detail: 'Plain .md files, untouched; app data lives in a hidden .vault folder.' },
-      { id: 'repo', label: 'VaultRepository', col: 1, detail: 'Reads, writes and lists notes — disk on desktop, a snapshot on the web.' },
+      { id: 'repo', label: 'VaultRepository', col: 1, detail: 'Reads, writes and lists notes: from disk on desktop, from a snapshot on the web.' },
       { id: 'idx', label: 'Core Indexes', col: 2, detail: 'Link index, search index, note metadata, timeline and the link rewriter.' },
       { id: 'ctl', label: 'Controllers', col: 3, detail: 'VaultController (files, settings) and WorkspaceController (tabs, panes, history).' },
       { id: 'ui', label: 'Workspace UI', col: 4, detail: 'Editor, reading view, 11 panes, palette and quick switcher.' },
@@ -718,7 +672,7 @@ window.PROJECTS = [
   timeline: [
     { date: '23 Nov 2026', label: 'Flutter scaffold, core indexes, link rewriting and tests' },
     { date: '24 Nov 2026', label: 'Web preview and the Ouroboros graph' },
-    { date: '24 Nov 2026', label: 'Web edition v2 — serpent-first interface with live sync' },
+    { date: '24 Nov 2026', label: 'Web edition v2: serpent-first interface with live sync' },
     { date: 'Next', label: 'Windows WebView2 graph host and native packaging' }
   ],
   roadmap: [
@@ -741,13 +695,13 @@ window.PROJECTS = [
   status: 'In Progress',
   glyph: 'Dd',
   progress: 72,
-  pitch: '"A little place for every kind of day." A private companion app — end-to-end encrypted, offline-first, running as a PWA plus Android and Windows apps, in English and Simplified Chinese.',
-  overview: 'Dear Day gathers a set of quiet "places" in one app: a 3D comfort room, a scrapbook with an instant-film camera, a 3D observatory of the real night sky, a garden where nothing wilts, a make-up practice studio with paintable 3D heads, a journal, an offline map, a study corner and mini-games. Its product rules are strict and enforced by tests — no streaks, no guilt messages, no tracking or analytics. Records live first on the device in IndexedDB and sync through a Flask and PostgreSQL server with end-to-end encryption, so the server only ever holds ciphertext. The Android and Windows apps carry the same PWA inside a Flutter shell.',
+  pitch: '"A little place for every kind of day." A private companion app: end-to-end encrypted, offline-first, running as a PWA plus Android and Windows apps, in English and Simplified Chinese.',
+  overview: 'Dear Day gathers a set of quiet "places" in one app: a 3D comfort room, a scrapbook with an instant-film camera, a 3D observatory of the real night sky, a garden where nothing wilts, a make-up practice studio with paintable 3D heads, a journal, an offline map, a study corner and mini-games. Its product rules are strict and enforced by tests: no streaks, no guilt messages, no tracking or analytics. Records live first on the device in IndexedDB and sync through a Flask and PostgreSQL server with end-to-end encryption, so the server only ever holds ciphertext. The Android and Windows apps carry the same PWA inside a Flutter shell.',
   features: [
     'End-to-end encrypted sync: AES-256-GCM, HKDF, ECDH and ECDSA P-256 via WebCrypto',
     'Device pairing by QR code with six-digit confirmation; one-tap revoke-and-rekey',
     '3D night sky (three.js): HYG star catalogue, planets from orbital elements, 260 cities, 1800–2050',
-    'Offline map with on-device A* routing — ~20 ms per route, within ~2% of the online router',
+    'Offline map with on-device A* routing, ~20 ms per route, within ~2% of the online router',
     'Make-up studio: 6 heads × 4 ages, 800+ shades in OKLCH, 22 procedural hairstyles',
     'Fully bilingual (≈2,240 translated strings) with signed content packs',
     'Flutter shells for Android (with a Kotlin home-screen widget) and Windows'
@@ -768,10 +722,10 @@ window.PROJECTS = [
   ],
   flow: {
     nodes: [
-      { id: 'ui', label: 'React Places', col: 0, detail: '14 places — sky, garden, journal, map, studio and more.' },
+      { id: 'ui', label: 'React Places', col: 0, detail: '14 places: sky, garden, journal, map, studio and more.' },
       { id: 'dexie', label: 'IndexedDB', col: 1, detail: 'Offline-first records via Dexie.' },
       { id: 'enc', label: 'Encrypt (AES-GCM)', col: 2, detail: 'Per-record keys derived from a master key; padded to hide size.' },
-      { id: 'srv', label: 'Flask Sync API', col: 3, detail: 'Stores ciphertext only — never sees content.' },
+      { id: 'srv', label: 'Flask Sync API', col: 3, detail: 'Stores ciphertext only and never sees content.' },
       { id: 'pg', label: 'PostgreSQL', col: 4, detail: 'Encrypted blobs, device IDs, timestamps.' },
       { id: 'shell', label: 'Flutter Shell', col: 1, detail: 'Android / Windows wrapper with native bridges.' }
     ],
@@ -798,20 +752,20 @@ window.PROJECTS = [
 },
 {
   id: 'aletheia',
-  title: 'Aletheia — Visual Novel',
+  title: 'Aletheia: Visual Novel',
   short: 'Aletheia',
   category: 'longterm',
   status: 'In Progress',
   glyph: 'Al',
   progress: 38,
-  pitch: 'A psychological-romance visual novel where the horror lives in the interface — the dialogue box, the menus and the title quietly break depending on how much of her you uncover.',
-  overview: 'The player courts "Lethe" (Greek for oblivion), whose real name is Aletheia (Greek for truth). Three hidden meters — Affinity, Dread and Fixation — feed a single resolver that picks one of seven endings, and each dark ending breaks a different part of the interface. A save that persists across playthroughs means she remembers: the title screen changes to reflect the last ending, and its letters drift from LETHE toward ALETHEIA. It runs on a fully custom C# engine in Unity 6.5 with a bespoke scripting language, and one codebase produces four pitch builds.',
+  pitch: 'A psychological-romance visual novel where the horror lives in the interface: the dialogue box, the menus and the title quietly break depending on how much of her you uncover.',
+  overview: 'The player courts "Lethe" (Greek for oblivion), whose real name is Aletheia (Greek for truth). Three hidden meters (Affinity, Dread and Fixation) feed a single resolver that picks one of seven endings, and each dark ending breaks a different part of the interface. A save that persists across playthroughs means she remembers: the title screen changes to reflect the last ending, and its letters drift from LETHE toward ALETHEIA. It runs on a fully custom C# engine in Unity 6.5 with a bespoke scripting language, and one codebase produces four pitch builds.',
   features: [
     'Seven endings from one resolver grid over three hidden meters',
     'Four dialogue-box text modes (normal, scribble, choked, dead) and a "grammar-break" effects kit',
     'Title menu that remembers: seven identities, including a hand-drawn decay that plays while idle',
     'Custom URP shader that glitches only her figure (warp, datamosh, RGB split)',
-    'Custom .vnscript language parsed by a hand-written engine — no Naninovel, Fungus or Ink',
+    'Custom .vnscript language parsed by a hand-written engine, with no Naninovel, Fungus or Ink',
     'Build profiles: one word switches between Prototype, First Playable, Vertical Slice and Full'
   ],
   stack: {
@@ -856,5 +810,80 @@ window.PROJECTS = [
   ],
   source: { type: 'folder', path: 'C:\\Personal_Projects\\Visual_Novel', updatePending: false },
   widget: 'resolver'
+},
+{
+  id: 'zenith',
+  title: 'Zenith: Savings & Investment Planner',
+  short: 'Zenith',
+  category: 'longterm',
+  status: 'Completed',
+  glyph: 'Ze',
+  pitch: 'A calm, private savings and investment planner for Android. Monthly targets rebalance themselves, every asset is counted in one currency, and nothing ever leaves the phone.',
+  overview: 'Zenith is the finished product of my Finance App work: a Flutter app that plans savings goals and tracks a whole portfolio offline. Each fund has an optional target and date; instead of a fixed monthly amount, Zenith divides what is left by the months remaining, so skipping a month raises next month\'s target and overpaying lowers it. Goals can also run with no deadline, or as open savings with no target at all. Funds span 17 asset types (savings, cash, UITF, REIT, stocks, bonds, mutual funds, crypto, gold, silver, platinum, palladium, uranium, oil and more) in any currency, and everything is converted into one base currency through a single per-USD rate map fetched from keyless public feeds and cached for offline use. Recurring fund-to-fund plans (RSPs) execute locally with catch-up on launch, expenses are logged by category, and the app exports JSON backups and PDF financial statements. There are no accounts, ads or trackers; an optional one-time Zenith Pro unlock through Google Play Billing adds unlimited funds, statements, advanced analytics and the live rate board.',
+  features: [
+    'Adaptive monthly targets: skip a month and the plan rises, overpay and it falls',
+    'Goals with or without a deadline, plus open savings with no target',
+    '17 asset types in any currency, including physical and virtual metals, crypto and live-priced uranium',
+    'One per-USD rate map from keyless feeds with fallbacks and an offline cache',
+    'Recurring fund-to-fund plans (RSP) that run on-device with catch-up, never double-counting',
+    'Total Assets in a base currency, allocation donut and growth over time',
+    'Exchange-rate board with search for currencies and precious metals',
+    'JSON backup and restore, PDF financial statements, one-time Zenith Pro unlock'
+  ],
+  stack: {
+    'Mobile':   ['Flutter', 'Dart 3.11', 'provider', 'fl_chart', 'intl', 'uuid'],
+    'Storage':  ['shared_preferences', 'path_provider'],
+    'Services': ['http (rate feeds)', 'CoinGecko (uranium)', 'in_app_purchase (Play Billing)'],
+    'Export':   ['pdf', 'share_plus', 'file_picker'],
+    'Quality':  ['flutter_test', 'flutter_lints', 'flutter_launcher_icons']
+  },
+  langs: [['Dart', 100]],
+  metrics: [
+    { label: 'Asset types', value: '17' },
+    { label: 'Dart files', value: '38' },
+    { label: 'Tests', value: '34' },
+    { label: 'Lines of code', value: '~9.2k' }
+  ],
+  progress: 100,
+  flow: {
+    nodes: [
+      { id: 'api', label: 'Rate Feeds', col: 0, detail: 'Keyless currency and metal feeds (with mirrors and a fallback), CoinGecko for uranium.' },
+      { id: 'ex', label: 'ExchangeService', col: 1, detail: 'Builds one per-USD rate map; the last snapshot is cached for offline use.' },
+      { id: 'rsp', label: 'RSP Engine', col: 1, detail: 'Recurring fund-to-fund plans executed locally on launch, with catch-up by month.' },
+      { id: 'prov', label: 'FundsProvider', col: 2, detail: 'Funds, contributions, expenses, transfers and plans; adaptive targets per month.' },
+      { id: 'store', label: 'Local Storage', col: 2, detail: 'shared_preferences on device; JSON backup and restore through the share sheet.' },
+      { id: 'pro', label: 'ProProvider', col: 3, detail: 'One-time Zenith Pro unlock through Google Play Billing; 5 free funds.' },
+      { id: 'pdf', label: 'StatementService', col: 3, detail: 'Renders a PDF financial statement on the phone.' },
+      { id: 'ui', label: 'Flutter Screens', col: 4, detail: 'Plan, Assets, Expenses, Settings, Analytics and the rate board.' }
+    ],
+    edges: [['api','ex'],['ex','prov'],['rsp','prov'],['store','prov'],['prov','pdf'],['prov','ui'],['pro','ui'],['pdf','ui']]
+  },
+  timeline: [
+    { date: 'Mar 2026', label: 'Flutter project started as a savings planner' },
+    { date: 'Jun 2026', label: 'Adaptive funds, multi-currency assets, expenses and RSP plans' },
+    { date: 'Jun 2026', label: 'Zenith Pro, PDF statements, Play Store listing and privacy policy' },
+    { date: 'Nov 2026', label: 'Final build packaged as Zenith; live demo recorded on device' }
+  ],
+  roadmap: [
+    { key: 'Plan', label: 'Adaptive savings plan', done: true },
+    { key: 'Asset', label: 'Total Assets in a base currency', done: true },
+    { key: 'RSP', label: 'Recurring savings plans', done: true },
+    { key: 'PDF', label: 'Backups and PDF statements', done: true },
+    { key: 'Pro', label: 'Zenith Pro (Play Billing)', done: true },
+    { key: 'Demo', label: 'Live demo recorded on device', done: true }
+  ],
+  media: {
+    video: { src: 'static/media/zenith/demo.mp4', poster: 'static/media/zenith/plan.jpg', caption: 'Recorded on a phone: planning, assets, rates and settings.' },
+    shots: [
+      { src: 'static/media/zenith/plan.jpg', title: 'Savings Plan', caption: 'Total saved against every goal, this month\'s target, and funds with or without a deadline.' },
+      { src: 'static/media/zenith/assets.jpg', title: 'Total Assets', caption: 'Net worth in the base currency, precious metals by weight, and subtotals per currency.' },
+      { src: 'static/media/zenith/allocation.jpg', title: 'Allocation & growth', caption: 'How the portfolio is split across funds, and how it has grown over time.' },
+      { src: 'static/media/zenith/rates.jpg', title: 'Exchange Rates', caption: 'Live rates against the base currency, for currencies and precious metals.' },
+      { src: 'static/media/zenith/new-fund.jpg', title: 'New fund', caption: 'Any fund type and currency, an optional target, and a colour of your own.' },
+      { src: 'static/media/zenith/settings.jpg', title: 'Settings', caption: 'Base currency, rate refresh, JSON backup and restore, and PDF statements.' }
+    ]
+  },
+  source: { type: 'zip', path: 'C:\\Personal_Projects\\Zenith.zip', updatePending: false },
+  widget: 'savings'
 }
 ];

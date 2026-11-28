@@ -1,8 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════
-   Kenneth Cueto — Portfolio (Evernight v3)
+   Kenneth Cueto · Portfolio (Evernight v3)
    Loader · navbar · night sky · Memoria hero · skills bento & sphere ·
    projects sky (cards ⇄ constellation) · case-file modal · coverflow ·
-   contact · terminal · cursor & tilt.
+   contact · cursor & tilt.
    ════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -56,7 +56,41 @@
   var CHAP = { hero: ['I', 'Home'], about: ['II', 'About'], skills: ['III', 'Skills'], projects: ['IV', 'Projects'], achievements: ['V', 'Credentials'], contact: ['VI', 'Contact'] };
   var wakeReasons = {}, quietTimer = null, upAccum = 0, upTimer = null, railTimer = null, wasTop = true;
   window.__scrollVel = 0; // read by the night sky for parallax streaks
-  var jellyLayer = $("#jellyLayer"), bloomScene = null;
+  var jellyLayer = $("#jellyLayer"), doveLayer = $('#doveLayer'), bloomScene = null;
+
+  /* ═════════ Theme-aware scenes: one handle, two worlds ═════════
+     Each scene has an Evernight and a Columbina version with the same API.
+     The handle forwards calls to the active one, creates the other lazily on
+     the first switch, and replays sticky state (filter, mode, scroll). */
+  var SL = window.ScenesLight, TH = window.Theme;
+  function theme() { return TH ? TH.get() : 'dark'; }
+  function themed(makers, methods, sticky) {
+    var impls = {}, made = {}, running = false, last = {};
+    function cur() {
+      var t = theme();
+      if (!made[t]) { made[t] = true; try { impls[t] = makers[t] ? makers[t]() : null; } catch (e) { console.error(e); impls[t] = null; } }
+      return impls[t];
+    }
+    function replay(i) { (sticky || []).forEach(function (m) { if (last[m] && i && i[m]) i[m].apply(i, last[m]); }); }
+    var h = {
+      impl: cur, all: impls,
+      start: function () { running = true; var i = cur(); if (i) i.start(); },
+      stop: function () { running = false; Object.keys(impls).forEach(function (k) { if (impls[k]) impls[k].stop(); }); }
+    };
+    methods.forEach(function (m) {
+      h[m] = function () {
+        if ((sticky || []).indexOf(m) >= 0) last[m] = Array.prototype.slice.call(arguments);
+        var i = cur(); return i && i[m] ? i[m].apply(i, arguments) : undefined;
+      };
+    });
+    if (TH) TH.on(function (t) {
+      Object.keys(impls).forEach(function (k) { if (k !== t && impls[k]) impls[k].stop(); });
+      var i = cur(); replay(i);
+      if (running && i) { if (i.resize) i.resize(); i.start(); }
+    });
+    return h;
+  }
+  window.__scenes = {};   // handles for tests / console
 
   function moveIndicator() {
     var a = $('.nav-link.active');
@@ -129,13 +163,13 @@
     });
     if (heroScene) heroScene.setScroll(y / (heroEl.offsetHeight || 1));
     if (jellyLayer) jellyLayer.classList.toggle('dim', y > heroEl.offsetHeight * 0.55);
+    if (doveLayer) doveLayer.classList.toggle('dim', y > heroEl.offsetHeight * 0.55);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', moveIndicator);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
   $('.brand').addEventListener('click', function () { var r = logoFlower.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 10); });
-  $('#navTerminal').addEventListener('click', function () { $('#terminalToggle').click(); });
 
   // wake triggers: pointer near the top, hover, keyboard focus, tap on the quiet pill
   var nearTop = false;
@@ -179,10 +213,100 @@
       }
       petals = [];
       for (var j = 0; j < Math.round(innerWidth / 150); j++) petals.push(newPetal(true));
+      resizeDawn();
     }
     var vel = 0, lastScroll = window.scrollY;
     function wrap(v, m) { return ((v % m) + m) % m; }
+
+    /* ── Columbina dawn: god rays, a pale crescent, tumbling feathers, light motes ── */
+    var featherPath = new Path2D('M0 26 C 2 16, 8 4, 7 -9 C 6 -19, 2 -26, 0 -30 C -2 -26, -7 -18, -8 -8 C -9 5, -3 17, 0 26 Z');
+    var rachisPath = new Path2D('M0 27 L0 -27 M0 6 L5 -1 M0 -4 L5 -11 M0 0 L-6 -7 M0 -10 L-6 -17');
+    var feathers = [], motes = [], dawnT = 0, cresCache = {};
+    /* the three moons in a daytime sky: waxing (-1), full (0), waning (1); painted once per size */
+    function crescent(r, phase) {
+      var key = r + ':' + phase; if (cresCache[key]) return cresCache[key];
+      var c = document.createElement('canvas'), s = Math.ceil(r * 2 + 4); c.width = c.height = s;
+      var g = c.getContext('2d'), m = s / 2;
+      g.fillStyle = phase ? 'rgba(198,209,226,.12)' : 'rgba(198,209,226,.35)'; g.beginPath(); g.arc(m, m, r, 0, 6.283); g.fill();
+      var lit = document.createElement('canvas'); lit.width = lit.height = s; var l = lit.getContext('2d');
+      var gr = l.createLinearGradient(0, 0, s, s); gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(1, '#C6D1E2');
+      l.fillStyle = gr; l.beginPath(); l.arc(m, m, r, 0, 6.283); l.fill();
+      if (phase) { l.globalCompositeOperation = 'destination-out'; l.beginPath(); l.arc(m + phase * r * 0.62, m, r * 0.9, 0, 6.283); l.fill(); }
+      g.drawImage(lit, 0, 0);
+      if (!phase) { g.strokeStyle = 'rgba(31,33,50,.25)'; g.lineWidth = 1; g.beginPath(); g.arc(m, m, r, 0, 6.283); g.stroke(); }
+      cresCache[key] = c; return c;
+    }
+    function newFeather(anyY) {
+      return { x: Math.random() * W, y: anyY ? Math.random() * H : -40 * dpr, k: (0.34 + Math.random() * 0.3) * dpr, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.012, flip: Math.random() * 6.28, vf: 0.008 + Math.random() * 0.02, vx: (Math.random() - 0.5) * 0.3 * dpr, vy: (Math.random() * 0.28 + 0.16) * dpr, a: Math.random() * 0.3 + 0.55 };
+    }
+    function resizeDawn() {
+      feathers = []; motes = [];
+      for (var j = 0; j < Math.round(innerWidth / 120); j++) feathers.push(newFeather(true));
+      for (var i = 0, n = Math.round(innerWidth * innerHeight / 14000); i < n; i++) {
+        var depth = Math.random();
+        motes.push({ x: Math.random() * W, y: Math.random() * H, r: (0.5 + depth * 1.4) * dpr, d: 0.04 + depth * 0.3, a: Math.random() * 6, s: Math.random() * 0.02 + 0.006, c: Math.random() < 0.12 ? '124,156,208' : (Math.random() < 0.6 ? '31,33,50' : '138,151,177'), vy: (Math.random() * 0.08 + 0.03) * dpr });
+      }
+    }
+    function drawDawn() {
+      ctx.clearRect(0, 0, W, H);
+      var sy = window.scrollY, raw = reduceMotion ? 0 : sy - lastScroll; lastScroll = sy;
+      vel += (clamp(raw, -80, 80) - vel) * 0.18;
+      if (!reduceMotion) dawnT += 0.016;
+      // slow rays from the upper right
+      var ox = W * 0.88, oy = -H * 0.12;
+      for (var r = 0; r < 6; r++) {
+        var ang = 2.05 + r * 0.15 + Math.sin(dawnT * 0.12 + r * 1.7) * 0.035, spread = 0.035 + (r % 2) * 0.025, len = Math.hypot(W, H) * 1.2;
+        var g = ctx.createLinearGradient(ox, oy, ox + Math.cos(ang) * len, oy + Math.sin(ang) * len);
+        g.addColorStop(0, 'rgba(255,255,255,' + (0.42 - r * 0.04) + ')'); g.addColorStop(0.6, 'rgba(255,255,255,.06)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy);
+        ctx.lineTo(ox + Math.cos(ang - spread) * len, oy + Math.sin(ang - spread) * len); ctx.lineTo(ox + Math.cos(ang + spread) * len, oy + Math.sin(ang + spread) * len); ctx.closePath(); ctx.fill();
+      }
+      // the trilune: three pale moons in the morning sky, drifting with the scroll
+      var mx = W * 0.83, my = H * 0.17 - sy * 0.04 * dpr, mr = 38 * dpr;
+      if (my > -mr * 4) {
+        var mg = ctx.createRadialGradient(mx, my, mr * 0.5, mx, my, mr * 3.4);
+        mg.addColorStop(0, 'rgba(255,255,255,.7)'); mg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 3.4, 0, 6.283); ctx.fill();
+        var sr = Math.round(mr * 0.58), bob = Math.sin(dawnT * 0.3) * 3 * dpr;
+        ctx.drawImage(crescent(sr, -1), mx - mr * 2.1 - sr - 2, my + mr * 0.55 + bob - sr - 2);
+        ctx.drawImage(crescent(mr, 0), mx - mr - 2, my - mr - 2);
+        ctx.drawImage(crescent(sr, 1), mx + mr * 2.1 - sr - 2, my + mr * 0.55 - bob - sr - 2);
+      }
+      var i, s, streak = Math.abs(vel) > 1.2;
+      for (i = 0; i < motes.length; i++) {
+        s = motes[i]; s.a += s.s;
+        if (!reduceMotion) { s.y -= s.vy; if (s.y < 0) s.y += H; }
+        s.dy = wrap(s.y - sy * s.d * dpr, H);
+        var al = (0.2 + Math.abs(Math.sin(s.a)) * 0.6);
+        if (streak) {
+          ctx.strokeStyle = 'rgba(' + s.c + ',' + al * 0.6 + ')'; ctx.lineWidth = s.r; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(s.x, s.dy); ctx.lineTo(s.x, s.dy + clamp(vel * s.d * 2.2, -60, 60) * dpr); ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(' + s.c + ',' + al + ')';
+          ctx.beginPath(); ctx.arc(s.x, s.dy, s.r, 0, 6.283); ctx.fill();
+          if (s.r > 1.5 * dpr && al > 0.65) { ctx.fillRect(s.x - s.r * 2.4, s.dy - 0.4 * dpr, s.r * 4.8, 0.8 * dpr); ctx.fillRect(s.x - 0.4 * dpr, s.dy - s.r * 2.4, 0.8 * dpr, s.r * 4.8); }
+        }
+      }
+      // feathers: scrolling fast sends them up in an updraft
+      for (var k = 0; k < feathers.length; k++) {
+        var p = feathers[k];
+        if (!reduceMotion) { p.x += p.vx + Math.sin(p.rot * 1.3) * 0.35 * dpr; p.y += p.vy - vel * 0.5 * dpr; p.rot += p.vr + vel * 0.002; p.flip += p.vf; }
+        if (p.y > H + 40 * dpr) feathers[k] = newFeather(false);
+        if (p.y < -80 * dpr) p.y = H + 30 * dpr;
+        if (p.x < -40 * dpr) p.x = W + 30 * dpr; if (p.x > W + 40 * dpr) p.x = -30 * dpr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + Math.sin(p.flip) * 0.4); ctx.scale(p.k * (0.35 + 0.65 * Math.abs(Math.cos(p.flip))), p.k);
+        ctx.globalAlpha = p.a;
+        ctx.fillStyle = Math.cos(p.flip) > 0 ? '#FFFFFF' : '#EBEFF5'; ctx.fill(featherPath);
+        ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(138,151,177,.6)'; ctx.stroke(featherPath);
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(138,151,177,.45)'; ctx.stroke(rachisPath);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      if (!reduceMotion) raf = requestAnimationFrame(draw);
+    }
+
     function draw() {
+      if (theme() === 'light') return drawDawn();
       ctx.clearRect(0, 0, W, H);
       // smoothed scroll velocity (px per frame) → depth parallax + speed streaks
       var sy = window.scrollY, raw = reduceMotion ? 0 : sy - lastScroll; lastScroll = sy;
@@ -225,15 +349,24 @@
     resize(); draw();
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { cancelAnimationFrame(raf); resize(); draw(); }, 200); });
     document.addEventListener('visibilitychange', function () { cancelAnimationFrame(raf); if (!document.hidden && !reduceMotion) draw(); });
+    if (TH) TH.on(function () { cancelAnimationFrame(raf); draw(); });
   })();
 
   /* ═════════ Jellyfish bloom: drifting behind every section ═════════ */
   (function jellyBloom() {
-    if (!jellyLayer || !S3D || !S3D.bloom) return;
     var textBlocks = Array.prototype.slice.call(document.querySelectorAll('.hero-content, .section-head, .about-text'));
-    bloomScene = S3D.bloom(jellyLayer, { avoid: function () { return textBlocks.map(function (e) { return e.getBoundingClientRect(); }); } });
-    if (!bloomScene) { jellyLayer.style.display = 'none'; return; }
-    jellyLayer.__bloom = bloomScene;   // handle for tests / console
+    var avoid = function () { return textBlocks.map(function (e) { return e.getBoundingClientRect(); }); };
+    bloomScene = themed({
+      dark: function () {
+        if (!jellyLayer || !S3D || !S3D.bloom) return null;
+        var b = S3D.bloom(jellyLayer, { avoid: avoid });
+        if (!b) jellyLayer.style.display = 'none'; else jellyLayer.__bloom = b;   // handle for tests / console
+        return b;
+      },
+      // Columbina: white doves; now and then one perches on a section title
+      light: function () { return SL && doveLayer ? SL.doves(doveLayer, { avoid: avoid, perches: function () { return $$('.section-title').map(function (el) { return { el: el, rect: el.getBoundingClientRect() }; }); } }) : null; }
+    }, ['attract', 'positions']);
+    window.__scenes.bloom = bloomScene;
     bloomScene.start();
     document.addEventListener('visibilitychange', function () { if (document.hidden) bloomScene.stop(); else bloomScene.start(); });
   })();
@@ -258,19 +391,36 @@
       return { id: p.id, project: p.short, date: m.date, label: m.label };
     }).sort(function () { return Math.random() - 0.5; });
 
-    if (!window.matchMedia('(hover: hover)').matches) $('#heroHint').textContent = 'tap a shard to read it · hold to remember';
-    heroScene = S3D.hero($('#heroCanvas'), memories, $('#memoryTip'), function (id) { openModal(id); }, {
+    if (!window.matchMedia('(hover: hover)').matches) {
+      var hint = $('#heroHint');
+      hint.setAttribute('data-dark', 'tap a shard to read it · hold to remember');
+      hint.setAttribute('data-light', 'tap a feather to read it · hold the halo');
+      hint.textContent = hint.getAttribute('data-' + theme());
+    }
+    var heroOpts = {
       introDelay: introDelay,
-      onRelease: function (x, y) { if (bloomScene) bloomScene.attract(x, y); }   // a jellyfish comes to see the released memory
-    });
-    if (!heroScene) {
+      onRelease: function (x, y) { if (bloomScene) bloomScene.attract(x, y); }   // a jellyfish (or a dove) comes to see the released memory
+    };
+    heroScene = themed({
+      dark: function () { return S3D.hero($('#heroCanvas'), memories, $('#memoryTip'), function (id) { openModal(id); }, heroOpts); },
+      light: function () {
+        if (!SL) return null;
+        // the seraph's intro plays when the theme is first switched on, unless the page opened in light
+        var o = { introDelay: theme() === 'light' && !lightSeen ? introDelay : 0.05, onRelease: heroOpts.onRelease };
+        lightSeen = true;
+        return SL.seraph($('#heroCanvasLight'), memories, $('#memoryTip'), function (id) { openModal(id); }, o);
+      }
+    }, ['setScroll', 'burst', 'remember', 'count', 'resize'], ['setScroll']);
+    var lightSeen = false;
+    window.__scenes.hero = heroScene;
+    if (!heroScene.impl()) {
       document.body.classList.add('no-webgl');
     } else if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) heroScene.start(); else heroScene.stop(); }); }).observe(heroEl);
       document.addEventListener('visibilitychange', function () { if (document.hidden) heroScene.stop(); else if (window.scrollY < heroEl.offsetHeight) heroScene.start(); });
     } else heroScene.start();
 
-    var el = $('#typed'), roles = ['University Student', 'Aspiring Data Scientist', 'AI & Computer Vision Builder', 'Night-owl Developer'];
+    var el = $('#typed'), roles = ['Full-Stack Software Engineer', 'Applied AI Engineer', 'AI Automation Builder', 'Local-first App Developer', 'Open to work'];
     if (reduceMotion) el.textContent = roles[1];
     else setTimeout(function () {
       var ri = 0, c = 0, del = false;
@@ -296,7 +446,7 @@
 
   /* ═════════ Marquee ═════════ */
   (function marquee() {
-    var words = ['Data Science', 'Computer Vision', 'Local LLMs', 'Machine Learning', 'Analytics', 'Flutter Apps', 'IoT & ESP32', 'Game Systems', 'Encrypted Sync'];
+    var words = ['Full-Stack', 'AI Automation', 'LLM Workflows', 'Flask APIs', 'React & TypeScript', 'Flutter Apps', 'Local LLMs', 'Computer Vision', 'Encrypted Sync', 'Three.js', 'IoT & ESP32', 'Game Systems', 'Data Analytics'];
     var flower = '<svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg>';
     var html = words.map(function (w) { return '<span class="marquee-item">' + w + ' ' + flower + '</span>'; }).join('');
     $('#marqueeTrack').innerHTML = html + html;
@@ -325,7 +475,7 @@
         tags.push({ text: t, strong: c.classList.contains('strong'), cat: card.dataset.cat });
       });
     });
-    ['Three.js', 'FAISS', 'Unity', 'C#', 'TypeScript', 'PostgreSQL'].forEach(function (t) { if (!seen[t]) tags.push({ text: t, strong: false, cat: 'extra' }); });
+    ['Gemini', 'LlamaIndex', 'ChromaDB', 'WebCrypto', 'SQLite', 'Firebase'].forEach(function (t) { if (!seen[t]) tags.push({ text: t, strong: false, cat: 'extra' }); });
     var N = tags.length, golden = Math.PI * (3 - Math.sqrt(5));
     tags.forEach(function (t, i) {
       var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
@@ -404,6 +554,32 @@
   })();
 
   /* ═════════ Project cards ═════════ */
+  /* Columbina: a seraph wing folded at each side of a card, three tiers of
+     feathers that unfurl on hover (CSS). Built once, reused by every card. */
+  var WING_SVG = (function () {
+    function f(x, y, ang, L, w) {
+      var r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+      function pt(a, b) { return (x + a * c - b * s).toFixed(1) + ' ' + (y + a * s + b * c).toFixed(1); }
+      return '<path d="M' + pt(0, 0) + ' C' + pt(L * 0.3, -w) + ' ' + pt(L * 0.78, -w * 0.9) + ' ' + pt(L, 0) + ' C' + pt(L * 0.78, w * 0.7) + ' ' + pt(L * 0.3, w * 0.8) + ' ' + pt(0, 0) + 'Z"/>';
+    }
+    var tiers = [[8, 1, 70, -95, 34, 44, 5.2], [7, 0.8, 58, -82, 22, 22, 4.6], [6, 0.62, 42, -66, 13, 9, 4]];
+    var out = '';
+    tiers.forEach(function (tr, ti) {
+      var g = '';
+      for (var i = 0; i < tr[0]; i++) {
+        var t = i / (tr[0] - 1), at = t * tr[1];
+        g += f(6 + at * 56, 48 - at * 32, tr[2] + t * tr[3], tr[4] + t * tr[5], tr[6]);
+      }
+      out += '<g class="wt wt' + (ti + 1) + '">' + g + '</g>';
+    });
+    return '<svg class="p-wing" viewBox="0 0 130 110" aria-hidden="true">' + out + '</svg>';
+  })();
+  function wings(feature) {
+    var pairs = feature ? ['up', 'mid', 'low'] : ['up'];
+    return '<span class="p-wings' + (feature ? ' seraph' : '') + '" aria-hidden="true">' + pairs.map(function (k) {
+      return '<span class="pw pw-l pw-' + k + '">' + WING_SVG + '</span><span class="pw pw-r pw-' + k + '">' + WING_SVG + '</span>';
+    }).join('') + '</span>';
+  }
   function card(p) {
     var feature = p.category === 'longterm', chips = [];
     Object.keys(p.stack).forEach(function (k) { chips.push(p.stack[k][0]); });
@@ -414,6 +590,7 @@
         '<div class="milestones">' + p.roadmap.map(function (r) { return '<span class="' + (r.done ? 'done' : '') + '" title="' + esc(r.label) + '">' + r.key + '</span>'; }).join('') + '</div>';
     }
     return '<button class="p-card tilt' + (feature ? ' feature' : '') + '" data-id="' + p.id + '" data-cat="' + p.category + '" data-animate aria-label="Open case file: ' + esc(p.title) + '">' +
+      wings(feature) +
       '<span class="p-clip" aria-hidden="true"><svg class="p-water" viewBox="0 0 100 100"><use href="#ev-flower-line"/></svg></span>' +
       (feature ? '<span class="feature-badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg></span>' : '') +
       '<div class="p-card-top"><span class="p-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg><b>' + esc(p.glyph) + '</b></span><div class="p-head"><span class="p-title" style="display:block">' + esc(feature ? p.title : p.short) + '</span>' +
@@ -433,11 +610,23 @@
   /* ═════════ Projects sky: cards ⇄ constellation ═════════ */
   var projSection = $('#projects'), skyCanvas = $('#skyCanvas'), stage = $('#skyStage'), gridView = $('#gridView'), observatory = $('#observatory');
   var viewMode = 'grid', currentFilter = 'all', switching = false;
-  var sky = S3D.constellation(skyCanvas, $('#skyTip'), PROJECTS, function (id) { openModal(id, null, null); }, function () {
-    var cr = skyCanvas.getBoundingClientRect();
-    if (viewMode === 'sky' && !stage.hidden) { var r = stage.getBoundingClientRect(); return { x: r.left + r.width / 2 - cr.left, y: r.top + r.height / 2 - cr.top }; }
-    return { x: cr.width / 2, y: cr.height * 0.52 };
-  });
+  function skyCenter(cv) {
+    return function () {
+      var cr = cv.getBoundingClientRect();
+      if (viewMode === 'sky' && !stage.hidden) { var r = stage.getBoundingClientRect(); return { x: r.left + r.width / 2 - cr.left, y: r.top + r.height / 2 - cr.top }; }
+      return { x: cr.width / 2, y: cr.height * 0.52 };
+    };
+  }
+  var pickProject = function (id) { openModal(id, null, null); };
+  // Evernight: the constellation · Columbina: the hymn staff
+  var sky = themed({
+    dark: function () { return S3D.constellation(skyCanvas, $('#skyTip'), PROJECTS, pickProject, skyCenter(skyCanvas)); },
+    light: function () { var g = $('#hymnCanvas'); return SL && g ? SL.hymnStaff(g, $('#skyTip'), PROJECTS, pickProject, skyCenter(g)) : null; }
+  }, ['setFilter', 'setMode', 'highlight', 'pulse', 'starPos', 'isHighlighted', 'resize', 'zoomBy', 'zoomReset'], ['setFilter', 'setMode']);
+  $$('.sky-zoom button').forEach(function (b) { b.addEventListener('click', function () { var z = b.dataset.zoom; if (z === 'reset') sky.zoomReset(); else sky.zoomBy(z === 'in' ? 1.15 : 0.87); }); });
+  window.__scenes.sky = sky;
+  var starPos0 = sky.starPos;
+  sky.starPos = function (id) { var p = starPos0(id); return p || { x: innerWidth / 2, y: innerHeight / 2 }; };
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) sky.start(); else sky.stop(); }); }).observe(projSection);
   else sky.start();
 
@@ -448,11 +637,15 @@
     c.addEventListener('blur', function () { sky.highlight(null); });
   });
 
-  var ORBIT = { all: '3 orbits', longterm: 'inner orbit', academic: 'middle orbit', casual: 'outer orbit' };
+  var ORBIT = {
+    dark: { all: '3 orbits', longterm: 'inner orbit', academic: 'middle orbit', casual: 'outer orbit' },
+    light: { all: '3 movements', longterm: 'whole notes', academic: 'half notes', casual: 'quarter notes' }
+  };
   function updateObs() {
     var n = counts[currentFilter] || 0, label = currentFilter === 'all' ? '' : (Viz.CAT_LABEL[currentFilter].toLowerCase() + ' ');
-    $('#obsCount').innerHTML = '<b>' + n + '</b> ' + label + 'project' + (n === 1 ? '' : 's') + ' · ' + ORBIT[currentFilter];
+    $('#obsCount').innerHTML = '<b>' + n + '</b> ' + label + 'project' + (n === 1 ? '' : 's') + ' · ' + ORBIT[theme()][currentFilter];
   }
+  if (TH) TH.on(function () { updateObs(); setTimeout(placeThumb, 30); });
   function placeThumb() {
     var a = $('.vs-btn.active'), th = $('#vsThumb'); if (!a) return;
     th.style.left = a.offsetLeft + 'px'; th.style.width = a.offsetWidth + 'px';
@@ -567,6 +760,7 @@
     var st = $('#modalStatus'); st.textContent = current.status; st.dataset.s = current.status;
     $('#modalTitle').textContent = current.title;
     $('#modalPitch').textContent = current.pitch;
+    var mediaTab = $('.mtab[data-tab=media]', modal); if (mediaTab) mediaTab.hidden = !current.media;   // real recordings, when the project has them
     $('#modalFoot').innerHTML = '<span>Source: <code>' + esc(current.source.path) + '</code></span>' + (current.source.updatePending ? '<span class="archived-tag" style="margin:0;transform:none">◈ Archived .zip · update pending</span>' : '');
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -586,6 +780,7 @@
   function closeModal() {
     if (!reduceMotion && modalBox.animate) modalBox.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(30px) scale(.95) rotateX(-10deg)', opacity: 0 }], { duration: 280, easing: 'ease-in' });
     modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+    $$('video', modal).forEach(function (v) { v.pause(); });
     document.body.style.overflow = '';
     setTimeout(function () { if (!modal.classList.contains('open')) body.innerHTML = ''; }, 320);
     if (lastFocus) lastFocus.focus({ preventScroll: true });
@@ -611,7 +806,7 @@
     }
   });
 
-  /* ═════════ Certificates — 3D coverflow ═════════ */
+  /* ═════════ Certificates: 3D coverflow ═════════ */
   (function certs() {
     var slides = $$('.cert-slide'), dotsBox = $('#certDots'), idx = 0, lock = false;
     var typeEl = $('#certType'), provEl = $('#certProvider'), nameEl = $('#certName'), linkEl = $('#certLink'), counter = $('#certCounter');
@@ -667,13 +862,114 @@
     flow.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
     var section = $('#achievements');
     document.addEventListener('keydown', function (e) {
-      if (modal.classList.contains('open') || /input|textarea/i.test(document.activeElement.tagName)) return;
+      if (modal.classList.contains('open') || document.body.classList.contains('badges-open') || /input|textarea/i.test(document.activeElement.tagName)) return;
       var r = section.getBoundingClientRect();
       if (r.top > innerHeight * 0.6 || r.bottom < innerHeight * 0.4) return;
       if ((e.key === 'ArrowRight' || e.key === 'ArrowDown') && idx < slides.length - 1) { e.preventDefault(); go(idx + 1); }
       if ((e.key === 'ArrowLeft' || e.key === 'ArrowUp') && idx > 0) { e.preventDefault(); go(idx - 1); }
     });
     go(0);
+  })();
+
+  /* ═════════ My Badges: Credly badges served from this site (credly.js) ═════════ */
+  (function badges() {
+    var B = window.BADGES || [], opener = $('#badgesOpen');
+    if (!opener) return;
+    if (!B.length) { opener.parentNode.style.display = 'none'; return; }
+    var ov = $('#badgeOverlay'), box = $('.badge-modal', ov), grid = $('#badgeGrid'), detail = $('#badgeDetail'), bodyEl = $('#badgeBody');
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var built = false, filter = 'all', cur = -1, lastFocus = null;
+    function group(b) { return /IBM/.test(b.issuer) ? 'IBM' : /Google/.test(b.name) ? 'Google' : b.issuer; }
+    function when(d) { var p = (d || '').split('-'); return p.length > 1 ? MON[+p[1] - 1] + ' ' + p[0] : d; }
+    function shown() { return B.map(function (b, i) { return i; }).filter(function (i) { return filter === 'all' || group(B[i]) === filter; }); }
+
+    $('#badgesCount').textContent = B.length;
+    $('#badgeStack').innerHTML = B.slice(0, 3).map(function (b) { return '<img src="' + esc(b.img) + '" alt="" loading="lazy">'; }).join('');
+
+    function build() {
+      built = true;
+      var groups = ['all'].concat(B.map(group).filter(function (g, i, a) { return a.indexOf(g) === i; }));
+      $('#badgeFilters').innerHTML = groups.map(function (g) {
+        var n = g === 'all' ? B.length : B.filter(function (b) { return group(b) === g; }).length;
+        return '<button role="tab" data-g="' + esc(g) + '" aria-selected="' + (g === 'all') + '" class="' + (g === 'all' ? 'on' : '') + '">' + (g === 'all' ? 'All' : esc(g)) + ' <small>' + n + '</small></button>';
+      }).join('');
+      grid.innerHTML = B.map(function (b, i) {
+        return '<button class="bm-tile" data-i="' + i + '" style="--d:' + (i * 0.035).toFixed(3) + 's">' +
+          '<span class="bm-img"><img src="' + esc(b.img) + '" alt="" loading="lazy"></span>' +
+          '<b>' + esc(b.name) + '</b><small>' + esc(group(b)) + ' · ' + when(b.date) + '</small></button>';
+      }).join('');
+      $$('#badgeFilters button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filter = btn.dataset.g;
+          $$('#badgeFilters button').forEach(function (x) { var on = x === btn; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+          $$('.bm-tile', grid).forEach(function (t) { t.hidden = !(filter === 'all' || group(B[+t.dataset.i]) === filter); });
+          if (cur >= 0) showGrid();
+        });
+      });
+      grid.addEventListener('click', function (e) { var t = e.target.closest('.bm-tile'); if (t) showDetail(+t.dataset.i, t); });
+    }
+
+    function showDetail(i, fromTile) {
+      var b = B[i], list = shown(), pos = list.indexOf(i);
+      cur = i;
+      detail.innerHTML =
+        '<div class="bm-art"><img src="' + esc(b.img) + '" alt="' + esc(b.name) + ' badge"></div>' +
+        '<div class="bm-info">' +
+          '<button class="bm-back" data-act="back">← All badges</button>' +
+          '<h3>' + esc(b.name) + '</h3>' +
+          '<div class="bm-meta"><span>Issued by <b>' + esc(b.issuer) + '</b></span><span>Earned <b>' + when(b.date) + '</b></span></div>' +
+          (b.description ? '<p>' + esc(b.description) + '</p>' : '') +
+          (b.skills.length ? '<h4 class="ov-h">Skills</h4><div class="chips">' + b.skills.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
+          '<div class="bm-nav"><button class="btn btn-ghost btn-small" data-act="prev"' + (pos <= 0 ? ' disabled' : '') + '>← Previous</button>' +
+          '<span class="bm-pos">' + (pos + 1) + ' / ' + list.length + '</span>' +
+          '<button class="btn btn-ghost btn-small" data-act="next"' + (pos >= list.length - 1 ? ' disabled' : '') + '>Next →</button></div>' +
+        '</div>';
+      grid.hidden = true; detail.hidden = false; bodyEl.scrollTop = 0;
+      var art = $('.bm-art img', detail), src = fromTile && $('img', fromTile);
+      if (src && art.animate && !reduceMotion) {   // FLIP: the badge flies from its tile into place
+        var a = src.getBoundingClientRect(), z = art.getBoundingClientRect();
+        if (z.width) art.animate([{ transform: 'translate(' + (a.left - z.left) + 'px,' + (a.top - z.top) + 'px) scale(' + (a.width / z.width) + ')', transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+      $('[data-act="back"]', detail).focus({ preventScroll: true });
+    }
+    function showGrid() {
+      var was = cur; cur = -1; detail.hidden = true; grid.hidden = false;
+      var t = $('.bm-tile[data-i="' + was + '"]', grid); if (t && !t.hidden) t.focus({ preventScroll: true });
+    }
+    function step(d) { if (cur < 0) return; var list = shown(), p = list.indexOf(cur) + d; if (p >= 0 && p < list.length) showDetail(list[p]); }
+    detail.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-act]'); if (!a) return;
+      if (a.dataset.act === 'back') showGrid(); else step(a.dataset.act === 'next' ? 1 : -1);
+    });
+
+    function open() {
+      if (!built) build();
+      lastFocus = document.activeElement;
+      ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('badges-open'); document.body.style.overflow = 'hidden';
+      if (cur >= 0) showGrid();
+      $('#badgeSub').textContent = B.length + ' badges earned · select one to see what it covers';
+      setTimeout(function () { $('#badgeClose').focus({ preventScroll: true }); }, 60);
+    }
+    function close() {
+      ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('badges-open'); document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+    opener.addEventListener('click', open);
+    $('#badgeClose').addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!ov.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (cur >= 0 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); return; }
+      if (e.key === 'Tab') {   // keep focus inside the dialog
+        var f = $$('button:not([disabled]), [href]', box).filter(function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
   })();
 
   /* ═════════ Contact form (Web3Forms) ═════════ */
@@ -685,7 +981,7 @@
       var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
       if (!name || !email || !msg) return set('Please fill in every field.', 'err');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return set('Please enter a valid email address.', 'err');
-      if (f.access_key.value === 'YOUR_WEB3FORMS_ACCESS_KEY') return set('The contact form is not configured yet — please email me directly.', 'err');
+      if (f.access_key.value === 'YOUR_WEB3FORMS_ACCESS_KEY') return set('The contact form is not configured yet. Please email me directly.', 'err');
       var btn = $('button[type=submit]', f); btn.disabled = true; set('Sending…');
       fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(f) })
         .then(function (r) { return r.json(); })
@@ -695,141 +991,6 @@
         })
         .catch(function () { set('Network error. Please try again or email me directly.', 'err'); })
         .then(function () { btn.disabled = false; });
-    });
-  })();
-
-  /* ═════════ Terminal ═════════ */
-  (function terminal() {
-    var panel = $('#kcTerminal'), toggle = $('#terminalToggle'), input = $('#terminalInput'), out = $('#terminalOutput'), tbody = $('#terminalBody');
-    var hist = [], hi = -1;
-    function print(html) { var d = document.createElement('div'); d.innerHTML = html; out.appendChild(d); tbody.scrollTop = tbody.scrollHeight; }
-    function setOpen(open) {
-      panel.classList.toggle('open', open); toggle.classList.toggle('active', open); $('#navTerminal').classList.toggle('active', open);
-      if (open) { if (!out.childNodes.length) welcome(); setTimeout(function () { input.focus(); }, 100); }
-    }
-    function welcome() {
-      print('<span class="t-accent">✿ ─────────────────────────────── ✿</span>');
-      print('  <span class="t-pink">Kenneth Cueto · Evernight Terminal</span>');
-      print('<span class="t-accent">✿ ─────────────────────────────── ✿</span>');
-      print('Type <span class="t-cmd">help</span> to see available commands.');
-      print('<span class="t-muted">Ctrl+` toggles this terminal.</span>');
-      print('');
-    }
-    toggle.addEventListener('click', function () { setOpen(!panel.classList.contains('open')); });
-    $('#terminalClose').addEventListener('click', function () { setOpen(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.ctrlKey && e.key === '`') { e.preventDefault(); setOpen(!panel.classList.contains('open')); }
-      if (e.key === 'Escape' && panel.classList.contains('open') && !modal.classList.contains('open')) setOpen(false);
-    });
-    tbody.addEventListener('click', function (e) {
-      if (e.target.dataset && e.target.dataset.open) { openModal(e.target.dataset.open); return; }
-      input.focus();
-    });
-    function listProjects(filter) {
-      (filter ? [filter] : ['academic', 'casual', 'longterm']).forEach(function (c) {
-        var list = PROJECTS.filter(function (p) { return p.category === c; });
-        print('<span class="t-pink">' + Viz.CAT_LABEL[c] + '</span> <span class="t-muted">(' + list.length + ')</span>');
-        list.forEach(function (p) {
-          var tag = p.status === 'Completed' ? '<span class="t-pink">[done]</span>' : p.status === 'Ongoing' ? '<span class="t-pink">[ongoing]</span>' : p.status === 'In Design' ? '<span class="t-muted">[design]</span>' : '<span class="t-accent">[wip]</span>';
-          print('  ✦ <span class="t-link" data-open="' + p.id + '">' + esc(p.short) + '</span> ' + tag + ' <span class="t-muted">' + p.id + '</span>');
-        });
-      });
-      print(''); print('<span class="t-muted">Click a name, or type: open &lt;id&gt;</span>');
-    }
-    var cmds = {
-      help: function () {
-        print('<span class="t-pink">Available commands</span>');
-        [['whoami', 'Who is Kenneth?'], ['education', 'Academic background'], ['skills', 'Technical skills'],
-         ['projects [--academic|--casual|--longterm]', 'List projects'], ['open &lt;id&gt;', 'Open a project case file'],
-         ['sky', 'Show the projects constellation'], ['bloom', 'Release memoria'], ['jelly', 'Call the jellyfish'], ['remember', 'Make the shattered pane whole'],
-         ['certs', 'Certifications'], ['neofetch', 'Profile card'], ['goto &lt;section&gt;', 'Jump to a section'],
-         ['echo &lt;text&gt;', 'Echo text'], ['history', 'Command history'], ['clear', 'Clear the screen'], ['exit', 'Close terminal']
-        ].forEach(function (c) { print('  <span class="t-cmd">' + c[0] + '</span> <span class="t-muted">— ' + c[1] + '</span>'); });
-        print(''); print('<span class="t-muted">Try: sudo hire kenneth</span>');
-      },
-      whoami: function () {
-        print('<span class="t-head">Kenneth Cueto</span>'); print('University Student · Aspiring Data Scientist'); print('');
-        print('A curious builder who sits at the crossroads of technology and data. I prototype with local LLMs, study computer vision, and hunt patterns in data. When I\'m not coding, I\'m earning certifications and chasing the next project idea.');
-      },
-      education: function () {
-        print('<span class="t-pink">Education</span>'); print('  <span class="t-head">Bachelor of Industrial Technology</span>');
-        print('  Major in Computer Technology <span class="t-muted">(undergraduate, in progress)</span>'); print(''); print('Career goal: <span class="t-accent">Data Science</span>');
-      },
-      skills: function () {
-        print('<span class="t-pink">Technical skills</span>');
-        print('  <span class="t-accent">Frontend  </span> HTML5 · CSS3 · JavaScript · React');
-        print('  <span class="t-accent">Backend   </span> Python · Flask · SQL · Pandas · Node.js');
-        print('  <span class="t-accent">AI / ML   </span> OpenCV · Ollama · LangChain · TensorFlow · PyTorch');
-        print('  <span class="t-accent">Analytics </span> Excel · Tableau · Matplotlib · Streamlit');
-        print('  <span class="t-accent">Mobile/IoT</span> Flutter · ESP32 · Firebase');
-        print('  <span class="t-accent">Tools     </span> Git · GitHub · VS Code · Docker · Linux');
-      },
-      certs: function () {
-        print('<span class="t-pink">Certifications</span>');
-        print('  <span class="t-head">Professional</span>'); print('    ✦ Google Data Analytics — Coursera'); print('    ✦ IBM AI Developer — Coursera');
-        print('  <span class="t-head">Specializations</span>'); print('    ✦ Data Analysis &amp; Visualization Foundations — IBM'); print('    ✦ Python for Everybody — University of Michigan');
-        print('  <span class="t-head">Training</span>'); print('    ✦ Data Analytics Training — YouView Company');
-      },
-      neofetch: function () {
-        var rows = [['Role', 'University Student'], ['Goal', 'Data Scientist'], ['Major', 'Computer Technology'], ['Stack', 'Python · JS · SQL · Dart'],
-          ['AI', 'Ollama · OpenCV · PyTorch'], ['Certs', '5'], ['Projects', counts.all + ' (' + counts.academic + ' academic · ' + counts.casual + ' casual · ' + counts.longterm + ' long-term)'], ['Theme', 'Evernight · Memoria']];
-        var art = ['   ▄▀▀▀▀▀▄  ', '  █ ░ ✿ ░ █ ', '  ▀▄▄▄▄▄▄▀  ', '   ╎ ╎╎ ╎   ', '   ╎ ╎╎ ╎   ', '    ╎  ╎    ', '            ', '            '];
-        print(''); print('  ' + ' '.repeat(12) + '   <span class="t-head">Kenneth Cueto</span>');
-        rows.forEach(function (r, i) { print('  <span class="t-accent">' + art[i] + '</span>   <span class="t-pink">' + r[0] + ':</span> ' + esc(r[1])); });
-        print('');
-        print('  <span style="color:#07050A">██</span><span style="color:#21151C">██</span><span style="color:#6E0B1E">██</span><span style="color:#A3142F">██</span><span style="color:#C8203F">██</span><span style="color:#FF8FB8">██</span><span style="color:#FFC1D6">██</span>');
-      },
-      sky: function () { projSection.scrollIntoView({ behavior: 'auto' }); setTimeout(toSky, 60); print('Opening the constellation… <span class="t-pink">✦</span>'); },
-      bloom: function () { burst(innerWidth / 2, innerHeight / 2, 30); if (heroScene && window.scrollY < heroEl.offsetHeight) heroScene.burst(); print('<span class="t-pink">✿</span> memoria released.'); },
-      jelly: function () {
-        if (!bloomScene) { print('<span class="t-muted">The jellyfish are resting (WebGL unavailable or reduced motion).</span>'); return; }
-        bloomScene.attract(innerWidth / 2, innerHeight / 2, true); print('<span class="t-pink">~</span> the jellyfish drift closer…');
-      },
-      remember: function () {
-        if (!heroScene || window.scrollY > heroEl.offsetHeight * 0.5) { print('<span class="t-muted">Scroll back to the top to see the pane.</span>'); return; }
-        heroScene.remember(); print('<span class="t-pink">◇</span> the fragments remember their shape.');
-      },
-      clear: function () { out.innerHTML = ''; },
-      exit: function () { setOpen(false); },
-      history: function () { if (!hist.length) return print('<span class="t-muted">No history yet.</span>'); hist.forEach(function (c, i) { print('  <span class="t-muted">' + (i + 1) + '</span>  ' + esc(c)); }); }
-    };
-    function gotoSection(arg) {
-      var map = { home: 'hero', about: 'about', skills: 'skills', projects: 'projects', achievements: 'achievements', certs: 'achievements', credentials: 'achievements', contact: 'contact' };
-      var id = map[arg];
-      if (!id) { print('<span class="t-err">Unknown section:</span> ' + esc(arg)); print('<span class="t-muted">Available: home, about, skills, projects, credentials, contact</span>'); return; }
-      $('#' + id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); print('Navigating to <span class="t-accent">' + arg + '</span>…');
-    }
-    function run(raw) {
-      var line = raw.trim(); if (!line) return;
-      hist.push(line); hi = hist.length;
-      print('<span class="t-cmd">visitor@evernight:~$</span> ' + esc(line));
-      var parts = line.split(/\s+/), cmd = parts[0].toLowerCase(), args = parts.slice(1).join(' ');
-      if (cmds[cmd]) cmds[cmd]();
-      else if (cmd === 'projects' || (cmd === 'ls' && args === 'projects')) {
-        var f = { '--academic': 'academic', '--casual': 'casual', '--longterm': 'longterm', '--long-term': 'longterm' }[args.toLowerCase()];
-        if (args && !f && cmd === 'projects') print('<span class="t-err">Unknown filter:</span> ' + esc(args)); else listProjects(f);
-      }
-      else if (cmd === 'open') { if (!openModal(args.toLowerCase())) { print('<span class="t-err">No project with id</span> ' + esc(args || '(missing)')); print('<span class="t-muted">Type projects to see ids.</span>'); } else print('Opening case file <span class="t-pink">' + esc(args) + '</span>…'); }
-      else if (cmd === 'goto' || cmd === 'cd') gotoSection(args.toLowerCase());
-      else if (cmd === 'echo') print(esc(args));
-      else if (cmd === 'date') print(new Date().toLocaleString());
-      else if (cmd === 'sudo' && args.toLowerCase() === 'hire kenneth') { print('<span class="t-pink">✿ Excellent decision!</span>'); print('Kenneth has been added to your team.'); print('<span class="t-muted">(This may or may not be legally binding.)</span>'); burst(innerWidth / 2, innerHeight / 2, 24); }
-      else if (cmd === 'sudo') print('<span class="t-err">Permission denied.</span> Nice try though.');
-      else if (cmd === 'ls') print('about/  skills/  projects/  credentials/  contact/');
-      else if (cmd === 'pwd') print('/home/visitor/evernight-portfolio');
-      else if (cmd === 'cat' && args === 'readme.md') { print('<span class="t-head"># Kenneth Cueto — Portfolio</span>'); print('University Student | Aspiring Data Scientist'); print('<span class="t-muted">Built with HTML, CSS, vanilla JS and three.js. Theme: Evernight · Memoria.</span>'); }
-      else if (cmd === 'cat') print('<span class="t-err">cat:</span> ' + esc(args || 'missing file') + ': No such file <span class="t-muted">(try readme.md)</span>');
-      else if (cmd === 'rm' && args.indexOf('-rf') > -1) print('<span class="t-err">Nice try!</span> This portfolio is protected by moonlight.');
-      else if (/^(hello|hi|hey)$/.test(cmd)) print('Hey there! Type <span class="t-cmd">help</span> to explore.');
-      else if (cmd === 'coffee') print('☕ Brewing… <span class="t-pink">done!</span> +10 productivity.');
-      else if (cmd === 'moon') print('<span class="t-pink">☾</span> Even the longest night keeps its stars.');
-      else { print('<span class="t-err">Command not found:</span> ' + esc(cmd)); print('Type <span class="t-cmd">help</span> for available commands.'); }
-      print('');
-    }
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { run(input.value); input.value = ''; }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) { hi--; input.value = hist[hi]; } }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } }
     });
   })();
 
@@ -846,7 +1007,7 @@
     document.addEventListener('mouseover', function (e) {
       var t = e.target;
       ring.classList.toggle('view', !!t.closest('.p-card'));
-      ring.classList.toggle('hover', !t.closest('.p-card') && !!t.closest('a, button, input[type=range], .arch-node, .gesture, .tag, .skill-card, #skyCanvas, #heroCanvas, .cert-slide'));
+      ring.classList.toggle('hover', !t.closest('.p-card') && !!t.closest('a, button, input[type=range], .arch-node, .gesture, .tag, .skill-card, #skyCanvas, #heroCanvas, #hymnCanvas, #heroCanvasLight, .cert-slide'));
     });
     (function loop() {
       rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; gx += (mx - gx) * 0.08; gy += (my - gy) * 0.08;
@@ -874,6 +1035,16 @@
       el.addEventListener('mouseleave', function () { el.style.transform = ''; });
     });
   }
+
+  /* ═════════ Theme toggle: close the phone menu; re-measure the nav once the theme has changed ═════════ */
+  if (TH) TH.on(function () { setTimeout(moveIndicator, 60); });
+  $$('.theme-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = b.getBoundingClientRect();
+      if (b.classList.contains('mn-theme')) setMenu(false);
+      void r;   // the switch itself (theme.js) carries the light, feathers and cracks
+    });
+  });
 
   onScroll();
   setTimeout(moveIndicator, 300);

@@ -1,0 +1,398 @@
+/* ════════════════════════════════════════════════════════════════════
+   light.css: Columbina, the light theme (and the theme toggle itself)
+
+   Palette (five colours, each with one job):
+     #EBEFF5 pearl    60%  the page, cards are white over it
+     #C6D1E2 mist     30%  bands, hairlines, feather shading, quiet fills
+     #1F2132 ink           text, headings, primary buttons, outlines
+     #7C9CD0 soft blue      10%  the one bright accent: halos, active states, counts
+     #4F6EA6 deep soft blue   the text-safe accent: numerals, chapter titles, links
+   (two shades are derived, never new hues: #8A97B1 deep mist, #33364F soft ink)
+
+   Motifs: halos, feathers, seraph wings, doves, and the trilune (waxing,
+   full and waning moon: Columbina's three moons) in place of the flower.
+   The token block re-maps the Evernight palette:
+     --ink-* → pearl and white   --red-* → ink and deep blue   --pink-* → soft blue
+     --c-*   (rgb triplets used inside rgba()) → the same mapping
+   Everything else is scoped to [data-theme="light"], except the toggle
+   buttons and the theme transition, which both themes use.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── one world at a time ── */
+html:not([data-theme="light"]) .co-only { display: none !important; }
+[data-theme="light"] .ev-only { display: none !important; }
+
+:root[data-theme="light"] {
+    --ink-900: #EBEFF5;
+    --ink-800: #E3E8F0;
+    --ink-700: #FFFFFF;
+    --ink-600: #D9E0EB;
+    --ink-500: #C6D1E2;
+
+    --red-800: #1F2132;
+    --red-700: #1F2132;
+    --red-500: #33364F;
+    --red-400: #4F6EA6;
+    --red-glow: rgba(79, 110, 166, .2);
+    --red-line: #C6D1E2;
+    --red-faint: rgba(198, 209, 226, .35);
+
+    --pink-400: #7C9CD0;
+    --pink-300: #4F6EA6;
+    --pink-glow: rgba(124, 156, 208, .26);
+
+    --text: #1F2132;
+    --muted: #565A70;
+    --heading: #1F2132;
+
+    --shadow: 0 24px 60px -24px rgba(31, 33, 50, .25);
+    --glass: linear-gradient(160deg, rgba(255, 255, 255, .92), rgba(235, 239, 245, .94));
+
+    --c-red: 138, 151, 177; --c-pink: 124, 156, 208; --c-crim: 198, 209, 226; --c-ink: 255, 255, 255; --c-wine: 198, 209, 226; --c-wine2: 198, 209, 226;
+    --c-void: 235, 239, 245; --c-void2: 246, 248, 251; --c-blush: 255, 255, 255; --c-rose: 255, 255, 255; --c-maroon: 235, 239, 245; --c-ink2: 235, 239, 245;
+    --c-shade: 31, 33, 50; --sh-k: .25; --err: #7C9CD0; --on-pink: #FFFFFF;
+    color-scheme: light;
+}
+
+/* ═════════ Theme toggle & chimes (both themes) ═════════ */
+.theme-toggle, .sound-toggle {
+    position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center; overflow: hidden;
+    border-radius: 12px; border: 1px solid var(--red-line); background: rgba(var(--c-void), .5); color: var(--pink-400);
+    transition: border-color .3s, background .3s, transform .35s var(--spring), width .5s var(--ease), opacity .35s, border-width .4s, box-shadow .3s;
+}
+.theme-toggle:hover, .sound-toggle:hover { border-color: var(--pink-400); box-shadow: 0 0 18px -4px var(--pink-glow); transform: translateY(-1px); }
+.theme-toggle:active { transform: scale(.92); }
+.theme-toggle svg, .sound-toggle svg { position: absolute; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s var(--spring), opacity .35s; }
+.tt-moon { color: var(--pink-300); }
+[data-theme="light"] .theme-toggle, [data-theme="light"] .sound-toggle { color: #1F2132; background: rgba(255, 255, 255, .75); border-color: #C6D1E2; }
+[data-theme="light"] .theme-toggle:hover, [data-theme="light"] .sound-toggle:hover { border-color: #7C9CD0; box-shadow: 0 0 0 4px rgba(124, 156, 208, .1); }
+.tt-moon .tt-petal { stroke: var(--red-400); }
+.tt-halo { opacity: 0; transform: translateY(14px) rotate(-40deg) scale(.6); }
+[data-theme="light"] .theme-toggle { color: var(--red-400); background: rgba(255, 255, 255, .7); }
+[data-theme="light"] .tt-moon { opacity: 0; transform: translateY(-14px) rotate(60deg) scale(.6); }
+[data-theme="light"] .tt-halo { opacity: 1; transform: none; }
+[data-theme="light"] .tt-halo circle { stroke: #7C9CD0; }
+.sound-toggle { color: var(--red-400); background: rgba(255, 255, 255, .7); }
+.sound-toggle .st-wave { opacity: 0; }
+.sound-toggle[aria-pressed="true"] .st-wave { opacity: 1; }
+.sound-toggle[aria-pressed="true"] .st-mute { opacity: 0; }
+.sound-toggle path { transition: opacity .25s; }
+.navbar.quiet .theme-toggle, .navbar.quiet .sound-toggle { width: 0; opacity: 0; border-width: 0; pointer-events: none; }
+.mn-actions { display: flex; align-items: center; gap: 12px; }
+.mn-theme, .mn-sound { width: 48px; height: 48px; border-radius: 50%; }
+/* phones: the chimes live in the menu, the theme toggle stays in the bar */
+@media (max-width: 640px) {
+    .navbar .sound-toggle { display: none; }
+    .navbar .theme-toggle { width: 38px; height: 38px; }
+    .nav-actions { gap: 6px; }
+}
+
+/* ═════════ The switch: theme.js draws it in stages on one canvas ═════════ */
+.theme-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9000; pointer-events: none; transition: opacity .6s cubic-bezier(.4, 0, .2, 1); }
+.theme-fx.out { opacity: 0; }
+
+/* ═════════ Columbina: page ═════════ */
+[data-theme="light"] body::before {
+    background:
+        radial-gradient(1100px 720px at 86% -14%, rgba(255, 255, 255, .95), transparent 62%),
+        radial-gradient(900px 640px at -12% 108%, rgba(198, 209, 226, .75), transparent 62%),
+        radial-gradient(640px 480px at 18% 28%, rgba(255, 255, 255, .55), transparent 70%),
+        linear-gradient(180deg, #E3E8F0 0%, #EBEFF5 34%, #EBEFF5 100%);
+}
+[data-theme="light"] .grain { opacity: .02; }
+[data-theme="light"] .neb-a { background: radial-gradient(circle, rgba(198, 209, 226, .55), transparent 62%); }
+[data-theme="light"] .neb-b { background: radial-gradient(circle, rgba(79, 110, 166, .07), transparent 60%); }
+[data-theme="light"] .cursor-glow { background: radial-gradient(circle, rgba(255, 255, 255, .75), rgba(198, 209, 226, .25) 40%, transparent 65%); }
+/* a soft halo for a cursor */
+[data-theme="light"] .cur-ring { border-color: rgba(124, 156, 208, .75); box-shadow: 0 0 0 3px rgba(255, 255, 255, .75), 0 0 12px rgba(124, 156, 208, .25); }
+[data-theme="light"] .cur-ring.hover { border-color: #7C9CD0; }
+[data-theme="light"] .cur-ring.view { background: rgba(255, 255, 255, .94); border-color: #1F2132; }
+[data-theme="light"] .cur-ring span { color: #1F2132; }
+[data-theme="light"] .cur-dot svg { filter: drop-shadow(0 1px 3px rgba(31, 33, 50, .35)); }
+[data-theme="light"] ::selection { background: rgba(124, 156, 208, .18); color: #1F2132; }
+[data-theme="light"] :focus-visible { outline-color: #7C9CD0; }
+
+/* ── loader: the halo draws, the waxing and waning moons glide in to the full moon, the wings unfold ── */
+[data-theme="light"] .loader { background: radial-gradient(circle at 50% 42%, #FFFFFF, #EBEFF5 70%); }
+.loader-sigil { width: 200px; height: 172px; overflow: visible; filter: drop-shadow(0 8px 22px rgba(31, 33, 50, .18)); }
+.ls-halo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lsDraw .8s var(--ease) .05s forwards; }
+.ls-moon { opacity: 0; transform: scale(.6); transform-origin: 0 0; animation: lsMoon .6s var(--spring) .25s forwards; }
+.ls-wax { opacity: 0; transform: translateX(-26px); animation: lsMoonSide .7s var(--ease) .35s forwards; }
+.ls-wan { opacity: 0; transform: translateX(26px); animation: lsMoonSide .7s var(--ease) .35s forwards; }
+.ls-w { transform: scale(0) rotate(-24deg); transform-origin: 0 0; animation: lsWing .8s var(--spring) var(--d) forwards; }
+.ls-glow { transform-origin: 0 0; animation: lsGlow 2.6s ease-in-out infinite; }
+@keyframes lsDraw { to { stroke-dashoffset: 0; } }
+@keyframes lsMoon { to { opacity: 1; transform: none; } }
+@keyframes lsMoonSide { to { opacity: 1; transform: none; } }
+@keyframes lsWing { to { transform: none; } }
+@keyframes lsGlow { 50% { transform: scale(1.1); opacity: .5; } }
+[data-theme="light"] .loader-name { color: #1F2132; }
+
+/* ── navbar ── */
+[data-theme="light"] .navbar.scrolled { background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(235, 239, 245, .82)); border-color: #C6D1E2; box-shadow: 0 18px 44px -28px rgba(31, 33, 50, .35), inset 0 1px 0 #fff; }
+[data-theme="light"] .navbar.scrolled::after { background: linear-gradient(90deg, transparent, #7C9CD0, transparent); opacity: .35; }
+[data-theme="light"] .navbar.quiet { background: rgba(255, 255, 255, .7); border-color: #C6D1E2; }
+[data-theme="light"] .nav-links { background: rgba(255, 255, 255, .65); border-color: #C6D1E2; }
+[data-theme="light"] .nav-link i { color: #4F6EA6; }
+[data-theme="light"] .nav-link.active i { color: #7C9CD0; }
+[data-theme="light"] .nav-indicator { background: #FFFFFF; border-color: #C6D1E2; box-shadow: 0 6px 16px -8px rgba(31, 33, 50, .3), inset 0 -2px 0 #7C9CD0; }
+[data-theme="light"] .roll > span::after { color: #4F6EA6; }
+[data-theme="light"] .nav-cta, [data-theme="light"] .btn-primary { background: linear-gradient(135deg, #33364F, #1F2132); border-color: #1F2132; color: #FFFFFF; }
+[data-theme="light"] .nav-cta::before, [data-theme="light"] .btn::before { background: linear-gradient(110deg, #4F6EA6, #7C9CD0); }
+[data-theme="light"] .nav-cta:hover, [data-theme="light"] .btn-primary:hover, [data-theme="light"] .btn-ghost:hover, [data-theme="light"] .btn-small:hover { color: #FFFFFF; }
+[data-theme="light"] .btn-ghost { background: rgba(255, 255, 255, .7); border-color: #C6D1E2; }
+[data-theme="light"] .ring-track { stroke: #C6D1E2; }
+[data-theme="light"] .ring-fill { stroke: #7C9CD0; filter: none; }
+[data-theme="light"] .logo-flower { filter: drop-shadow(0 2px 4px rgba(31, 33, 50, .2)); }
+[data-theme="light"] .brand-text small { color: #4F6EA6; }
+[data-theme="light"] .hamburger { background: rgba(255, 255, 255, .75); border-color: #C6D1E2; }
+[data-theme="light"] .mobile-nav { background: radial-gradient(circle at 80% 10%, #FFFFFF, #EBEFF5 65%); }
+[data-theme="light"] .rail-tick b { border-color: #4F6EA6; }
+[data-theme="light"] .rail-tick.active b { background: #7C9CD0; border-color: #7C9CD0; box-shadow: none; }
+
+/* ── hero ── */
+#heroCanvasLight { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.no-webgl #heroCanvasLight { display: none; }
+[data-theme="light"] .hero-title { text-shadow: 0 8px 34px rgba(31, 33, 50, .12); }
+[data-theme="light"] .hero-title .accent .ch { background-image: linear-gradient(120deg, #4F6EA6 10%, #7C9CD0 50%, #4F6EA6 90%); }
+[data-theme="light"] .hero-eyebrow { color: #565A70; }
+[data-theme="light"] .caret { color: #7C9CD0; }
+[data-theme="light"] .hero-stats b { color: #1F2132; }
+[data-theme="light"] .hero-stats li { border-left-color: #C6D1E2; }
+[data-theme="light"] .hero-stats li:first-child { border-left-color: #7C9CD0; }
+[data-theme="light"] .scroll-cue span { background: linear-gradient(#7C9CD0, transparent); }
+[data-theme="light"] .memory-tip { background: rgba(255, 255, 255, .97); border-color: #C6D1E2; box-shadow: 0 20px 44px -22px rgba(31, 33, 50, .35), inset 0 2px 0 #7C9CD0; }
+[data-theme="light"] .memory-tip small { color: #4F6EA6; }
+/* no-WebGL: the seraph as a still SVG, wings breathing */
+.seraph-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 12px 30px rgba(31, 33, 50, .18)); }
+.seraph-svg .sw { transform-origin: 0 0; animation: swBreathe 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.seraph-svg .sw.l { animation-name: swBreatheL; }
+@keyframes swBreathe { 50% { transform: rotate(-4deg) scale(1.03); } }
+@keyframes swBreatheL { 50% { transform: rotate(4deg) scale(1.03); } }
+[data-theme="light"] .hero-fallback { width: min(460px, 40vw); }
+
+/* ── creatures ── */
+.dove-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .95; transition: opacity 1.6s var(--ease); }
+.dove-layer.dim { opacity: .8; }
+
+/* ── marquee & section heads ── */
+[data-theme="light"] .marquee { background: linear-gradient(90deg, rgba(198, 209, 226, .75), rgba(255, 255, 255, .9), rgba(198, 209, 226, .75)); border-color: #C6D1E2; }
+[data-theme="light"] .marquee-item { color: #1F2132; }
+[data-theme="light"] .section-band { background: linear-gradient(180deg, transparent, rgba(198, 209, 226, .38) 15%, rgba(198, 209, 226, .38) 85%, transparent); }
+[data-theme="light"] .section-head::before { -webkit-text-stroke: 1px rgba(79, 110, 166, .22); }
+/* the numeral sits inside a halo, flanked by the waxing and waning moons */
+[data-theme="light"] .section-head::after {
+    content: ''; position: absolute; left: 50%; top: 50%; z-index: -1; width: clamp(160px, 22vw, 270px); aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, calc(-56% + var(--par, 0px)));
+    border: 1px solid #C6D1E2; box-shadow: 0 0 0 10px rgba(255, 255, 255, .4), 0 0 0 11px rgba(198, 209, 226, .6), 0 0 80px rgba(255, 255, 255, .9);
+    pointer-events: none;
+}
+[data-theme="light"] .chapter { color: #4F6EA6; }
+[data-theme="light"] .chapter::before, [data-theme="light"] .chapter::after { width: 12px; height: 16px; }
+[data-theme="light"] .chapter::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Cpath d='M0 -6.5 A6.5 6.5 0 0 1 0 6.5 A2.7 6.5 0 0 0 0 -6.5Z' fill='%234F6EA6'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-theme="light"] .chapter::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Cpath d='M0 -6.5 A6.5 6.5 0 0 0 0 6.5 A2.7 6.5 0 0 1 0 -6.5Z' fill='%234F6EA6'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* under every title: the trilune between two hairlines */
+[data-theme="light"] .section-title::after {
+    content: ''; display: block; width: 190px; height: 18px; margin: 14px auto 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-95 -9 190 18'%3E%3Cpath d='M-92 0 H-30 M30 0 H92' stroke='%23C6D1E2' stroke-width='1'/%3E%3Cpath d='M-17 -6 A6 6 0 0 1 -17 6 A2.5 6 0 0 0 -17 -6Z' fill='%231F2132'/%3E%3Ccircle r='6.6' fill='%23fff' stroke='%237C9CD0' stroke-width='1.4'/%3E%3Cpath d='M17 -6 A6 6 0 0 0 17 6 A2.5 6 0 0 1 17 -6Z' fill='%231F2132'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+[data-theme="light"] .section-head.pulse::before { animation-name: numPulseL; }
+@keyframes numPulseL { 0% { -webkit-text-stroke-color: rgba(124, 156, 208, .75); text-shadow: 0 0 40px rgba(255, 255, 255, 1); } 100% { -webkit-text-stroke-color: rgba(79, 110, 166, .22); text-shadow: none; } }
+
+/* ── about: medallion ── */
+[data-theme="light"] .md-ring1 { border-color: rgba(138, 151, 177, .6); }
+[data-theme="light"] .md-ring2 { background: radial-gradient(circle, #FFFFFF, rgba(198, 209, 226, .45) 72%); border-color: #7C9CD0; box-shadow: 0 0 60px -14px rgba(31, 33, 50, .25), inset 0 0 40px rgba(198, 209, 226, .8); }
+[data-theme="light"] .md-flower { filter: drop-shadow(0 16px 20px rgba(31, 33, 50, .18)); }
+[data-theme="light"] .md-initials { place-items: end center; padding-bottom: 15%; font-size: clamp(30px, 4vw, 42px); letter-spacing: .12em; color: #1F2132; text-shadow: 0 4px 16px rgba(255, 255, 255, .95); }
+[data-theme="light"] .md-flower { inset: 10%; width: 80%; height: 80%; top: 4%; }
+[data-theme="light"] .md-orbit i { background: #7C9CD0; box-shadow: none; }
+[data-theme="light"] .md-orbit i:nth-child(2) { background: #1F2132; }
+[data-theme="light"] .md-orbit i:nth-child(3) { background: #4F6EA6; }
+[data-theme="light"] .fact-k { color: #4F6EA6; }
+
+/* ── skills: a quill ornament on each card; the sphere's heart becomes the trilune ── */
+[data-theme="light"] .skill-card {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M54 4 C 40 8, 22 20, 12 44 C 20 32, 32 22, 46 16 C 34 24, 24 34, 16 46 C 30 38, 46 26, 54 4 Z' fill='%23fff' stroke='%23C6D1E2' stroke-width='1.2'/%3E%3Cpath d='M54 4 C 38 18, 22 36, 6 56' stroke='%238A97B1' stroke-width='1' fill='none'/%3E%3Ccircle cx='54' cy='4' r='1.6' fill='%237C9CD0'/%3E%3C/svg%3E"), var(--glass);
+    background-repeat: no-repeat; background-position: right 10px bottom 10px, 0 0; background-size: 44px, auto; border-color: #C6D1E2;
+}
+[data-theme="light"] .skill-card::before { background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 0%), rgba(198, 209, 226, .45), transparent 60%); }
+[data-theme="light"] .sk-icon { background: #FFFFFF; border-color: #C6D1E2; color: #1F2132; box-shadow: inset 0 -2px 0 #EBEFF5; }
+[data-theme="light"] .chip { background: rgba(255, 255, 255, .8); border-color: #C6D1E2; color: #565A70; }
+[data-theme="light"] .chip.strong { background: #FFFFFF; border-color: #1F2132; color: #1F2132; }
+[data-theme="light"] .tag-sphere::before { background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, .9), rgba(198, 209, 226, .25) 70%); border-color: #C6D1E2; }
+[data-theme="light"] .tag-sphere::after {
+    width: 92px; height: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-46 -20 92 40'%3E%3Ccircle r='15' fill='%23fff' stroke='%237C9CD0' stroke-width='2'/%3E%3Ccircle r='10' fill='%23EBEFF5' stroke='%231F2132' stroke-width='1.4'/%3E%3Cpath d='M-26 -9 A9 9 0 0 1 -26 9 A3.8 9 0 0 0 -26 -9Z' fill='%231F2132'/%3E%3Cpath d='M26 -9 A9 9 0 0 0 26 9 A3.8 9 0 0 1 26 -9Z' fill='%231F2132'/%3E%3C/svg%3E") center / contain no-repeat;
+    filter: drop-shadow(0 4px 10px rgba(31, 33, 50, .2));
+}
+[data-theme="light"] .tag { background: rgba(255, 255, 255, .92); border-color: #C6D1E2; }
+[data-theme="light"] .tag.hl { background: #1F2132; border-color: #7C9CD0; color: #FFFFFF; box-shadow: 0 0 0 3px rgba(124, 156, 208, .15); }
+[data-theme="light"] .tag-sphere.focused::before { border-color: #7C9CD0; box-shadow: 0 0 0 8px rgba(255, 255, 255, .5), 0 0 60px -10px rgba(31, 33, 50, .2); }
+
+/* ── projects: the hymn staff ── */
+#hymnCanvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; touch-action: pan-y; }
+.sky-legend i.lg-long { background: #FF8FB8; color: #FF8FB8; }
+.sky-legend i.lg-acad { background: #C8203F; color: #C8203F; }
+.sky-legend i.lg-cas { background: #E9DDE2; color: #E9DDE2; }
+.sky-legend b { font-weight: inherit; }
+/* legend marks: a whole note, a half note, a quarter note */
+[data-theme="light"] .sky-legend i { width: 12px; height: 9px; border-radius: 50%; transform: rotate(-20deg); box-shadow: none; border: 1.6px solid #1F2132; background: #FFFFFF; color: transparent; }
+[data-theme="light"] .sky-legend i.lg-long { width: 14px; height: 11px; border-width: 2.2px; background: radial-gradient(circle at 35% 35%, #FFFFFF, #C6D1E2); }
+[data-theme="light"] .sky-legend i.lg-acad { box-shadow: 6px -6px 0 -5px #1F2132; }
+[data-theme="light"] .sky-legend i.lg-cas { background: #1F2132; }
+[data-theme="light"] .sky-legend { background: rgba(255, 255, 255, .85); border-color: #C6D1E2; }
+[data-theme="light"] .sky-tip { background: rgba(255, 255, 255, .97); border-color: #C6D1E2; box-shadow: 0 20px 40px -22px rgba(31, 33, 50, .4), inset 0 2px 0 #7C9CD0; }
+[data-theme="light"] .sky-tip small { color: #4F6EA6; }
+[data-theme="light"] .observatory { background: rgba(255, 255, 255, .88); border-color: #C6D1E2; box-shadow: 0 20px 50px -34px rgba(31, 33, 50, .35); }
+[data-theme="light"] .filter-btn.active { background: #1F2132; border-color: #1F2132; color: #FFFFFF; }
+[data-theme="light"] .filter-btn.active .count { background: #7C9CD0; color: #FFFFFF; }
+[data-theme="light"] .view-switch { background: #EBEFF5; border-color: #C6D1E2; }
+[data-theme="light"] .vs-btn.active { color: #1F2132; }
+[data-theme="light"] .vs-thumb { background: #FFFFFF; border-color: #C6D1E2; box-shadow: 0 4px 12px -6px rgba(31, 33, 50, .3), inset 0 -2px 0 #7C9CD0; }
+[data-theme="light"] .obs-count b { color: #7C9CD0; }
+[data-theme="light"] .group-title small { color: #565A70; }
+[data-theme="light"] .group-title span { color: #1F2132; }
+
+/* ── project cards: white glass, a halo arc, and seraph wings folded behind the card ──
+   In light mode the card's surface is drawn by .p-clip (z -1) so the wings
+   (z -2) sit truly behind the card and only their tips show until hover. */
+[data-theme="light"] .p-card { background: transparent; border-color: transparent; isolation: isolate; box-shadow: none; }
+[data-theme="light"] .p-clip { z-index: -1; background: linear-gradient(165deg, #FFFFFF 30%, rgba(235, 239, 245, .96)); border: 1px solid #C6D1E2; box-shadow: 0 18px 40px -30px rgba(31, 33, 50, .35); transition: border-color .3s, box-shadow .4s; }
+[data-theme="light"] .p-card:hover .p-clip, [data-theme="light"] .p-card:focus-visible .p-clip { border-color: #8A97B1; box-shadow: 0 30px 60px -30px rgba(31, 33, 50, .4), 0 0 0 4px rgba(198, 209, 226, .35); }
+[data-theme="light"] .p-card:hover, [data-theme="light"] .p-card:focus-visible { border-color: transparent; box-shadow: none; z-index: 6; }
+[data-theme="light"] .p-card::before { background: radial-gradient(420px 240px at var(--mx, 50%) var(--my, 0%), rgba(198, 209, 226, .35), transparent 60%); }
+[data-theme="light"] .p-card::after { background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .28) 48%, transparent 58%); background-size: 250% 100%; background-position: var(--sheen, 120%) 0; }
+[data-theme="light"] .p-clip::before {
+    content: ''; position: absolute; left: 50%; top: -78px; width: 60%; height: 104px; transform: translateX(-50%); border-radius: 50%;
+    border: 1.5px solid rgba(124, 156, 208, .35); box-shadow: inset 0 -6px 14px -8px rgba(198, 209, 226, .9);
+    transition: top .6s var(--ease), border-color .4s;
+}
+[data-theme="light"] .p-card:hover .p-clip::before { top: -68px; border-color: #7C9CD0; }
+[data-theme="light"] .p-water { color: #C6D1E2; }
+[data-theme="light"] .p-card:hover .p-water { opacity: .45; }
+[data-theme="light"] .p-emblem svg, [data-theme="light"] .feature-badge svg { filter: drop-shadow(0 2px 5px rgba(31, 33, 50, .22)); }
+[data-theme="light"] .p-emblem b { color: #FFFFFF; }
+[data-theme="light"] .p-mini { background: #FFFFFF; border-color: #C6D1E2; }
+[data-theme="light"] .p-open { color: #4F6EA6; }
+[data-theme="light"] .p-card:hover .p-open { color: #7C9CD0; }
+[data-theme="light"] .status-pill[data-s="In Progress"] { background: #1F2132; color: #FFFFFF; }
+[data-theme="light"] .status-pill[data-s="Completed"] { background: rgba(198, 209, 226, .45); color: #1F2132; }
+[data-theme="light"] .status-pill[data-s="Ongoing"] { background: #7C9CD0; color: #FFFFFF; }
+[data-theme="light"] .archived-tag { color: #4F6EA6; border-color: rgba(79, 110, 166, .45); }
+[data-theme="light"] .progress-track { background: #EBEFF5; }
+[data-theme="light"] .progress-fill { background: linear-gradient(90deg, #4F6EA6, #7C9CD0); box-shadow: none; }
+[data-theme="light"] .milestones span { border-color: #C6D1E2; }
+[data-theme="light"] .milestones span.done { background: #1F2132; border-color: #1F2132; color: #FFFFFF; }
+
+/* wings: the root sits just inside the card, the feathers fan out behind it */
+.p-wings { display: none; }
+[data-theme="light"] .p-wings { display: block; position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.pw { position: absolute; width: 120px; height: 102px; transition: transform .8s var(--spring), opacity .5s; }
+.pw svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 10px rgba(31, 33, 50, .14)); }
+.pw-r { left: calc(100% - 40px); transform-origin: 5.5px 44.5px; }
+.pw-l { right: calc(100% - 40px); transform-origin: 114.5px 44.5px; }
+.p-wing path { fill: url(#coFeatherGrad); stroke: #8A97B1; stroke-width: 1; stroke-linejoin: round; transition: stroke .4s; }
+.p-wing .wt3 path { fill: #FFFFFF; stroke: #C6D1E2; }
+.p-wing .wt { transform-box: view-box; transform-origin: 6px 48px; transition: transform .7s var(--spring); }
+.p-wing .wt1 { transform: rotate(30deg) scale(.78); transition-delay: .04s; }
+.p-wing .wt2 { transform: rotate(18deg) scale(.88); transition-delay: .02s; }
+/* upper pair: from the top corners, rising */
+.pw-up { top: -10px; }
+.pw-r.pw-up { transform: rotate(-32deg) scale(.6); }
+.pw-l.pw-up { transform: scaleX(-1) rotate(-32deg) scale(.6); }
+/* middle and lower pairs (long-term cards carry a full seraph) */
+.pw-mid { top: calc(50% - 44.5px); }
+.pw-r.pw-mid { left: calc(100% - 30px); transform: rotate(8deg) scale(.42); }
+.pw-l.pw-mid { right: calc(100% - 30px); transform: scaleX(-1) rotate(8deg) scale(.42); }
+.pw-low { top: calc(100% - 80px); }
+.pw-r.pw-low { transform: rotate(46deg) scale(.42); }
+.pw-l.pw-low { transform: scaleX(-1) rotate(46deg) scale(.42); }
+/* hover: the wings unfurl, the upper pair first */
+.p-card:hover .p-wing .wt, .p-card:focus-visible .p-wing .wt { transform: none; }
+.p-card:hover .p-wing .wt1 { transition-delay: .14s; }
+.p-card:hover .p-wing .wt2 { transition-delay: .08s; }
+.p-card:hover .p-wing .wt1 path, .p-card:focus-visible .p-wing .wt1 path { stroke: #1F2132; }
+.p-card:hover .pw-r.pw-up, .p-card:focus-visible .pw-r.pw-up { transform: rotate(-24deg) scale(1); }
+.p-card:hover .pw-l.pw-up, .p-card:focus-visible .pw-l.pw-up { transform: scaleX(-1) rotate(-24deg) scale(1); }
+.p-card:hover .pw-r.pw-mid, .p-card:focus-visible .pw-r.pw-mid { transform: rotate(10deg) scale(.9); }
+.p-card:hover .pw-l.pw-mid, .p-card:focus-visible .pw-l.pw-mid { transform: scaleX(-1) rotate(10deg) scale(.9); }
+.p-card:hover .pw-r.pw-low, .p-card:focus-visible .pw-r.pw-low { transform: rotate(40deg) scale(.78); }
+.p-card:hover .pw-l.pw-low, .p-card:focus-visible .pw-l.pw-low { transform: scaleX(-1) rotate(40deg) scale(.78); }
+.p-card:hover .pw-mid { transition-delay: .06s; } .p-card:hover .pw-low { transition-delay: .12s; }
+/* phones and touch: only the upper pair, folded, peeking from behind the top corners */
+@media (max-width: 760px), (hover: none) {
+    .pw-mid, .pw-low { display: none; }
+    .pw-r.pw-up { transform: rotate(-34deg) scale(.4) !important; }
+    .pw-l.pw-up { transform: scaleX(-1) rotate(-34deg) scale(.4) !important; }
+}
+
+/* ── achievements, badges, modal ── */
+[data-theme="light"] .cert-viewer { background: linear-gradient(160deg, rgba(255, 255, 255, .85), rgba(235, 239, 245, .9)); }
+[data-theme="light"] .cert-badge { background: rgba(255, 255, 255, .92); }
+[data-theme="light"] .coverflow::after { background: radial-gradient(ellipse at center, rgba(31, 33, 50, .25), transparent 70%); }
+[data-theme="light"] .badges-count { background: var(--pink-400); color: #fff; }
+[data-theme="light"] .bm-tile { background: linear-gradient(180deg, #FFFFFF, rgba(235, 239, 245, .9)); }
+[data-theme="light"] .bm-img, [data-theme="light"] .bm-art { background: radial-gradient(circle, rgba(198, 209, 226, .9), transparent 70%); }
+[data-theme="light"] .bm-img img, [data-theme="light"] .bm-art img { filter: drop-shadow(0 10px 16px rgba(31, 33, 50, .22)); }
+[data-theme="light"] .bm-flower, [data-theme="light"] .modal-watermark { color: var(--red-400); opacity: .16; }
+[data-theme="light"] .modal-overlay { background: rgba(198, 209, 226, .6); }
+[data-theme="light"] .modal { background: linear-gradient(170deg, #FFFFFF, #EBEFF5 60%); border-color: #C6D1E2; box-shadow: 0 50px 120px -30px rgba(31, 33, 50, .4), inset 0 3px 0 #7C9CD0; }
+[data-theme="light"] .modal-head { background: radial-gradient(600px 160px at 0% 0%, rgba(198, 209, 226, .8), transparent 70%); }
+[data-theme="light"] .bm-head { background: linear-gradient(180deg, rgba(198, 209, 226, .55), transparent); }
+[data-theme="light"] .demo-stage, [data-theme="light"] .arch-svg-box { background-color: #FFFFFF; }
+[data-theme="light"] .contact-method, [data-theme="light"] .back-to-top { background: rgba(255, 255, 255, .85); }
+[data-theme="light"] .field input, [data-theme="light"] .field textarea { background: rgba(255, 255, 255, .85); }
+
+/* the case-file diagrams (viz.js) draw in Evernight colours: re-ink them */
+[data-theme="light"] :is(.modal, .p-mini) [fill="#0E0A0F" i], [data-theme="light"] :is(.modal, .p-mini) [fill="#160F14" i] { fill: #FFFFFF; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#21151C" i] { fill: #C6D1E2; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#2C1C25" i] { fill: #C6D1E2; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#4A0815" i] { fill: #EBEFF5; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#6E0B1E" i] { fill: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#A3142F" i] { fill: #8A97B1; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#C8203F" i] { fill: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#FF8FB8" i] { fill: #7C9CD0; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#FFC1D6" i] { fill: #7C9CD0; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#5A4A52" i] { fill: #8A97B1; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#A8949D" i] { fill: #5A5E74; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#E9DDE2" i] { fill: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [fill="#F6ECF0" i] { fill: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#21151C" i] { stroke: #C6D1E2; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#4A0815" i] { stroke: #C6D1E2; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#6E0B1E" i] { stroke: #C6D1E2; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#A3142F" i] { stroke: #8A97B1; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#C8203F" i] { stroke: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#FF8FB8" i] { stroke: #7C9CD0; }
+[data-theme="light"] :is(.modal, .p-mini) [stroke="#FFC1D6" i] { stroke: #7C9CD0; }
+[data-theme="light"] :is(.modal, .p-mini) [stop-color="#C8203F" i] { stop-color: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [stop-color="#FF8FB8" i] { stop-color: #7C9CD0; }
+[data-theme="light"] :is(.modal, .p-mini) [stop-color="#A3142F" i] { stop-color: #1F2132; }
+[data-theme="light"] :is(.modal, .p-mini) [stop-color="#FFC1D6" i] { stop-color: #7C9CD0; }
+[data-theme="light"] .modal [style*="#6E0B1E" i] { background: #1F2132 !important; }
+[data-theme="light"] .modal [style*="background:#C8203F" i] { background: #1F2132 !important; }
+[data-theme="light"] .modal [style*="background:#FF8FB8" i] { background: #7C9CD0 !important; }
+[data-theme="light"] .modal [style*="background:#FFC1D6" i] { background: #7C9CD0 !important; }
+[data-theme="light"] .modal [style*="background:#5A4A52" i] { background: #8A97B1 !important; }
+[data-theme="light"] .modal [style*="color:#FF8FB8" i] { color: #4F6EA6 !important; }
+[data-theme="light"] .modal [style*="border-color:#C8203F" i] { border-color: #1F2132 !important; }
+[data-theme="light"] .modal [style*="border:1px solid #FF8FB8" i] { border-color: #7C9CD0 !important; }
+
+/* ── footer ── */
+[data-theme="light"] .footer-links a:hover { color: var(--pink-300); }
+
+@media (prefers-reduced-motion: reduce) {
+    .ls-w, .ls-halo, .ls-moon, .ls-wax, .ls-wan { animation: none; transform: none; opacity: 1; stroke-dashoffset: 0; }
+    .seraph-svg .sw { animation: none; }
+    .pw, .p-wing .wt { transition: none; }
+}
+
+/* no pastel pink: soft tints use mist, magenta stays a solid accent */
+[data-theme="light"] .demo-out { background: linear-gradient(90deg, rgba(198, 209, 226, .5), transparent); border-left-color: #7C9CD0; }
+[data-theme="light"] .ov-note { border-color: rgba(79, 110, 166, .45); color: #4F6EA6; }
+[data-theme="light"] .p-card::before, [data-theme="light"] .skill-card::before { mix-blend-mode: normal; }
+
+/* phones and tablets: the Empyrean sits behind the hero text, so it steps back a little */
+@media (max-width: 959px) { #heroCanvasLight { opacity: .78; } }
+/* no-WebGL: the rose window behind the still seraph turns slowly */
+.seraph-svg .rose { transform-origin: 0 0; animation: spin 140s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .seraph-svg .rose { animation: none; } }

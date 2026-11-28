@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   VIZ — renderers for the project case-file modal and card mini-maps.
+   VIZ: renderers for the project case-file modal and card mini-maps.
    Pure vanilla JS + inline SVG, driven entirely by window.PROJECTS.
    ════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -72,8 +72,8 @@
   /* ─────────────── OVERVIEW ─────────────── */
   function renderOverview(p, el) {
     var note = '';
-    if (p.status === 'In Design') note = '<p class="ov-note">This project is in the design phase — the overview describes the planned system.</p>';
-    if (p.source && p.source.updatePending) note += '<p class="ov-note">Source is archived as a .zip and maintained in another directory — this case file will be updated with the latest version.</p>';
+    if (p.status === 'In Design') note = '<p class="ov-note">This project is in the design phase. The overview describes the planned system.</p>';
+    if (p.source && p.source.updatePending) note += '<p class="ov-note">Source is archived as a .zip and maintained in another directory. This case file will be updated with the latest version.</p>';
     el.innerHTML =
       '<div class="ov-grid tab-panel">' +
         '<div class="ov-text"><p>' + esc(p.overview) + '</p>' +
@@ -265,23 +265,23 @@
       var d = s.det, fixed = false;
       if (d < td && s.fix) { d = s.fix; fixed = true; }
       function step(label, score, thr, passTxt, failTxt) {
-        if (dead) return '<div class="pipe-step skip"><small>' + label + '</small><b>—</b><em>skipped</em></div>';
+        if (dead) return '<div class="pipe-step skip"><small>' + label + '</small><b>–</b><em>skipped</em></div>';
         var ok = score >= thr; if (!ok) dead = true;
         return '<div class="pipe-step ' + (ok ? 'pass' : 'fail') + '"><small>' + label + '</small><b>' + score.toFixed(2) + '</b><em>' + (ok ? passTxt : failTxt) + '</em></div>';
       }
       steps.push(step('RetinaFace' + (fixed ? ' + CLAHE' : ''), d, td, fixed ? 'found after fallback' : 'face found', 'no face'));
       steps.push(step('MiniFASNet', s.live, tl, 'live person', 'spoof rejected'));
       var embedOk = !dead;
-      steps.push(embedOk ? '<div class="pipe-step pass"><small>Facenet512</small><b>512-d</b><em>embedded</em></div>' : '<div class="pipe-step skip"><small>Facenet512</small><b>—</b><em>skipped</em></div>');
+      steps.push(embedOk ? '<div class="pipe-step pass"><small>Facenet512</small><b>512-d</b><em>embedded</em></div>' : '<div class="pipe-step skip"><small>Facenet512</small><b>–</b><em>skipped</em></div>');
       var matchTxt = '';
       if (!dead) {
         var hit = s.sim >= tm;
-        steps.push('<div class="pipe-step ' + (hit ? 'pass' : '') + '"><small>FAISS top-5</small><b>' + s.sim.toFixed(2) + '</b><em>' + (hit ? 'returning — prefill' : 'new visitor') + '</em></div>');
+        steps.push('<div class="pipe-step ' + (hit ? 'pass' : '') + '"><small>FAISS top-5</small><b>' + s.sim.toFixed(2) + '</b><em>' + (hit ? 'returning · prefill' : 'new visitor') + '</em></div>');
         steps.push('<div class="pipe-step pass"><small>FCM → host</small><b>📱</b><em>awaiting approval</em></div>');
-        matchTxt = hit ? 'Recognised as a <b>returning visitor</b> — form pre-filled, host notified.' : 'No match above threshold — treated as a <b>new visitor</b>, host notified.';
+        matchTxt = hit ? 'Recognised as a <b>returning visitor</b>: form pre-filled, host notified.' : 'No match above threshold, treated as a <b>new visitor</b>, host notified.';
       } else {
-        steps.push('<div class="pipe-step skip"><small>FAISS top-5</small><b>—</b><em>skipped</em></div>');
-        steps.push('<div class="pipe-step skip"><small>FCM → host</small><b>—</b><em>not sent</em></div>');
+        steps.push('<div class="pipe-step skip"><small>FAISS top-5</small><b>–</b><em>skipped</em></div>');
+        steps.push('<div class="pipe-step skip"><small>FCM → host</small><b>–</b><em>not sent</em></div>');
         matchTxt = '<b>Check-in rejected</b> before any data was stored.';
       }
       $(el, '.pipe').innerHTML = steps.join('');
@@ -300,7 +300,7 @@
       rounding: { name: 'Threshold splitting', p: [0.262, 0.143, 0.092, 0.081, 0.071, 0.058, 0.052, 0.046, 0.195] }
     };
     var btns = Object.keys(sets).map(function (k, i) { return '<button class="demo-btn' + (i === 0 ? ' on' : '') + '" data-s="' + k + '">' + sets[k].name + '</button>'; }).join('');
-    el.innerHTML = frame('In genuine financial data, about 30% of amounts start with the digit 1 — Benford\'s Law. DataLens tests every procurement ledger against this curve; fabricated or split transactions break the pattern.',
+    el.innerHTML = frame('In genuine financial data, about 30% of amounts start with the digit 1. This is Benford\'s Law, and DataLens tests every procurement ledger against this curve; fabricated or split transactions break the pattern.',
       '<div class="bf"></div>', btns + slider('n', 'Sample size', 100, 2000, 100, 800));
     var cur = 'natural';
     function draw() {
@@ -320,7 +320,7 @@
       s += '<text x="' + (Wd - 12) + '" y="16" text-anchor="end" fill="#FF8FB8" font-size="11">● Benford expected</text><text x="' + (Wd - 12) + '" y="32" text-anchor="end" fill="#C8203F" font-size="11">■ Observed</text></svg>';
       $(el, '.bf').innerHTML = s;
       var flag = chi > 15.51;
-      $(el, '.demo-out').innerHTML = 'χ² = <b>' + chi.toFixed(1) + '</b> (df 8, critical 15.51 at α = 0.05) → ' + (flag ? '<b>⚠ Flagged</b> — first-digit distribution deviates from Benford; send to auditor.' : '<b>✓ Conforms</b> — no first-digit anomaly detected.');
+      $(el, '.demo-out').innerHTML = 'χ² = <b>' + chi.toFixed(1) + '</b> (df 8, critical 15.51 at α = 0.05) → ' + (flag ? '<b>⚠ Flagged</b>: first-digit distribution deviates from Benford; send to auditor.' : '<b>✓ Conforms</b>: no first-digit anomaly detected.');
     }
     $$(el, '.demo-btn').forEach(function (b) { b.addEventListener('click', function () { $$(el, '.demo-btn').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); cur = b.dataset.s; draw(); }); });
     bindSliders(el, draw); draw();
@@ -328,8 +328,8 @@
 
   /* 4 ─ Incubator day cycle (IncuWatch) */
   W.incubator = function (el) {
-    var miles = { 7: 'Day 7 — first candling check', 14: 'Day 14 — second candling check', 15: 'Day 15 — mid-cycle humidity review', 18: 'Day 18 — lockdown: stop turning, raise humidity', 20: 'Day 20 — pipping begins', 21: 'Day 21 — hatch day' };
-    el.innerHTML = frame('Drag through the 21-day cycle. The controller switches stage, setpoints and egg-turning automatically — exactly what the ESP32 firmware and the simulator do.',
+    var miles = { 7: 'Day 7: first candling check', 14: 'Day 14: second candling check', 15: 'Day 15: mid-cycle humidity review', 18: 'Day 18: lockdown, stop turning and raise humidity', 20: 'Day 20: pipping begins', 21: 'Day 21: hatch day' };
+    el.innerHTML = frame('Drag through the 21-day cycle. The controller switches stage, setpoints and egg-turning automatically, exactly as the ESP32 firmware and the simulator do.',
       '<div class="inc"></div>', slider('day', 'Incubation day', 0, 22, 1, 3));
     function stage(d) {
       if (d === 0) return { n: 'Pre-Heat', t: 37.5, h: 55, turn: false };
@@ -350,7 +350,7 @@
           '<rect x="90" y="138" width="220" height="8" rx="4" fill="#6E0B1E"/>' + eggs + '</g>' +
         '<text x="200" y="172" text-anchor="middle" fill="#A8949D" font-size="10">' + (s.turn ? 'tray tilted · turns every 2 h' : 'tray level · turning off') + '</text></svg>';
       $(el, '.inc').innerHTML = svg + '<div class="kv" style="margin-top:14px"><div><small>Stage</small><b>' + s.n + '</b></div><div><small>Temp setpoint</small><b>' + s.t + ' °C</b></div><div><small>Humidity</small><b>' + s.h + '%</b></div><div><small>Egg turning</small><b>' + (s.turn ? 'Every 2 h' : 'Off') + '</b></div></div>';
-      $(el, '.demo-out').innerHTML = miles[d] ? '🔔 <b>' + miles[d] + '</b>' : (next ? 'Next reminder: <b>' + miles[next] + '</b>' : 'Cycle complete — chamber cooled to 25 °C.');
+      $(el, '.demo-out').innerHTML = miles[d] ? '🔔 <b>' + miles[d] + '</b>' : (next ? 'Next reminder: <b>' + miles[next] + '</b>' : 'Cycle complete. Chamber cooled to 25 °C.');
     }
     bindSliders(el, draw); draw();
   };
@@ -363,7 +363,7 @@
       pc: { name: 'PC (from scratch)', edges: [['A', 'B'], ['C', 'A'], ['B', 'D'], ['C', 'D'], ['D', 'E']] },
       hc: { name: 'Hill-climb (BIC)', edges: [['A', 'B'], ['A', 'C'], ['D', 'B'], ['D', 'E'], ['A', 'E']] }
     };
-    el.innerHTML = frame('A small five-variable system. Compare the true causal graph with what each algorithm recovers from data — edges are classified exactly as in the CausalLab demo.',
+    el.innerHTML = frame('A small five-variable system. Compare the true causal graph with what each algorithm recovers from data. Edges are classified exactly as in the CausalLab demo.',
       '<div class="cg"></div>', '<button class="demo-btn on" data-v="truth">True graph</button><button class="demo-btn" data-v="pc">PC learned</button><button class="demo-btn" data-v="hc">Hill-climb learned</button>');
     function key(e) { return e[0] + e[1]; }
     function draw(v) {
@@ -388,7 +388,7 @@
       Object.keys(pos).forEach(function (k) { s += '<circle cx="' + pos[k][0] + '" cy="' + pos[k][1] + '" r="22" fill="#160F14" stroke="#A3142F" stroke-width="1.5"/><text x="' + pos[k][0] + '" y="' + (pos[k][1] + 5) + '" text-anchor="middle" fill="#F6ECF0" font-size="15" font-weight="600">' + k + '</text>'; });
       s += '</svg><div class="lang-legend"><span><i style="background:#FF8FB8"></i>correct</span><span><i style="background:#C8203F"></i>reversed</span><span><i style="background:#FFC1D6"></i>extra (dotted)</span><span><i style="background:#5A4A52"></i>missing (dashed)</span></div>';
       $(el, '.cg').innerHTML = s;
-      $(el, '.demo-out').innerHTML = v === 'truth' ? 'Ground truth: <b>5 directed edges</b>. Switch views to score each algorithm.' : '<b>' + learned[v].name + '</b> — structural Hamming distance <b>' + shd + '</b>' + (shd <= 1 ? ' · near-perfect recovery.' : ' · score-based search got trapped in a local optimum.');
+      $(el, '.demo-out').innerHTML = v === 'truth' ? 'Ground truth: <b>5 directed edges</b>. Switch views to score each algorithm.' : '<b>' + learned[v].name + '</b>: structural Hamming distance <b>' + shd + '</b>' + (shd <= 1 ? ' · near-perfect recovery.' : ' · score-based search got trapped in a local optimum.');
     }
     $$(el, '.demo-btn').forEach(function (b) { b.addEventListener('click', function () { $$(el, '.demo-btn').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); draw(b.dataset.v); }); });
     draw('truth');
@@ -402,12 +402,12 @@
       ['🖐️', 'Four fingers', 'Playlist', 0.65], ['🤟', 'Three-finger sign', 'Quit', 1.5]
     ];
     var state = { playing: false, vol: 0.5, shuffle: false, repeat: false, track: 1 };
-    el.innerHTML = frame('Press and hold a gesture card to perform it. Frequent actions are instant swipes or short holds; rare or irreversible ones — like Quit — need a deliberate 1.5-second hold.',
+    el.innerHTML = frame('Press and hold a gesture card to perform it. Frequent actions are instant swipes or short holds; rare or irreversible ones (like Quit) need a deliberate 1.5-second hold.',
       '<div class="gesture-grid">' + G.map(function (g, i) {
         return '<button class="gesture" data-i="' + i + '"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1" y="1" width="98" height="98" rx="8" fill="none" stroke="#FF8FB8" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" vector-effect="non-scaling-stroke"/></svg><div class="g-ico">' + g[0] + '</div><b>' + g[2] + '</b><small>' + g[1] + (g[3] ? ' · hold ' + g[3] + 's' : ' · swipe') + '</small></button>';
       }).join('') + '</div>', null);
     function status(msg) {
-      $(el, '.demo-out').innerHTML = (msg ? msg + ' — ' : '') + '<b>' + (state.playing ? '▶ Playing' : '⏸ Paused') + '</b> track ' + state.track + ' · volume ' + Math.round(state.vol * 100) + '% · shuffle ' + (state.shuffle ? 'on' : 'off') + ' · repeat ' + (state.repeat ? 'on' : 'off');
+      $(el, '.demo-out').innerHTML = (msg ? msg + ' · ' : '') + '<b>' + (state.playing ? '▶ Playing' : '⏸ Paused') + '</b> track ' + state.track + ' · volume ' + Math.round(state.vol * 100) + '% · shuffle ' + (state.shuffle ? 'on' : 'off') + ' · repeat ' + (state.repeat ? 'on' : 'off');
     }
     function fire(i, card) {
       var a = G[i][2];
@@ -469,9 +469,9 @@
           '<div style="height:10px;border-radius:5px;background:var(--ink-600);overflow:hidden"><div style="height:100%;width:' + (r.s / max * 100) + '%;background:' + (on ? 'linear-gradient(90deg,#C8203F,#FF8FB8)' : '#6E0B1E') + ';transition:width .5s"></div></div><b style="font-size:12px;color:' + (on ? '#FFC1D6' : '#A8949D') + '">' + r.s.toFixed(2) + '</b></div>';
       }).join('');
       var ctx = scored.slice(0, k).filter(function (r) { return r.s > 0; });
-      html += '<div class="prompt-box" style="margin-top:12px">SYSTEM: Answer only from the context. Cite sources.\n\n' + (ctx.length ? ctx.map(function (r) { return '<span class="hl">[' + esc(docs[r.i][0]) + ']</span> ' + esc(docs[r.i][1]); }).join('\n') : '(no relevant chunks — the model will say it does not know)') + '\n\nUSER: ' + esc($(el, '[name=q]').value) + '</div>';
+      html += '<div class="prompt-box" style="margin-top:12px">SYSTEM: Answer only from the context. Cite sources.\n\n' + (ctx.length ? ctx.map(function (r) { return '<span class="hl">[' + esc(docs[r.i][0]) + ']</span> ' + esc(docs[r.i][1]); }).join('\n') : '(no relevant chunks; the model will say it does not know)') + '\n\nUSER: ' + esc($(el, '[name=q]').value) + '</div>';
       $(el, '.rag').innerHTML = html;
-      $(el, '.demo-out').innerHTML = ctx.length ? 'Retrieved <b>' + ctx.length + '</b> chunk' + (ctx.length > 1 ? 's' : '') + ' → sent to Ollama with citations. Nothing leaves your machine.' : 'No chunk is relevant — a grounded assistant answers <b>"I don\'t know"</b> instead of guessing.';
+      $(el, '.demo-out').innerHTML = ctx.length ? 'Retrieved <b>' + ctx.length + '</b> chunk' + (ctx.length > 1 ? 's' : '') + ' → sent to Ollama with citations. Nothing leaves your machine.' : 'No chunk is relevant, so a grounded assistant answers <b>"I don\'t know"</b> instead of guessing.';
     }
     $(el, '[name=q]').addEventListener('input', draw);
     $$(el, '[data-q]').forEach(function (b) { b.addEventListener('click', function () { $(el, '[name=q]').value = b.dataset.q; draw(); }); });
@@ -480,17 +480,17 @@
 
   /* 8 ─ ARIA prompt injection */
   W.aria = function (el) {
-    el.innerHTML = frame('ARIA reads your system before it answers. Move the sliders to change the live snapshot and see how it is injected into the local model\'s prompt — and how the avatar\'s mood changes.',
+    el.innerHTML = frame('ARIA reads your system before it answers. Move the sliders to change the live snapshot and see how it is injected into the local model\'s prompt, and how the avatar\'s mood changes.',
       '<div class="aria"></div>', slider('cpu', 'CPU %', 0, 100, 1, 34) + slider('ram', 'RAM %', 0, 100, 1, 61) + slider('gpu', 'GPU °C', 30, 95, 1, 58) + slider('disk', 'Disk %', 0, 100, 1, 72));
     function draw() {
       var c = val(el, 'cpu'), r = val(el, 'ram'), g = val(el, 'gpu'), d = val(el, 'disk');
-      var mood = 'idle 😌', reply = 'Everything looks calm — your CPU is basically napping. Want me to keep an eye on anything?';
-      if (c > 90) { mood = 'alert 😟'; reply = 'Whoa, your CPU is at ' + c + '% — something\'s chewing on it. Let me check the top processes for you.'; }
+      var mood = 'idle 😌', reply = 'Everything looks calm. Your CPU is basically napping. Want me to keep an eye on anything?';
+      if (c > 90) { mood = 'alert 😟'; reply = 'Whoa, your CPU is at ' + c + '%, something\'s chewing on it. Let me check the top processes for you.'; }
       else if (r > 85) { mood = 'alert 😟'; reply = 'RAM is at ' + r + '%. Closing a few browser tabs would give you room to breathe.'; }
       else if (g > 85) { mood = 'worried 😬'; reply = 'Your RTX is running hot at ' + g + '°C. Maybe give the fans some space?'; }
       else if (d > 95) { mood = 'alert 😟'; reply = 'Disk is almost full (' + d + '%). Want to look for big files together?'; }
-      else if (c > 60 || g > 75) { mood = 'focused 🤔'; reply = 'You\'re working the machine a bit — nothing alarming, though.'; }
-      $(el, '.aria').innerHTML = '<div class="prompt-box">PERSONA: ARIA — witty, casual, no markdown.\n\nSYSTEM_SNAPSHOT = {\n  "cpu_percent": <span class="hl">' + c + '</span>,\n  "ram_percent": <span class="hl">' + r + '</span>,\n  "gpu_temp_c": <span class="hl">' + g + '</span>,\n  "disk_percent": <span class="hl">' + d + '</span>,\n  "gpu": "RTX 3050 4GB"\n}\n\nHISTORY: last 10 exchanges…\nUSER: how\'s my pc doing?</div>';
+      else if (c > 60 || g > 75) { mood = 'focused 🤔'; reply = 'You\'re working the machine a bit. Nothing alarming, though.'; }
+      $(el, '.aria').innerHTML = '<div class="prompt-box">PERSONA: ARIA, witty, casual, no markdown.\n\nSYSTEM_SNAPSHOT = {\n  "cpu_percent": <span class="hl">' + c + '</span>,\n  "ram_percent": <span class="hl">' + r + '</span>,\n  "gpu_temp_c": <span class="hl">' + g + '</span>,\n  "disk_percent": <span class="hl">' + d + '</span>,\n  "gpu": "RTX 3050 4GB"\n}\n\nHISTORY: last 10 exchanges…\nUSER: how\'s my pc doing?</div>';
       $(el, '.demo-out').innerHTML = 'Avatar mood: <b>' + mood + '</b><br>ARIA: “' + esc(reply) + '”';
     }
     bindSliders(el, draw); draw();
@@ -540,7 +540,7 @@
 
   /* 10 ─ Sentinel risk composer */
   W.sentinel = function (el) {
-    el.innerHTML = frame('The three stages each contribute a signal. Adjust them to see how the composite 0–100 risk score and tier are formed — risk is always shown with a label, never colour alone.',
+    el.innerHTML = frame('The three stages each contribute a signal. Adjust them to see how the composite 0–100 risk score and tier are formed. Risk is always shown with a label, never colour alone.',
       '<div class="sen"></div>', slider('ae', 'Reconstruction error', 0, 1, 0.01, 0.32) + slider('con', 'Pre-symptomatic similarity', 0, 1, 0.01, 0.41) + slider('sv', 'Survival hazard', 0, 1, 0.01, 0.22));
     function draw() {
       var a = val(el, 'ae') * 40, c = val(el, 'con') * 35, s = val(el, 'sv') * 25, tot = Math.round(a + c + s);
@@ -557,7 +557,7 @@
   /* 11 ─ Temporal progression */
   W.temporal = function (el) {
     var cases = { slow: { n: 'Slow progressor', v: [0.12, 0.18, 0.22, 0.27] }, fast: { n: 'Fast progressor', v: [0.30, 0.52, 0.71, 0.81] }, low: { n: 'Low-confidence case', v: [0.20, 0.35, 0.28, 0.44], wide: true } };
-    el.innerHTML = frame('Four past scans give a progression-velocity trajectory. Choose a case and a forecast horizon — the uncertainty band (from Monte-Carlo dropout) widens the further ahead you look.',
+    el.innerHTML = frame('Four past scans give a progression-velocity trajectory. Choose a case and a forecast horizon. The uncertainty band (from Monte-Carlo dropout) widens the further ahead you look.',
       '<div class="tp"></div>', Object.keys(cases).map(function (k, i) { return '<button class="demo-btn' + (i === 1 ? ' on' : '') + '" data-c="' + k + '">' + cases[k].n + '</button>'; }).join('') +
       '<span style="width:100%"></span><button class="demo-btn" data-h="30">+30 days</button><button class="demo-btn on" data-h="60">+60 days</button><button class="demo-btn" data-h="90">+90 days</button>');
     var cur = 'fast', hz = 60;
@@ -576,7 +576,7 @@
       s += '<circle cx="' + px + '" cy="' + Y(pred) + '" r="6" fill="#FF8FB8"/><text x="' + px + '" y="192" text-anchor="middle" fill="#FFC1D6" font-size="10">+' + hz + 'd</text></svg>';
       $(el, '.tp').innerHTML = s;
       var tier = pred < 0.3 ? 'LOW' : pred < 0.5 ? 'MODERATE' : pred < 0.75 ? 'HIGH' : 'CRITICAL';
-      $(el, '.demo-out').innerHTML = 'Projected velocity at +' + hz + ' days: <b>' + pred.toFixed(2) + ' ± ' + band.toFixed(2) + '</b> → risk tier <b>' + tier + '</b>. <em>Synthetic projection — not a diagnosis.</em>';
+      $(el, '.demo-out').innerHTML = 'Projected velocity at +' + hz + ' days: <b>' + pred.toFixed(2) + ' ± ' + band.toFixed(2) + '</b> → risk tier <b>' + tier + '</b>. <em>Synthetic projection, not a diagnosis.</em>';
     }
     $$(el, '[data-c]').forEach(function (b) { b.addEventListener('click', function () { $$(el, '[data-c]').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); cur = b.dataset.c; draw(); }); });
     $$(el, '[data-h]').forEach(function (b) { b.addEventListener('click', function () { $$(el, '[data-h]').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); hz = +b.dataset.h; draw(); }); });
@@ -585,7 +585,7 @@
 
   /* 12 ─ Adaptive savings target (Zenith) */
   W.savings = function (el) {
-    el.innerHTML = frame('Zenith never asks for a fixed monthly amount. It divides what\'s left by the months remaining — so skipping a month raises the target, and overpaying lowers it.',
+    el.innerHTML = frame('Zenith never asks for a fixed monthly amount. It divides what\'s left by the months remaining, so skipping a month raises the target, and overpaying lowers it.',
       '<div class="sv"></div>', slider('target', 'Goal (₱)', 10000, 300000, 5000, 120000) + slider('months', 'Months left', 1, 36, 1, 12) + slider('saved', 'Saved so far (₱)', 0, 300000, 1000, 30000) + slider('dep', 'This month\'s deposit (₱)', 0, 50000, 500, 7500));
     var peso = function (n) { return '₱' + Math.round(n).toLocaleString('en-PH'); };
     function draw() {
@@ -598,7 +598,7 @@
         '<svg viewBox="0 0 ' + Wd + ' 120" style="width:100%">' + bars + '<line x1="16" x2="' + (Wd - 10) + '" y1="' + (110 - clamp(now / Math.max(now * 2, 1) * 90, 2, 100)) + '" y2="' + (110 - clamp(now / Math.max(now * 2, 1) * 90, 2, 100)) + '" stroke="#FFC1D6" stroke-dasharray="4 4"/></svg>' +
         '<div class="kv" style="margin-top:10px"><div><small>Target this month</small><b>' + peso(now) + '</b></div><div><small>Next month after deposit</small><b>' + peso(after) + '</b></div><div><small>If you skip</small><b>' + peso(skip) + '</b></div></div>';
       var diff = after - now;
-      $(el, '.demo-out').innerHTML = D >= now ? 'Depositing <b>' + peso(D) + '</b> beats the target — future months drop by <b>' + peso(-diff) + '</b>.' : 'Depositing <b>' + peso(D) + '</b> is short — the plan rebalances and each remaining month rises by <b>' + peso(diff) + '</b>.';
+      $(el, '.demo-out').innerHTML = D >= now ? 'Depositing <b>' + peso(D) + '</b> beats the target, so future months drop by <b>' + peso(-diff) + '</b>.' : 'Depositing <b>' + peso(D) + '</b> is short, so the plan rebalances and each remaining month rises by <b>' + peso(diff) + '</b>.';
     }
     bindSliders(el, draw); draw();
   };
@@ -606,7 +606,7 @@
   /* 13 ─ Diagnostic thresholds */
   W.diagnostic = function (el) {
     var rules = [['cpu', 'CPU', 90, '%'], ['ram', 'RAM', 85, '%'], ['disk', 'Disk', 95, '%'], ['temp', 'CPU temp', 90, '°C']];
-    el.innerHTML = frame('The monitor samples the system on a schedule and compares each reading with its alert threshold. Push a slider past its limit — or simulate a spike.',
+    el.innerHTML = frame('The monitor samples the system on a schedule and compares each reading with its alert threshold. Push a slider past its limit, or simulate a spike.',
       '<div class="dg"></div>', rules.map(function (r) { return slider(r[0], r[1] + ' ' + r[3], 0, 100, 1, { cpu: 38, ram: 64, disk: 71, temp: 62 }[r[0]]); }).join('') + '<button class="demo-btn" data-a="spike">⚡ Simulate spike</button>');
     function draw() {
       var alerts = [];
@@ -616,7 +616,7 @@
         return '<div style="margin-bottom:10px"><div class="progress-label"><span>' + r[1] + '</span><b style="color:' + (over ? '#ff5a7a' : '#FF8FB8') + '">' + v + r[3] + (over ? ' ⚠' : '') + '</b></div><div class="progress-track" style="position:relative"><div class="progress-fill" style="width:' + v + '%;' + (over ? 'background:#C8203F' : '') + '"></div><span style="position:absolute;left:' + r[2] + '%;top:-3px;width:2px;height:12px;background:#FFC1D6"></span></div></div>';
       }).join('');
       $(el, '.dg').innerHTML = html;
-      $(el, '.demo-out').innerHTML = alerts.length ? '<b>' + alerts.length + ' alert' + (alerts.length > 1 ? 's' : '') + ':</b> ' + alerts.map(esc).join(' · ') : '<b>✓ All clear</b> — every reading is within its threshold.';
+      $(el, '.demo-out').innerHTML = alerts.length ? '<b>' + alerts.length + ' alert' + (alerts.length > 1 ? 's' : '') + ':</b> ' + alerts.map(esc).join(' · ') : '<b>✓ All clear</b>: every reading is within its threshold.';
     }
     $(el, '[data-a=spike]').addEventListener('click', function () {
       rules.forEach(function (r) { var inp = $(el, '[name=' + r[0] + ']'); inp.value = Math.round(50 + Math.random() * 50); $(el, 'output[data-for=' + r[0] + ']').textContent = inp.value; });
@@ -628,7 +628,7 @@
   /* 14 ─ End-to-end encrypted sync (Dear Day) */
   W.e2e = function (el) {
     el.innerHTML = frame('Write a note and sync it. It is padded and encrypted on your device with AES-256-GCM before it leaves, so the server stores only ciphertext. Only a paired device holding the key can read it back.',
-      '<div class="e2"></div>', '<label style="flex:3;min-width:220px">Your note<input type="text" name="note" maxlength="120" value="Saw the moon tonight — it was beautiful." style="padding:10px 12px;border-radius:8px;border:1px solid var(--red-line);background:var(--ink-800);color:var(--text);font:inherit;text-transform:none;letter-spacing:0"></label><button class="demo-btn on" data-a="sync">🔒 Encrypt &amp; sync</button>');
+      '<div class="e2"></div>', '<label style="flex:3;min-width:220px">Your note<input type="text" name="note" maxlength="120" value="Saw the moon tonight. It was beautiful." style="padding:10px 12px;border-radius:8px;border:1px solid var(--red-line);background:var(--ink-800);color:var(--text);font:inherit;text-transform:none;letter-spacing:0"></label><button class="demo-btn on" data-a="sync">🔒 Encrypt &amp; sync</button>');
     var hex = function (buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
     function render(ct, iv, real, plain) {
       var padded = Math.ceil((new TextEncoder().encode(plain).length + 16) / 256) * 256;
@@ -639,7 +639,7 @@
         '<div class="pipe-step pass"><small>💻 Paired device</small><b>Decrypt</b><em style="color:var(--text)">' + esc(plain) + '</em></div></div>' +
         '<p class="hint" style="margin:12px 0 0">IV <code style="font-family:var(--font-mono);color:var(--pink-300)">' + iv + '</code> · ' + (real ? 'encrypted for real in your browser with WebCrypto' : 'simulated ciphertext (WebCrypto unavailable on this page)') + '.</p>' +
         '<div class="chips" style="margin-top:14px">' + ['Quiet Room', 'Scrapbook', 'Night Sky', 'Garden', 'Vanity Studio', 'Journal', 'Little Compass', 'English Corner', 'Keepsakes', 'Songs'].map(function (pl) { return '<span class="chip">' + pl + '</span>'; }).join('') + '</div>';
-      $(el, '.demo-out').innerHTML = 'Synced. The server knows the record\'s <b>type, size and timestamp</b> — never its contents.';
+      $(el, '.demo-out').innerHTML = 'Synced. The server knows the record\'s <b>type, size and timestamp</b>, never its contents.';
     }
     function sync() {
       var plain = $(el, '[name=note]').value || ' ';
@@ -668,12 +668,12 @@
       neutral: ['Neutral', 'Summer ends. Nothing was asked, nothing was lost.'],
       good: ['Good', 'Warmth earned by not-seeing. She stays.'],
       bad: ['Bad', 'You looked, and she was not there to hold onto.'],
-      uncanny: ['Uncanny', 'You saw what she is — and stayed anyway. The menus start to notice you.'],
+      uncanny: ['Uncanny', 'You saw what she is, and stayed anyway. The menus start to notice you.'],
       mindbreak: ['Mind Break', 'Closeness and prying collide. Your words turn to scribble.'],
       madness: ['Madness', 'You forced the truth out. The title screen begins to decay.'],
       'true': ['True', 'She remembers every ending. The name finally reads ALETHEIA.']
     };
-    el.innerHTML = frame('Three hidden meters decide which of the seven endings you reach. A meter counts as "high" at 2 or more. Adjust them — or unlock the True ending by having seen all six others.',
+    el.innerHTML = frame('Three hidden meters decide which of the seven endings you reach. A meter counts as "high" at 2 or more. Adjust them, or unlock the True ending by having seen all six others.',
       '<div class="rs"></div>', slider('aff', 'Affinity', 0, 5, 1, 2) + slider('dread', 'Dread', 0, 5, 1, 0) + slider('fix', 'Fixation', 0, 5, 1, 0) +
       '<label style="flex-direction:row;display:flex;align-items:center;gap:8px;min-width:auto"><input type="checkbox" name="all"> All six other endings seen</label>');
     function resolve(a, d, f, all) {
@@ -699,7 +699,7 @@
         }).join('') + '</div>';
       $(el, '.rs').innerHTML = '<p style="text-align:center;font-family:var(--font-head);font-size:38px;letter-spacing:.3em;color:var(--heading);margin-bottom:16px' + (k === 'madness' || k === 'mindbreak' ? ';filter:blur(.6px);text-shadow:2px 0 #C8203F,-2px 0 #FF8FB8' : '') + '">' + title + '</p>' + grid +
         (all ? '<p class="ov-note" style="text-align:center">✦ The True ending overrides the grid.</p>' : '');
-      $(el, '.demo-out').innerHTML = 'Ending: <b>' + e[0] + '</b> — ' + esc(e[1]);
+      $(el, '.demo-out').innerHTML = 'Ending: <b>' + e[0] + '</b>: ' + esc(e[1]);
     }
     $(el, '[name=all]').addEventListener('change', draw);
     bindSliders(el, draw); draw();
@@ -708,6 +708,7 @@
   /* 16 ─ Ouroboros (Vault): notes as gems on a serpent eating its own tail */
   W.ouroboros = function (el) {
     var GROUPS = [['Dear Day', '#FF8FB8'], ['Aletheia', '#C8203F'], ['DataLens', '#FFC1D6'], ['Retina', '#ff5a7a'], ['Local LLM', '#e9dde2'], ['Vault', '#A3142F']];
+    var LGROUP = ['#7C9CD0', '#1F2132', '#4F6EA6', '#8A97B1', '#C6D1E2', '#33364F'];   // the same groups in the Columbina palette
     var MONTHS = ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
     var N = 53, seed = 7, notes = [], links = [];
     function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
@@ -723,7 +724,7 @@
       }
     }
     var off = {}, chips = GROUPS.map(function (gr, gi) { return '<button class="demo-btn on" data-g="' + gi + '" style="border-color:' + gr[1] + '">' + gr[0] + '</button>'; }).join('');
-    el.innerHTML = frame('Every note in the vault becomes a gem on the serpent — the tail is the oldest note, the head the newest. Drag the timeline to watch the vault grow, replay it, or hover a gem to see its links. <em>Illustrative data — no real note contents.</em>',
+    el.innerHTML = frame('Every note in the vault becomes a gem on the serpent. The tail is the oldest note, the head the newest. Drag the timeline to watch the vault grow, replay it, or hover a gem to see its links. <em>Illustrative data, no real note contents.</em>',
       '<canvas class="ouro-cv" style="width:100%;height:320px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 50%,#1a0710,#07050A 70%)"></canvas>',
       slider('mo', 'Up to', 1, 10, 1, 10) + '<button class="demo-btn" data-act="replay">▶ Replay growth</button><div style="display:flex;flex-wrap:wrap;gap:6px;width:100%">' + chips + '</div>');
     var cv = $(el, '.ouro-cv'), ctx = cv.getContext('2d'), W2 = 0, H2 = 0, dpr = 1, hover = -1, shown = N, anim = null, raf = 0, t0 = performance.now();
@@ -747,13 +748,14 @@
         if (p >= 1) anim = null;
       }
       ctx.clearRect(0, 0, W2, H2);
-      var last = shown - 1, S;
+      var LT = window.Theme && Theme.get() === 'light', last = shown - 1, S;
+      cv.style.background = LT ? 'radial-gradient(circle at 50% 50%,#FFFFFF,#EBEFF5 70%)' : 'radial-gradient(circle at 50% 50%,#1a0710,#07050A 70%)';
       // body
       ctx.lineCap = 'round';
       for (var w = 0; w < 2; w++) {
         ctx.beginPath();
         for (var q = 0; q <= last; q++) { S = pt(q / (N - 1), t); if (q) ctx.lineTo(S.x, S.y); else ctx.moveTo(S.x, S.y); }
-        ctx.strokeStyle = w ? 'rgba(255,143,184,.35)' : 'rgba(163,20,47,.55)'; ctx.lineWidth = w ? 2 : 16; ctx.stroke();
+        ctx.strokeStyle = LT ? (w ? 'rgba(124,156,208,.5)' : 'rgba(138,151,177,.35)') : (w ? 'rgba(255,143,184,.35)' : 'rgba(163,20,47,.55)'); ctx.lineWidth = w ? 2 : 16; ctx.stroke();
       }
       // links: arcs through the coil's centre
       links.forEach(function (l) {
@@ -761,12 +763,12 @@
         if (!visible(A) || !visible(B)) return;
         var pa = pt(A.i / (N - 1), t), pb = pt(B.i / (N - 1), t), hl = hover === A.i || hover === B.i;
         ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.quadraticCurveTo(W2 / 2, H2 / 2, pb.x, pb.y);
-        ctx.strokeStyle = hl ? 'rgba(255,193,214,.85)' : 'rgba(200,32,63,.16)'; ctx.lineWidth = hl ? 1.4 : 0.8; ctx.stroke();
+        ctx.strokeStyle = LT ? (hl ? 'rgba(124,156,208,.9)' : 'rgba(31,33,50,.16)') : (hl ? 'rgba(255,193,214,.85)' : 'rgba(200,32,63,.16)'); ctx.lineWidth = hl ? 1.4 : 0.8; ctx.stroke();
       });
       // gems
       notes.forEach(function (n) {
         if (!visible(n)) return;
-        var P = pt(n.i / (N - 1), t), r = 3.2 + Math.min(n.deg, 6) * 0.7 + (hover === n.i ? 2.5 : 0), col = GROUPS[n.g][1];
+        var P = pt(n.i / (N - 1), t), r = 3.2 + Math.min(n.deg, 6) * 0.7 + (hover === n.i ? 2.5 : 0), col = LT ? LGROUP[n.g] : GROUPS[n.g][1];
         ctx.save(); ctx.translate(P.x, P.y); ctx.rotate(P.a + Math.PI / 4);
         ctx.shadowColor = col; ctx.shadowBlur = hover === n.i ? 16 : 7;
         ctx.fillStyle = col; ctx.fillRect(-r / 2, -r / 2, r, r);
@@ -775,8 +777,8 @@
       // head, at the newest note, turned along the path
       var H = pt(last / (N - 1), t), Hn = pt(Math.min(1, (last + 1) / (N - 1)), t), ang = Math.atan2(Hn.y - H.y, Hn.x - H.x);
       ctx.save(); ctx.translate(H.x, H.y); ctx.rotate(ang);
-      ctx.fillStyle = '#C8203F'; ctx.beginPath(); ctx.moveTo(16, 0); ctx.quadraticCurveTo(4, -11, -8, -7); ctx.lineTo(-8, 7); ctx.quadraticCurveTo(4, 11, 16, 0); ctx.fill();
-      ctx.fillStyle = '#FFC1D6'; ctx.beginPath(); ctx.arc(6, -3.5, 1.8, 0, 6.283); ctx.fill();
+      ctx.fillStyle = LT ? '#1F2132' : '#C8203F'; ctx.beginPath(); ctx.moveTo(16, 0); ctx.quadraticCurveTo(4, -11, -8, -7); ctx.lineTo(-8, 7); ctx.quadraticCurveTo(4, 11, 16, 0); ctx.fill();
+      ctx.fillStyle = LT ? '#7C9CD0' : '#FFC1D6'; ctx.beginPath(); ctx.arc(6, -3.5, 1.8, 0, 6.283); ctx.fill();
       ctx.restore();
     }
     function setOut() {
@@ -803,6 +805,59 @@
     setOut(); requestAnimationFrame(function () { size(); draw(); });
   };
 
+  /* ─────────────── LIVE DEMO: real recordings (p.media) ───────────────
+     A phone-frame video player (nothing downloads until play), a rail of
+     screenshots in phone frames, and a lightbox (Esc / ← → / click). */
+  function renderMedia(p, el) {
+    var m = p.media; if (!m) return renderOverview(p, el);
+    var shots = m.shots || [];
+    el.innerHTML = '<div class="tab-panel live-demo">' +
+      '<p class="hint">Real recordings of ' + esc(p.short) + ', captured on a phone. Play the walkthrough, or open any screen to see it full size.</p>' +
+      '<div class="ld-grid">' +
+        (m.video ? '<figure class="ld-video"><div class="ld-phone ld-phone-lg"><video controls playsinline preload="none" poster="' + esc(m.video.poster || '') + '" aria-label="Screen recording of ' + esc(p.short) + '"><source src="' + esc(m.video.src) + '" type="video/mp4"></video></div>' +
+          '<figcaption>' + esc(m.video.caption || '') + '</figcaption></figure>' : '') +
+        '<div class="ld-shots">' +
+          '<div class="ld-rail" role="list">' + shots.map(function (s, i) {
+            return '<button class="ld-shot" role="listitem" data-i="' + i + '" aria-label="Open screenshot: ' + esc(s.title) + '"><span class="ld-phone"><img src="' + esc(s.src) + '" alt="' + esc(p.short + ', ' + s.title) + '" loading="lazy" decoding="async"></span><b>' + esc(s.title) + '</b><small>' + esc(s.caption) + '</small></button>';
+          }).join('') + '</div>' +
+          '<div class="ld-nav"><button class="demo-btn" data-d="-1" aria-label="Previous screenshots">←</button><span>' + shots.length + ' screens · swipe or use the arrows</span><button class="demo-btn" data-d="1" aria-label="Next screenshots">→</button></div>' +
+        '</div>' +
+      '</div></div>';
+    var rail = $(el, '.ld-rail');
+    $$(el, '.ld-nav button').forEach(function (b) { b.addEventListener('click', function () { rail.scrollBy({ left: +b.dataset.d * rail.clientWidth * 0.8, behavior: reduceMotion ? 'auto' : 'smooth' }); }); });
+    $$(el, '.ld-shot').forEach(function (b) { b.addEventListener('click', function () { lightbox(shots, +b.dataset.i, b); }); });
+  }
+  function lightbox(shots, i, from) {
+    var lb = document.createElement('div');
+    lb.className = 'ld-lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Screenshot viewer');
+    lb.innerHTML = '<button class="ld-x" aria-label="Close screenshot">&times;</button><button class="ld-prev" aria-label="Previous screenshot">‹</button>' +
+      '<figure><span class="ld-phone ld-phone-xl"><img alt=""></span><figcaption><b></b><span></span><small></small></figcaption></figure>' +
+      '<button class="ld-next" aria-label="Next screenshot">›</button>';
+    document.body.appendChild(lb);
+    var img = lb.querySelector('img');
+    function show(k) {
+      i = (k + shots.length) % shots.length; var s = shots[i];
+      img.src = s.src; img.alt = s.title;
+      lb.querySelector('figcaption b').textContent = s.title;
+      lb.querySelector('figcaption span').textContent = s.caption;
+      lb.querySelector('figcaption small').textContent = (i + 1) + ' / ' + shots.length;
+    }
+    function close() { window.removeEventListener('keydown', key, true); lb.classList.remove('on'); setTimeout(function () { lb.remove(); }, 250); if (from) from.focus(); }
+    function key(e) {   // capture phase: the case-file modal must not see these keys while the viewer is open
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); show(i + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopImmediatePropagation(); show(i - 1); }
+      else if (e.key === 'Tab') { e.preventDefault(); var f = $$(lb, 'button'), at = f.indexOf(document.activeElement); f[(at + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    }
+    window.addEventListener('keydown', key, true);
+    lb.querySelector('.ld-x').addEventListener('click', close);
+    lb.querySelector('.ld-prev').addEventListener('click', function () { show(i - 1); });
+    lb.querySelector('.ld-next').addEventListener('click', function () { show(i + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    show(i);
+    requestAnimationFrame(function () { lb.classList.add('on'); lb.querySelector('.ld-x').focus(); });
+  }
+
   function renderDemo(p, el) {
     var fn = W[p.widget];
     if (fn) fn(el); else el.innerHTML = '<p class="hint">Concept demo coming soon.</p>';
@@ -813,7 +868,7 @@
     CAT_LABEL: CAT_LABEL,
     miniDiagram: miniDiagram,
     render: function (p, tab, el) {
-      ({ overview: renderOverview, architecture: renderArchitecture, stack: renderStack, demo: renderDemo, timeline: renderTimeline }[tab] || renderOverview)(p, el);
+      ({ overview: renderOverview, architecture: renderArchitecture, stack: renderStack, demo: renderDemo, media: renderMedia, timeline: renderTimeline }[tab] || renderOverview)(p, el);
     }
   };
 })();

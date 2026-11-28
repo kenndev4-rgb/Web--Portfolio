@@ -1,0 +1,15 @@
+# local tooling
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+# backups and OS clutter
+*.bak
+.DS_Store
+Thumbs.db
+# never commit secrets
+.env
+*.jks
+*.keystore
+key.properties
+local.properties
