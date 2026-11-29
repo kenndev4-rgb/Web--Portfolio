@@ -955,7 +955,7 @@
     function showTip(n) {
       if (!n) { tip.classList.remove('show'); canvas.style.cursor = ''; return; }
       var cr = canvas.getBoundingClientRect();
-      tip.innerHTML = '<small>' + n.name + ' · ' + LABEL[n.cat] + ' · ' + esc(n.p.status) + '</small><b>' + esc(n.p.title) + '</b><span>' + esc(n.p.pitch) + '</span><em>Click to open the case file →</em>';
+      tip.innerHTML = '<small>' + n.name + ' · ' + LABEL[n.cat] + ' · ' + esc(n.p.status) + (n.p.next ? ' · ' + esc(n.p.next.label) : '') + '</small><b>' + esc(n.p.title) + '</b><span>' + esc(n.p.pitch) + '</span><em>Click to open the case file →</em>';
       var x = clamp(cr.left + n.sx + 18, 8, innerWidth - 296), y = clamp(cr.top + n.sy - 20, 70, innerHeight - 170);
       tip.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       tip.classList.add('show'); canvas.style.cursor = 'pointer';

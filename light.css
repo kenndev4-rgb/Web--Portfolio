@@ -252,6 +252,20 @@ html:not([data-theme="light"]) .co-only { display: none !important; }
 [data-theme="light"] .obs-count b { color: #7C9CD0; }
 [data-theme="light"] .group-title small { color: #565A70; }
 [data-theme="light"] .group-title span { color: #1F2132; }
+/* the archive bar and its tabs */
+[data-theme="light"] .archive-toggle { background: rgba(255, 255, 255, .88); border-color: #C6D1E2; color: #1F2132; }
+[data-theme="light"] .archive-toggle:hover, [data-theme="light"] .archive-toggle:focus-visible { border-color: #7C9CD0; box-shadow: 0 18px 40px -30px rgba(31, 33, 50, .35); }
+[data-theme="light"] .at-icon { background: #EBEFF5; border-color: #C6D1E2; color: #4F6EA6; }
+[data-theme="light"] .at-text b { color: #1F2132; }
+[data-theme="light"] .at-text small { color: #565A70; }
+[data-theme="light"] .at-action { color: #1F2132; border-color: #C6D1E2; }
+[data-theme="light"] .archive-tabs { background: rgba(255, 255, 255, .88); border-color: #C6D1E2; }
+[data-theme="light"] .archive-tab { color: #565A70; }
+[data-theme="light"] .archive-tab .count { background: #EBEFF5; color: #1F2132; }
+[data-theme="light"] .archive-tab:hover { color: #1F2132; border-color: #C6D1E2; }
+[data-theme="light"] .archive-tab.active { background: #1F2132; border-color: #1F2132; color: #FFFFFF; }
+[data-theme="light"] .archive-tab.active .count { background: #7C9CD0; color: #FFFFFF; }
+[data-theme="light"] .archive-empty { border-color: #C6D1E2; color: #565A70; }
 
 /* ── project cards: white glass, a halo arc, and seraph wings folded behind the card ──
    In light mode the card's surface is drawn by .p-clip (z -1) so the wings
@@ -388,6 +402,13 @@ html:not([data-theme="light"]) .co-only { display: none !important; }
 
 /* no pastel pink: soft tints use mist, magenta stays a solid accent */
 [data-theme="light"] .demo-out { background: linear-gradient(90deg, rgba(198, 209, 226, .5), transparent); border-left-color: #7C9CD0; }
+[data-theme="light"] .next-pill { color: #4F6EA6; border-color: #7C9CD0; background: rgba(124, 156, 208, .12); box-shadow: 0 0 16px -6px rgba(124, 156, 208, .8); }
+[data-theme="light"] .next-pill::before, [data-theme="light"] .ov-next b i { background: #7C9CD0; }
+[data-theme="light"] .ov-next { border-color: #7C9CD0; background: linear-gradient(90deg, rgba(124, 156, 208, .16), rgba(124, 156, 208, .04)); box-shadow: 0 0 24px -12px rgba(124, 156, 208, .8); }
+[data-theme="light"] .ov-next b { color: #4F6EA6; }
+[data-theme="light"] .ov-next span { color: #1F2132; }
+[data-theme="light"] .kv .kv-next { border-color: #7C9CD0; background: rgba(124, 156, 208, .12); }
+[data-theme="light"] .kv .kv-next b { color: #4F6EA6; }
 [data-theme="light"] .ov-note { border-color: rgba(79, 110, 166, .45); color: #4F6EA6; }
 [data-theme="light"] .p-card::before, [data-theme="light"] .skill-card::before { mix-blend-mode: normal; }
 

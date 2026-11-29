@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <script>try{if(localStorage.getItem('kc-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kenneth Cueto, Full-Stack Software Engineer focused on applied AI and AI automation. Builds complete, local-first apps across web, mobile and desktop: Flask and PostgreSQL backends, React/TypeScript and Flutter frontends, on-device LLMs, computer vision and automated workflows.">
+    <meta name="description" content="Kenneth Cueto, Software Developer focused on applied AI and automation. Builds complete, local-first apps across web, mobile and desktop: Flask and PostgreSQL backends, React/TypeScript and Flutter frontends, on-device LLMs, computer vision and automated workflows.">
     <meta name="theme-color" content="#07050A">
-    <title>Kenneth Cueto · Full-Stack Engineer, Applied AI &amp; Automation</title>
+    <title>Kenneth Cueto · Software Developer, Applied AI &amp; Automation</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23C8203F' stroke-width='3' fill='%2307050A'%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(45)'/%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(135)'/%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(225)'/%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='9' fill='%23C8203F'/%3E%3Ccircle r='4' fill='%23FF8FB8'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,7 +163,7 @@
                 </svg>
                 <svg class="logo-flower" id="logoFlower" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower"/></svg>
             </span>
-            <span class="brand-text"><b>Kenneth Cueto</b><small>Full-Stack · AI &amp; Automation</small></span>
+            <span class="brand-text"><b>Kenneth Cueto</b><small>Software Developer · AI &amp; Automation</small></span>
             <span class="nav-chapter" id="navChapter" aria-hidden="true"></span>
         </a>
         <nav class="nav-links" aria-label="Primary" id="navLinks">
@@ -349,10 +349,10 @@
                         </div>
                     </div>
                     <div class="about-text" data-animate>
-                        <p class="lead">I'm a full-stack software engineer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are working parts of what I ship, not extras on top.</p>
+                        <p class="lead">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are working parts of what I ship, not extras on top.</p>
                         <p>Most of what I make is local-first and private. Language models run on your own machine, apps keep working offline, and sync stays encrypted so the server can't read it. I also like handing repetitive work to software: an AI that sorts announcements and advances tournament brackets on its own, task pipelines that process scans in the background, monitors that watch a system and explain what went wrong, and scripts that build and check a whole game's content for me.</p>
                         <div class="about-facts">
-                            <div><span class="fact-k">Focus</span><span class="fact-v">Full-Stack · Applied AI · Automation</span></div>
+                            <div><span class="fact-k">Focus</span><span class="fact-v">Software Development · Applied AI · Automation</span></div>
                             <div><span class="fact-k">Degree</span><span class="fact-v">BIT, Computer Technology (graduating)</span></div>
                             <div><span class="fact-k">Open to</span><span class="fact-v">Junior / entry-level roles</span></div>
                         </div>
@@ -427,7 +427,7 @@
                 <header class="section-head" data-num="IV" data-animate>
                     <span class="chapter">What I've built</span>
                     <h2 class="section-title">Projects Constellation</h2>
-                    <p class="section-sub" data-dark="Sixteen projects across coursework, curiosity and long-term passion, each one a star in this sky. Open any card or star for an interactive case file." data-light="Sixteen projects across coursework, curiosity and long-term passion, each one a note in this hymn. Open any card or note for an interactive case file.">Sixteen projects across coursework, curiosity and long-term passion, each one a star in this sky. Open any card or star for an interactive case file.</p>
+                    <p class="section-sub" data-dark="Three anchor projects, three supporting systems, and an archive of everything else. Every project is also a star in this sky; open any card or star for an interactive case file." data-light="Three anchor projects, three supporting systems, and an archive of everything else. Every project is also a note in this hymn; open any card or note for an interactive case file.">Three anchor projects, three supporting systems, and an archive of everything else. Every project is also a star in this sky; open any card or star for an interactive case file.</p>
                 </header>
 
                 <div class="observatory" id="observatory" data-animate>
@@ -458,17 +458,43 @@
                 </div>
 
                 <div class="project-views" id="gridView">
-                    <div class="project-group" data-group="longterm">
-                        <h3 class="group-title"><span>Long-Term</span><small data-dark="Ongoing passion projects · inner orbit" data-light="Ongoing passion projects · first movement">Ongoing passion projects · inner orbit</small></h3>
-                        <div class="feature-grid" id="grid-longterm"></div>
+                    <div class="project-group showcase" data-tier="flagship">
+                        <h3 class="group-title"><span>Anchor Projects</span></h3>
+                        <div class="feature-grid" id="grid-flagship"></div>
                     </div>
-                    <div class="project-group" data-group="academic">
-                        <h3 class="group-title"><span>Academic</span><small data-dark="Coursework, capstones &amp; thesis · middle orbit" data-light="Coursework, capstones &amp; thesis · second movement">Coursework, capstones &amp; thesis · middle orbit</small></h3>
-                        <div class="project-grid" id="grid-academic"></div>
+                    <div class="project-group showcase" data-tier="supporting">
+                        <h3 class="group-title"><span>Supporting</span></h3>
+                        <div class="project-grid" id="grid-supporting"></div>
                     </div>
-                    <div class="project-group" data-group="casual">
-                        <h3 class="group-title"><span>Casual</span><small data-dark="Experiments driven by curiosity · outer orbit" data-light="Experiments driven by curiosity · third movement">Experiments driven by curiosity · outer orbit</small></h3>
-                        <div class="project-grid" id="grid-casual"></div>
+
+                    <div class="archive" id="archiveWrap">
+                        <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archive">
+                            <span class="at-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span>
+                            <span class="at-text"><b>Project archive</b><small id="archiveSummary">More projects · long-term, academic and casual</small></span>
+                            <span class="at-action"><span class="at-open">Open</span><span class="at-close">Close</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                        </button>
+                        <div class="archive-panel" id="archive" hidden>
+                            <div class="archive-tabs" role="tablist" aria-label="Archive categories" id="archiveTabs">
+                                <button type="button" class="archive-tab" role="tab" id="atab-longterm" data-cat="longterm" aria-controls="archive-longterm" aria-selected="false" tabindex="-1">Long-Term <span class="count"></span></button>
+                                <button type="button" class="archive-tab" role="tab" id="atab-academic" data-cat="academic" aria-controls="archive-academic" aria-selected="false" tabindex="-1">Academic <span class="count"></span></button>
+                                <button type="button" class="archive-tab" role="tab" id="atab-casual" data-cat="casual" aria-controls="archive-casual" aria-selected="false" tabindex="-1">Casual <span class="count"></span></button>
+                            </div>
+                            <div class="project-group" data-group="longterm" id="archive-longterm" role="tabpanel" aria-labelledby="atab-longterm" hidden>
+                                <h3 class="group-title"><span>Long-Term</span><small data-dark="Ongoing passion projects · inner orbit" data-light="Ongoing passion projects · first movement">Ongoing passion projects · inner orbit</small></h3>
+                                <div class="feature-grid" id="grid-longterm"></div>
+                                <p class="archive-empty" hidden>Every long-term project is featured above.</p>
+                            </div>
+                            <div class="project-group" data-group="academic" id="archive-academic" role="tabpanel" aria-labelledby="atab-academic" hidden>
+                                <h3 class="group-title"><span>Academic</span><small data-dark="Coursework, capstones &amp; thesis · middle orbit" data-light="Coursework, capstones &amp; thesis · second movement">Coursework, capstones &amp; thesis · middle orbit</small></h3>
+                                <div class="project-grid" id="grid-academic"></div>
+                                <p class="archive-empty" hidden>Every academic project is featured above.</p>
+                            </div>
+                            <div class="project-group" data-group="casual" id="archive-casual" role="tabpanel" aria-labelledby="atab-casual" hidden>
+                                <h3 class="group-title"><span>Casual</span><small data-dark="Experiments driven by curiosity · outer orbit" data-light="Experiments driven by curiosity · third movement">Experiments driven by curiosity · outer orbit</small></h3>
+                                <div class="project-grid" id="grid-casual"></div>
+                                <p class="archive-empty" hidden>Every casual project is featured above.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -555,7 +581,7 @@
                 </header>
                 <div class="contact-grid">
                     <div class="contact-info" data-animate>
-                        <h3>Hiring for a full-stack, applied AI or automation role?</h3>
+                        <h3>Hiring for a software developer, applied AI or automation role?</h3>
                         <p>I'm graduating soon and open to work. Send a message here or email me. I'm also happy to talk about a project, a collaboration, or anything you saw on this page.</p>
                         <div class="contact-methods">
                             <a href="mailto:kenn.dev4@gmail.com" class="contact-method"><span class="contact-label">Email</span><span class="contact-value">kenn.dev4@gmail.com</span></a>
@@ -636,7 +662,7 @@
             <header class="modal-head">
                 <div class="modal-emblem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower-line"/></svg><span id="modalGlyph"></span></div>
                 <div>
-                    <div class="modal-meta"><span class="cat-tag" id="modalCategory"></span><span class="status-pill" id="modalStatus"></span></div>
+                    <div class="modal-meta"><span class="cat-tag" id="modalCategory"></span><span class="status-pill" id="modalStatus"></span><span class="next-pill" id="modalNext" hidden></span></div>
                     <h3 class="modal-title" id="modalTitle"></h3>
                     <p class="modal-pitch" id="modalPitch"></p>
                 </div>

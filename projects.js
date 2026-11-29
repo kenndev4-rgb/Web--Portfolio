@@ -5,16 +5,15 @@
    (Overview / Architecture / Stack / Concept Demo / Live Demo /
    Timeline).
 
-   UPDATING ZIP-ARCHIVED PROJECTS
-   The Incubator Monitoring App and the Facial Recognition Visitor
-   System are currently stored as .zip archives in
-   C:\Personal_Projects, and their live source lives in another
-   directory. Their records carry `source.updatePending: true`, which
-   shows a "Source archived · update pending" tag on the card.
-   When the source is updated:
-     1. edit the fields below (features, stack, metrics, timeline…)
-     2. set `updatePending: false` and point `source.path` at the
-        new folder.
+   SHOWCASE (below the list) picks what the Cards view shows up front:
+   three anchor projects and up to three supporting projects. Every other
+   project goes into the Archive automatically, still grouped as
+   Long-Term / Academic / Casual. The Constellation and Hymn Staff
+   views always show every project.
+
+   A record with `source.updatePending: true` shows a "Source archived
+   · update pending" tag on its card, for source that isn't in its
+   final folder yet.
 
    Field reference
      id         unique slug (also used by the terminal: `open <id>`)
@@ -24,8 +23,12 @@
      flow       architecture diagram; nodes are placed in columns by `col`
      langs      approximate language mix in percent (sums to ~100)
      widget     key of the bespoke concept demo in viz.js
-     media      optional { video, shots[] } of real recordings: adds the
-                Live Demo tab (files live in static/media/<id>/)
+     next       optional { label, detail }: a highlighted next step
+                (e.g. 'To be Hosted') on the card, modal and overview
+     media      optional { intro, video, shots[] } of real recordings: adds
+                the Live Demo tab (files live in static/media/<id>/). A
+                shot with frame: 'desktop' shows in a browser window
+                instead of a phone.
    ════════════════════════════════════════════════════════════════════ */
 window.PROJECTS = [
 
@@ -45,6 +48,7 @@ window.PROJECTS = [
     'Six AI automations (categorise, seed, schedule, rebracket, format advice), each with a non-AI fallback',
     'Chatbot "Red": 6-turn memory, 10 msgs/min limit, 3 suggested replies, 65 s offline mode on quota errors',
     'Kiosk mode: 8 s carousel, 2-minute screensaver, thumb-sized bottom nav, shortcut lockdown',
+    'Admin dashboard: kiosk display URL for a Raspberry Pi screen, events, venues, QR links, activity and AI-chat logs, light and dark themes',
     'Security: login rate limiting, CSRF, HTML sanitising, audit log and password-reset tokens',
     'Deployed with Docker Compose: PostgreSQL 16 behind a Cloudflare Tunnel'
   ],
@@ -80,6 +84,18 @@ window.PROJECTS = [
     { date: 'May 2026', label: 'Gemini chatbot "Red" and AI automations' },
     { date: 'Jul 2026', label: 'Dockerised and deployed through a Cloudflare Tunnel' }
   ],
+  media: {
+    intro: 'Real screenshots of the Announcement System: the admin panel on a desktop and the public kiosk on a tablet-sized screen. Open any screen to see it full size.',
+    shots: [
+      { src: 'static/media/announcements/dashboard.jpg', frame: 'desktop', title: 'Admin dashboard', caption: 'The kiosk display URL, live counts for announcements, tournaments, events and venues, and recent activity.' },
+      { src: 'static/media/announcements/announcements.jpg', frame: 'desktop', title: 'Announcements', caption: 'Every announcement with its category, status and views, filterable by category, with bulk actions.' },
+      { src: 'static/media/announcements/tournaments.jpg', frame: 'desktop', title: 'Tournaments', caption: 'Each tournament\'s game, format, team or 1v1 entry, date and sign-ups.' },
+      { src: 'static/media/announcements/bracket.jpg', frame: 'desktop', title: 'Bracket manager', caption: 'Scores, winners, venues and times per match; BYEs advance automatically and any result can be undone.' },
+      { src: 'static/media/announcements/kiosk-carousel.jpg', frame: 'desktop', title: 'Kiosk carousel', caption: 'The public screen cycles through announcements, with a thumb-sized bottom bar.' },
+      { src: 'static/media/announcements/kiosk-tourneys.jpg', frame: 'desktop', title: 'Kiosk tournaments', caption: 'Ongoing and upcoming tournaments, their format and prize, as students see them.' },
+      { src: 'static/media/announcements/chatbot.jpg', frame: 'desktop', title: 'Chatbot "Red"', caption: 'Answers from the live database, with suggested follow-up questions.' }
+    ]
+  },
   source: { type: 'folder', path: 'C:\\Personal_Projects\\Announcements_System', updatePending: false },
   widget: 'bracket'
 },
@@ -96,7 +112,8 @@ window.PROJECTS = [
     'Auto-capture once alignment stays ≥ 70% for ~800 ms, with on-screen guidance',
     'Anti-spoofing liveness check (MiniFASNet) that rejects printed photos and screens',
     'Returning-visitor recognition through a FAISS cosine-similarity index (match ≥ 0.85)',
-    'Host approval in a Flutter app through FCM push, with a polling fallback',
+    'Two-step check-in: identity first (auto-filled for returning visitors), then visit details',
+    'Host approval in a Flutter app through FCM push, with a polling fallback; a decline and its reason appear on the terminal at once',
     'Visitor queue of up to 5 simultaneous check-ins',
     'Admin dashboard: logs, user management, embedding purge, index rebuild',
     'JWT for mobile, hardened session cookies for admin, bcrypt and rate limiting'
@@ -135,7 +152,16 @@ window.PROJECTS = [
     { date: 'Apr 2026', label: 'Flutter approval app with FCM' },
     { date: 'May 2026', label: 'PostgreSQL migration, Docker, defense documentation' }
   ],
-  source: { type: 'zip', path: 'C:\\Personal_Projects\\Retina_based (2).zip', updatePending: true },
+  media: {
+    intro: 'Real screenshots of the visitor terminal, taken during testing. Open any screen to see it full size.',
+    shots: [
+      { src: 'static/media/facial-recognition/recognized.jpg', frame: 'desktop', title: 'Face recognised', caption: 'A returning visitor is matched (90.4%) and their details are auto-filled to confirm. Personal details are blurred here.' },
+      { src: 'static/media/facial-recognition/alignment.jpg', frame: 'desktop', title: 'Alignment check', caption: 'Live checks for centring, size, pose and eyes before the terminal is ready to capture.' },
+      { src: 'static/media/facial-recognition/capture.jpg', frame: 'desktop', title: 'Auto-capture', caption: 'A countdown and an oval guide; no match means the visitor fills the form in once.' },
+      { src: 'static/media/facial-recognition/declined.jpg', frame: 'desktop', title: 'Host decision', caption: 'The host declined from the mobile app, and the reason shows on the terminal straight away.' }
+    ]
+  },
+  source: { type: 'folder', path: 'C:\\Personal_Projects\\AI-Based Facial Recognition Visitor Management System with Mobile App Entry Approval', updatePending: false },
   widget: 'facepipe'
 },
 {
@@ -192,19 +218,20 @@ window.PROJECTS = [
 },
 {
   id: 'incubator',
-  title: 'Incubator Monitoring App (IncuWatch)',
-  short: 'Incubator Monitoring App',
+  title: 'IncuWatch: Smart Egg Incubator',
+  short: 'IncuWatch',
   category: 'academic',
-  status: 'Prototype',
+  status: 'Completed',
   glyph: 'In',
   pitch: 'A solar-ready smart egg incubator: ESP32 firmware streams live chamber data to a Flutter farmer app, backed by a physics-based simulator.',
-  overview: 'IncuWatch automates the 21-day chicken incubation cycle for off-grid farmers. An ESP32 reads a DHT22 temperature and humidity sensor every 2 seconds, drives the heater, lamp and fan with hysteresis control, and turns the eggs with two mirrored servos. It moves through four stages automatically: Pre-Heat, Setter, Hatcher (lockdown) and Complete, and the app reminds the farmer of each milestone. A Flask-SocketIO simulator speaks the exact same protocol, so the Flutter app can switch between the simulator and the real hardware just by changing an IP address.',
+  overview: 'IncuWatch automates the 21-day chicken incubation cycle for off-grid farmers. An ESP32 reads a DHT22 temperature and humidity sensor every 2 seconds, adjusts the heater duty cycle with proportional control, switches an auxiliary lamp and the fan with hysteresis, and turns the eggs with two mirrored servos. It moves through four stages automatically: Pre-Heat, Setter, Hatcher (lockdown) and Complete, and the app reminds the farmer of each milestone, from candling on day 7 to hatch day. A Flask-SocketIO simulator speaks the exact same protocol, so in Settings the Flutter app switches between the simulation server and the ESP32 over WiFi just by choosing a mode and an address.',
   features: [
     'Automatic 4-stage incubation programme over 21 days',
-    'Heater, lamp and fan hysteresis control with egg turning every 2 hours',
+    'Proportional heater control, lamp and fan hysteresis, egg turning every 2 hours (or on demand)',
     'Physics-based simulator: insulation loss, door-open penalty, room drift, sensor noise',
-    'Flutter app: gauge rings, 120-point history charts, severity-sorted alerts, hatch calendar',
-    'Same WebSocket JSON protocol for simulator and hardware',
+    'Flutter app: gauge rings with min/max and trends, history charts, severity-sorted alerts',
+    'Incubation calendar with a dated milestone schedule and reminders',
+    'Same WebSocket JSON protocol for simulator and hardware; switch between them in Settings',
     'Browser dashboard with an animated chamber and control sliders'
   ],
   stack: {
@@ -235,9 +262,22 @@ window.PROJECTS = [
   timeline: [
     { date: 'Mar 2026', label: 'Web simulator and monitor dashboard' },
     { date: 'Apr 2026', label: 'Flutter IncuWatch app' },
-    { date: 'May 2026', label: 'ESP32 firmware with WebSocket protocol' }
+    { date: 'May 2026', label: 'ESP32 firmware with WebSocket protocol' },
+    { date: 'Nov 2026', label: 'Full cycle demonstrated on a phone against the simulator' }
   ],
-  source: { type: 'zip', path: 'C:\\Personal_Projects\\Incubator_Techno.zip', updatePending: true },
+  media: {
+    intro: 'Real recordings of the IncuWatch app on an Android phone, running a full cycle against the simulator. Play the walkthrough, or open any screen to see it full size.',
+    video: { src: 'static/media/incubator/demo.mp4', poster: 'static/media/incubator/overview.jpg', caption: 'Recorded on a phone: monitor, analytics, alerts, calendar and settings.' },
+    shots: [
+      { src: 'static/media/incubator/overview.jpg', title: 'Overview', caption: 'Stage, cycle progress, hatch-day guidance and gauge rings for temperature and humidity.' },
+      { src: 'static/media/incubator/analytics.jpg', title: 'Analytics', caption: 'Temperature and humidity history streamed live from the chamber.' },
+      { src: 'static/media/incubator/reminders.jpg', title: 'Reminders', caption: 'What to do at each milestone: candling, embryo checks and lockdown.' },
+      { src: 'static/media/incubator/calendar.jpg', title: 'Calendar', caption: 'The incubation calendar, with a manual egg-turn command.' },
+      { src: 'static/media/incubator/milestones.jpg', title: 'Milestones', caption: 'The milestone schedule, dated from the start of the cycle.' },
+      { src: 'static/media/incubator/settings.jpg', title: 'Connection', caption: 'Switch between the simulation server and the ESP32 over WiFi.' }
+    ]
+  },
+  source: { type: 'folder', path: 'C:\\Personal_Projects\\Incuwatch', updatePending: false },
   widget: 'incubator'
 },
 
@@ -692,18 +732,19 @@ window.PROJECTS = [
   title: 'Dear Day',
   short: 'Dear Day',
   category: 'longterm',
-  status: 'In Progress',
+  status: 'Completed',
   glyph: 'Dd',
-  progress: 72,
-  pitch: '"A little place for every kind of day." A private companion app: end-to-end encrypted, offline-first, running as a PWA plus Android and Windows apps, in English and Simplified Chinese.',
-  overview: 'Dear Day gathers a set of quiet "places" in one app: a 3D comfort room, a scrapbook with an instant-film camera, a 3D observatory of the real night sky, a garden where nothing wilts, a make-up practice studio with paintable 3D heads, a journal, an offline map, a study corner and mini-games. Its product rules are strict and enforced by tests: no streaks, no guilt messages, no tracking or analytics. Records live first on the device in IndexedDB and sync through a Flask and PostgreSQL server with end-to-end encryption, so the server only ever holds ciphertext. The Android and Windows apps carry the same PWA inside a Flutter shell.',
+  progress: 100,
+  next: { label: 'To be Hosted', detail: 'Built and tested; waiting for a server, domain and HTTPS before release.' },
+  pitch: '"A little place for every kind of day." A calm, private companion app for anyone who wants a quiet corner on their phone or desktop: end-to-end encrypted, offline-first, and running as a PWA plus Android and Windows apps.',
+  overview: 'Dear Day gathers a set of quiet "places" in one app: a 3D comfort room with ambient rain and fire, a scrapbook with an instant-film camera, a 3D observatory of the real night sky, a garden where nothing wilts, a make-up practice studio with paintable 3D heads, a journal, a discovery list for places, books and things to try, an offline map, a language corner and a small arcade. Its product rules are strict and enforced by tests: no streaks, no guilt messages, no read receipts, tracking or analytics, and nothing that nags a user to come back. Records live first on the device in IndexedDB and sync between a user\'s own devices through a Flask and PostgreSQL server with end-to-end encryption, so the server only ever holds ciphertext. The Android and Windows apps carry the same PWA inside a Flutter shell.',
   features: [
     'End-to-end encrypted sync: AES-256-GCM, HKDF, ECDH and ECDSA P-256 via WebCrypto',
     'Device pairing by QR code with six-digit confirmation; one-tap revoke-and-rekey',
     '3D night sky (three.js): HYG star catalogue, planets from orbital elements, 260 cities, 1800–2050',
     'Offline map with on-device A* routing, ~20 ms per route, within ~2% of the online router',
     'Make-up studio: 6 heads × 4 ages, 800+ shades in OKLCH, 22 procedural hairstyles',
-    'Fully bilingual (≈2,240 translated strings) with signed content packs',
+    'Calm by design: no streaks, guilt copy or usage tracking, with the rules checked by tests',
     'Flutter shells for Android (with a Kotlin home-screen widget) and Windows'
   ],
   stack: {
@@ -716,7 +757,7 @@ window.PROJECTS = [
   langs: [['TypeScript', 69], ['CSS', 18], ['Python', 6], ['Dart / Kotlin', 2], ['Other', 5]],
   metrics: [
     { label: 'Lines of code', value: '~110k' },
-    { label: 'Commits', value: '94' },
+    { label: 'Commits', value: '103' },
     { label: 'Unit tests', value: '540+' },
     { label: 'Places', value: '14' }
   ],
@@ -732,21 +773,38 @@ window.PROJECTS = [
     edges: [['ui','dexie'],['dexie','enc'],['enc','srv'],['srv','pg'],['shell','ui']]
   },
   timeline: [
-    { date: '9 Nov 2026', label: 'Blueprint v1.0, scaffold, first places, bilingual support' },
-    { date: '10–15 Nov', label: 'Camera, music, make-up studio, English corner, comfort room' },
+    { date: '9 Nov 2026', label: 'Blueprint v1.0, scaffold and the first places' },
+    { date: '10–15 Nov', label: 'Camera, music, make-up studio, language corner, comfort room' },
     { date: '16 Nov', label: 'Offline map routing, night-sky pass, PWA + Flutter shell' },
     { date: '17 Nov', label: 'Encrypted sync server, client crypto, QR pairing' },
-    { date: '18–22 Nov', label: 'Content packs, Android widget, revoke-and-rekey, workshop console' }
+    { date: '18–28 Nov', label: 'Android widget, revoke-and-rekey, in-app feedback and the phone build' },
+    { date: '29 Nov', label: 'Feature-complete; hosting is the last step' }
   ],
   roadmap: [
-    { key: 'R1', label: 'Invitation-based activation', done: false },
-    { key: 'R2', label: '24-word recovery phrase', done: false },
-    { key: 'R3', label: 'Passkeys vs device keys decision', done: false },
-    { key: 'R4', label: 'Re-key after single-device removal', done: false },
-    { key: 'R5', label: 'On-device encryption at rest', done: false },
-    { key: 'R6', label: 'Hosting, domain and HTTPS', done: false },
-    { key: 'R7', label: 'Independent security review', done: false }
+    { key: 'R1', label: 'Account activation flow', done: true },
+    { key: 'R2', label: 'Recovery phrase and sealed backup', done: true },
+    { key: 'R3', label: 'Encrypted sync and QR pairing', done: true },
+    { key: 'R4', label: 'Revoke-and-rekey for devices', done: true },
+    { key: 'R5', label: 'Android and Windows apps', done: true },
+    { key: 'R6', label: 'Hosting, domain and HTTPS', done: false }
   ],
+  media: {
+    intro: 'Real screenshots of Dear Day, from the desktop app and from an Android phone. Open any screen to see it full size.',
+    shots: [
+      { src: 'static/media/dear-day/home.jpg', frame: 'desktop', title: 'Home', caption: 'A greeting for the time of day, two 3D companions, a small suggestion and a wheel for when you can\'t decide.' },
+      { src: 'static/media/dear-day/places.jpg', frame: 'desktop', title: 'Little places', caption: 'Each place is its own quiet room: a moment for yourself, keepsakes, the night sky, a garden, a cabinet of curiosities and a vanity corner.' },
+      { src: 'static/media/dear-day/explore.jpg', frame: 'desktop', title: 'Explore', caption: 'A discovery list, music that plays offline, short games, a language corner and an offline map.' },
+      { src: 'static/media/dear-day/arcade.jpg', frame: 'desktop', title: 'Little Arcade', caption: 'Colour matching, memory and small puzzles, with no scores to chase.' },
+      { src: 'static/media/dear-day/room.jpg', frame: 'desktop', title: 'Comfort room', caption: 'A 3D room with rain at the window, a lamp, a radio and companions that wander about.' },
+      { src: 'static/media/dear-day/journal.jpg', frame: 'desktop', title: 'Journal', caption: 'A notebook on the desk. Entries are encrypted on the device before they sync.' },
+      { src: 'static/media/dear-day/sky.jpg', frame: 'desktop', title: 'Night sky', caption: 'A 3D observatory: real stars, constellation lines and planets placed from their orbits.' },
+      { src: 'static/media/dear-day/star-wheel.jpg', frame: 'desktop', title: 'Star wheel', caption: 'Tonight\'s moon, places to fly to, and constellations that each tell a short story.' },
+      { src: 'static/media/dear-day/phone-welcome.jpg', title: 'On a phone', caption: 'The Android app opens on the same companions; it carries the PWA inside a Flutter shell.' },
+      { src: 'static/media/dear-day/phone-places.jpg', title: 'Places, mobile', caption: 'The same places, laid out for one hand.' },
+      { src: 'static/media/dear-day/phone-explore.jpg', title: 'Explore, mobile', caption: 'Corners to wander into, with a thumb-sized bottom bar.' },
+      { src: 'static/media/dear-day/phone-stars.jpg', title: 'Star wheel, mobile', caption: 'The sky dial works with touch, the compass and the tilt of the phone.' }
+    ]
+  },
   source: { type: 'folder', path: 'C:\\Personal_Projects\\Dear_day', updatePending: false },
   widget: 'e2e'
 },
@@ -845,6 +903,7 @@ window.PROJECTS = [
     { label: 'Lines of code', value: '~9.2k' }
   ],
   progress: 100,
+  next: { label: 'To be Published', detail: 'Release build and store listing ready; publishing on Google Play is next.' },
   flow: {
     nodes: [
       { id: 'api', label: 'Rate Feeds', col: 0, detail: 'Keyless currency and metal feeds (with mirrors and a fallback), CoinGecko for uranium.' },
@@ -883,7 +942,13 @@ window.PROJECTS = [
       { src: 'static/media/zenith/settings.jpg', title: 'Settings', caption: 'Base currency, rate refresh, JSON backup and restore, and PDF statements.' }
     ]
   },
-  source: { type: 'zip', path: 'C:\\Personal_Projects\\Zenith.zip', updatePending: false },
+  source: { type: 'folder', path: 'C:\\Personal_Projects\\Zenith', updatePending: false },
   widget: 'savings'
 }
 ];
+
+/* What the Cards view shows up front; everything else is in the Archive. */
+window.SHOWCASE = {
+  flagship:   ['dear-day', 'aletheia', 'zenith'],
+  supporting: ['facial-recognition', 'announcements', 'incubator']
+};

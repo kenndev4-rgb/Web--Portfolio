@@ -420,7 +420,7 @@
       document.addEventListener('visibilitychange', function () { if (document.hidden) heroScene.stop(); else if (window.scrollY < heroEl.offsetHeight) heroScene.start(); });
     } else heroScene.start();
 
-    var el = $('#typed'), roles = ['Full-Stack Software Engineer', 'Applied AI Engineer', 'AI Automation Builder', 'Local-first App Developer', 'Open to work'];
+    var el = $('#typed'), roles = ['Software Developer', 'Applied AI Developer', 'AI Automation Builder', 'Local-first App Developer', 'Open to work'];
     if (reduceMotion) el.textContent = roles[1];
     else setTimeout(function () {
       var ri = 0, c = 0, del = false;
@@ -446,7 +446,7 @@
 
   /* ═════════ Marquee ═════════ */
   (function marquee() {
-    var words = ['Full-Stack', 'AI Automation', 'LLM Workflows', 'Flask APIs', 'React & TypeScript', 'Flutter Apps', 'Local LLMs', 'Computer Vision', 'Encrypted Sync', 'Three.js', 'IoT & ESP32', 'Game Systems', 'Data Analytics'];
+    var words = ['Web & Mobile Apps', 'AI Automation', 'LLM Workflows', 'Flask APIs', 'React & TypeScript', 'Flutter Apps', 'Local LLMs', 'Computer Vision', 'Encrypted Sync', 'Three.js', 'IoT & ESP32', 'Game Systems', 'Data Analytics'];
     var flower = '<svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg>';
     var html = words.map(function (w) { return '<span class="marquee-item">' + w + ' ' + flower + '</span>'; }).join('');
     $('#marqueeTrack').innerHTML = html + html;
@@ -580,8 +580,10 @@
       return '<span class="pw pw-l pw-' + k + '">' + WING_SVG + '</span><span class="pw pw-r pw-' + k + '">' + WING_SVG + '</span>';
     }).join('') + '</span>';
   }
-  function card(p) {
-    var feature = p.category === 'longterm', chips = [];
+  function card(p, feature) {
+    if (feature === undefined) feature = p.category === 'longterm';
+    feature = feature && !!p.roadmap;
+    var chips = [];
     Object.keys(p.stack).forEach(function (k) { chips.push(p.stack[k][0]); });
     chips = chips.slice(0, 3);
     var extra = '';
@@ -594,17 +596,63 @@
       '<span class="p-clip" aria-hidden="true"><svg class="p-water" viewBox="0 0 100 100"><use href="#ev-flower-line"/></svg></span>' +
       (feature ? '<span class="feature-badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg></span>' : '') +
       '<div class="p-card-top"><span class="p-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg><b>' + esc(p.glyph) + '</b></span><div class="p-head"><span class="p-title" style="display:block">' + esc(feature ? p.title : p.short) + '</span>' +
-      '<div class="p-meta"><span class="status-pill" data-s="' + p.status + '">' + p.status + '</span></div></div></div>' +
+      '<div class="p-meta"><span class="status-pill" data-s="' + p.status + '">' + p.status + '</span>' + (p.next ? '<span class="next-pill" title="' + esc(p.next.detail || '') + '">' + esc(p.next.label) + '</span>' : '') + '</div></div></div>' +
       (p.source.updatePending ? '<span class="archived-tag">◈ Source archived · update pending</span>' : '') +
       '<p class="p-pitch">' + esc(p.pitch) + '</p>' + extra +
       '<div class="p-mini">' + Viz.miniDiagram(p) + '</div>' +
       '<div class="p-foot"><div class="p-chips">' + chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div><span class="p-open">Open case file →</span></div>' +
       '</button>';
   }
+  /* Showcase up front (SHOWCASE in projects.js); everything else goes to the archive */
+  var SC = window.SHOWCASE || { flagship: [], supporting: [] }, byId = {}, spot = {};
+  PROJECTS.forEach(function (p) { byId[p.id] = p; });
+  function pick(ids) { return (ids || []).map(function (id) { spot[id] = 1; return byId[id]; }).filter(Boolean); }
+  $('#grid-flagship').innerHTML = pick(SC.flagship).map(function (p) { return card(p, true); }).join('');
+  $('#grid-supporting').innerHTML = pick(SC.supporting).map(function (p) { return card(p, false); }).join('');
+  var archived = PROJECTS.filter(function (p) { return !spot[p.id]; }), archCount = {};
   ['longterm', 'academic', 'casual'].forEach(function (cat) {
-    $('#grid-' + cat).innerHTML = PROJECTS.filter(function (p) { return p.category === cat; }).map(card).join('');
+    var list = archived.filter(function (p) { return p.category === cat; });
+    archCount[cat] = list.length;
+    $('#grid-' + cat).innerHTML = list.map(function (p) { return card(p); }).join('');
+    $('#archive-' + cat + ' .archive-empty').hidden = list.length > 0;
+    $('#atab-' + cat + ' .count').textContent = list.length;
   });
+  $('#archiveSummary').textContent = archived.length + ' more project' + (archived.length === 1 ? '' : 's') + ' · long-term, academic and casual';
+  $('#archiveWrap').hidden = !archived.length;
   $$('.filter-btn').forEach(function (b) { $('.count', b).textContent = counts[b.dataset.filter] || 0; });
+
+  /* Archive: unfolds inline, one category at a time */
+  (function () {
+    var tog = $('#archiveToggle'), panel = $('#archive'), tabs = $$('.archive-tab');
+    var cur = ['longterm', 'academic', 'casual'].filter(function (c) { return archCount[c]; })[0] || 'longterm';
+    function select(cat, focus) {
+      cur = cat;
+      tabs.forEach(function (t) { var on = t.dataset.cat === cat; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      $$('.project-group', panel).forEach(function (g) { g.hidden = g.dataset.group !== cat; });
+      $$('#archive-' + cat + ' .p-card').forEach(function (c) { c.classList.add('in'); });
+      $$('#archive-' + cat + ' .progress-fill[data-w]').forEach(function (f) { f.style.width = f.dataset.w + '%'; });
+    }
+    function setOpen(open) {
+      tog.setAttribute('aria-expanded', open);
+      $('#archiveWrap').classList.toggle('open', open);
+      if (open) {
+        panel.hidden = false; select(cur);
+        if (!reduceMotion && panel.animate) panel.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+      } else if (!reduceMotion && panel.animate) {
+        panel.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in' }).onfinish = function () { if (tog.getAttribute('aria-expanded') === 'false') panel.hidden = true; };
+      } else panel.hidden = true;
+    }
+    tog.addEventListener('click', function () { setOpen(tog.getAttribute('aria-expanded') !== 'true'); });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t.dataset.cat); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (j < 0) return; e.preventDefault(); select(tabs[j].dataset.cat, true);
+      });
+    });
+    select(cur);
+    window.__archive = { open: function () { setOpen(true); }, close: function () { setOpen(false); }, select: select };
+  })();
   $$('.p-card').forEach(function (c) { c.addEventListener('click', function () { openModal(c.dataset.id, null, c); }); });
 
   /* ═════════ Projects sky: cards ⇄ constellation ═════════ */
@@ -688,6 +736,7 @@
   function toGrid() {
     if (viewMode === 'grid' || switching) return;
     switching = true; viewMode = 'grid'; setSwitch('grid');
+    if (currentFilter !== 'all') { var allBtn = $('.filter-btn[data-filter=all]'); if (allBtn) allBtn.click(); }   // the filter bar only lives in the sky view
     projSection.classList.remove('sky-mode');
     keepToolbar(function () { stage.hidden = true; gridView.hidden = false; });
     sky.setMode('ambient');
@@ -715,7 +764,6 @@
     btn.addEventListener('click', function () {
       $$('.filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
       currentFilter = btn.dataset.filter;
-      $$('.project-group').forEach(function (g) { g.hidden = !(currentFilter === 'all' || g.dataset.group === currentFilter); });
       sky.setFilter(currentFilter); updateObs();
     });
   });
@@ -758,6 +806,7 @@
     $('#modalGlyph').textContent = current.glyph;
     $('#modalCategory').textContent = Viz.CAT_LABEL[current.category];
     var st = $('#modalStatus'); st.textContent = current.status; st.dataset.s = current.status;
+    var nx = $('#modalNext'); nx.hidden = !current.next; nx.textContent = current.next ? current.next.label : ''; nx.title = current.next ? (current.next.detail || '') : '';
     $('#modalTitle').textContent = current.title;
     $('#modalPitch').textContent = current.pitch;
     var mediaTab = $('.mtab[data-tab=media]', modal); if (mediaTab) mediaTab.hidden = !current.media;   // real recordings, when the project has them

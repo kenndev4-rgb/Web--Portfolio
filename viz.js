@@ -76,7 +76,7 @@
     if (p.source && p.source.updatePending) note += '<p class="ov-note">Source is archived as a .zip and maintained in another directory. This case file will be updated with the latest version.</p>';
     el.innerHTML =
       '<div class="ov-grid tab-panel">' +
-        '<div class="ov-text"><p>' + esc(p.overview) + '</p>' +
+        '<div class="ov-text">' + (p.next ? '<p class="ov-next"><b><i aria-hidden="true"></i>' + esc(p.next.label) + '</b><span>' + esc(p.next.detail || '') + '</span></p>' : '') + '<p>' + esc(p.overview) + '</p>' +
           '<h4 class="ov-h">Key features</h4><ul class="feat-list">' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
         '<div><h4 class="ov-h">At a glance</h4><div class="metric-grid">' +
           p.metrics.map(function (m) { return '<div class="metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>'; }).join('') +
@@ -175,7 +175,7 @@
         '<text x="50" y="58" text-anchor="middle">' + prog + '%</text></svg><div><h4 class="ov-h" style="margin:0">Estimated progress</h4><p class="hint" style="margin:0">Remaining milestones on the roadmap</p></div></div>' +
         '<ul class="roadmap">' + p.roadmap.map(function (r) { return '<li class="' + (r.done ? 'done' : '') + '"><b>' + esc(r.key) + '</b>' + esc(r.label) + '<span class="tick">' + (r.done ? '✓ done' : 'open') + '</span></li>'; }).join('') + '</ul></div>';
     } else {
-      right = '<div><h4 class="ov-h">Project source</h4><div class="kv"><div><small>Category</small><b>' + CAT_LABEL[p.category] + '</b></div><div><small>Status</small><b>' + esc(p.status) + '</b></div><div><small>Stored as</small><b>' + (p.source.type === 'zip' ? 'Archive' : 'Folder') + '</b></div></div></div>';
+      right = '<div><h4 class="ov-h">Project source</h4><div class="kv"><div><small>Category</small><b>' + CAT_LABEL[p.category] + '</b></div><div><small>Status</small><b>' + esc(p.status) + '</b></div>' + (p.next ? '<div class="kv-next"><small>Next</small><b>' + esc(p.next.label) + '</b></div>' : '') + '<div><small>Stored as</small><b>' + (p.source.type === 'zip' ? 'Archive' : 'Folder') + '</b></div></div></div>';
     }
     el.innerHTML = '<div class="tl-grid tab-panel"><div><h4 class="ov-h">Milestones</h4>' + tl + '</div>' + right + '</div>';
     var rf = $(el, '.rf');
@@ -811,14 +811,18 @@
   function renderMedia(p, el) {
     var m = p.media; if (!m) return renderOverview(p, el);
     var shots = m.shots || [];
+    function frame(s) {   // phone (default) or a desktop browser window
+      var img = '<img src="' + esc(s.src) + '" alt="' + esc(p.short + ', ' + s.title) + '" loading="lazy" decoding="async">';
+      return s.frame === 'desktop' ? '<span class="ld-desk"><i aria-hidden="true"></i>' + img + '</span>' : '<span class="ld-phone">' + img + '</span>';
+    }
     el.innerHTML = '<div class="tab-panel live-demo">' +
-      '<p class="hint">Real recordings of ' + esc(p.short) + ', captured on a phone. Play the walkthrough, or open any screen to see it full size.</p>' +
-      '<div class="ld-grid">' +
+      '<p class="hint">' + esc(m.intro || ('Real recordings of ' + p.short + ', captured on a phone. Play the walkthrough, or open any screen to see it full size.')) + '</p>' +
+      '<div class="ld-grid' + (m.video ? '' : ' no-video') + '">' +
         (m.video ? '<figure class="ld-video"><div class="ld-phone ld-phone-lg"><video controls playsinline preload="none" poster="' + esc(m.video.poster || '') + '" aria-label="Screen recording of ' + esc(p.short) + '"><source src="' + esc(m.video.src) + '" type="video/mp4"></video></div>' +
           '<figcaption>' + esc(m.video.caption || '') + '</figcaption></figure>' : '') +
         '<div class="ld-shots">' +
           '<div class="ld-rail" role="list">' + shots.map(function (s, i) {
-            return '<button class="ld-shot" role="listitem" data-i="' + i + '" aria-label="Open screenshot: ' + esc(s.title) + '"><span class="ld-phone"><img src="' + esc(s.src) + '" alt="' + esc(p.short + ', ' + s.title) + '" loading="lazy" decoding="async"></span><b>' + esc(s.title) + '</b><small>' + esc(s.caption) + '</small></button>';
+            return '<button class="ld-shot' + (s.frame === 'desktop' ? ' desk' : '') + '" role="listitem" data-i="' + i + '" aria-label="Open screenshot: ' + esc(s.title) + '">' + frame(s) + '<b>' + esc(s.title) + '</b><small>' + esc(s.caption) + '</small></button>';
           }).join('') + '</div>' +
           '<div class="ld-nav"><button class="demo-btn" data-d="-1" aria-label="Previous screenshots">←</button><span>' + shots.length + ' screens · swipe or use the arrows</span><button class="demo-btn" data-d="1" aria-label="Next screenshots">→</button></div>' +
         '</div>' +
@@ -831,12 +835,14 @@
     var lb = document.createElement('div');
     lb.className = 'ld-lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Screenshot viewer');
     lb.innerHTML = '<button class="ld-x" aria-label="Close screenshot">&times;</button><button class="ld-prev" aria-label="Previous screenshot">‹</button>' +
-      '<figure><span class="ld-phone ld-phone-xl"><img alt=""></span><figcaption><b></b><span></span><small></small></figcaption></figure>' +
+      '<figure><span class="ld-phone ld-phone-xl"><i aria-hidden="true"></i><img alt=""></span><figcaption><b></b><span></span><small></small></figcaption></figure>' +
       '<button class="ld-next" aria-label="Next screenshot">›</button>';
     document.body.appendChild(lb);
-    var img = lb.querySelector('img');
+    var img = lb.querySelector('img'), fr = lb.querySelector('figure > span');
     function show(k) {
-      i = (k + shots.length) % shots.length; var s = shots[i];
+      i = (k + shots.length) % shots.length; var s = shots[i], desk = s.frame === 'desktop';
+      fr.className = desk ? 'ld-desk ld-desk-xl' : 'ld-phone ld-phone-xl';
+      lb.classList.toggle('desk', desk);
       img.src = s.src; img.alt = s.title;
       lb.querySelector('figcaption b').textContent = s.title;
       lb.querySelector('figcaption span').textContent = s.caption;
