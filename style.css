@@ -2153,3 +2153,50 @@ html.calm .modal-watermark, html.calm .modal-emblem svg, html.calm .vg-medal svg
 .qr-tab span { font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
 .qr-tab.on { transform: translate(0, -50%); }
 .qr-tab:hover { background: var(--red-500); color: #fff; }
+
+/* ═══════════════════ Round twelve: phones held sideways (short landscape screens) ═══════════════════
+   Everything in the showcase is sized from the screen's height, so a whole image always fits on screen. */
+.vg-layout > *, .vg-layout .vg-stage, .vg-layout .vg-capsule, .vg-layout .vg-main, .vg-layout .vg-side, .vg-theatre-col { min-width: 0; max-width: 100%; }
+@media (max-width: 980px) { .vg-layout .vg-stage, .vg-layout .vg-capsule, .vg-layout .vg-main, .vg-right .vg-side { width: 100%; } }
+@media (orientation: landscape) and (max-height: 540px) {
+    /* the anchor display case sits beside its text, and is never taller than the screen */
+    .p-card.anchor, .p-card.anchor.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; padding: 26px 20px 22px; }
+    .vitrine { width: 100%; max-width: calc((100svh - 140px) * 16 / 11 + 16px); margin: 0 auto; padding: 8px; }
+    .vt-foot { padding-top: 6px; }
+    /* the case file takes the whole screen, with a compact head */
+    #projectModal.modal-overlay { padding: 0; }
+    #projectModal .modal { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+    .vg-head { padding: 10px 62px 8px 16px; }
+    .vg-head .modal-emblem { display: none; }
+    .vg-head .modal-title { font-size: 19px; }
+    .vg-crumb { margin-bottom: 2px; font-size: 9.5px; }
+    .vg-head .modal-meta { margin-top: 4px; }
+    #projectModal .modal-close { top: 8px; right: 10px; width: 36px; height: 36px; }
+    .vg-bar { height: 40px; padding: 0 10px; }
+    .vg-bar .mtab { padding: 0 10px; font-size: 11px; }
+    .vg-content { padding: 12px 14px 30px; }
+    /* the viewing glass fills the screen's height below the bar; phones and screenshots size from it */
+    .vg-theatre { aspect-ratio: auto; width: 100%; height: calc(100dvh - 40px - 34px); max-height: 420px; }
+    .vg-slide.is-desk .vg-open { width: min(78cqw, 150cqh); margin-bottom: 0; }
+    .vg-slide > .vg-vdesk { width: min(78cqw, 150cqh); }
+    .vg-theatre.on-phone .vg-cap { width: 30%; padding-left: 26px; }
+    .vg-theatre:not(.on-phone) .vg-cap { padding: 22px 18px 10px; }
+    .vg-theatre:not(.on-phone) .vg-cap span { display: none; }
+    .vg-tag, .vg-count { top: 10px; padding: 4px 9px; font-size: 9.5px; }
+    .vg-tag { left: 36px; } .vg-count { right: 36px; }
+    .vg-thumb { width: 96px; }
+    .vg-art { display: none; }
+    /* the full-size viewer: image and caption side by side, both within the screen */
+    .ld-lightbox { padding: 10px 56px; gap: 10px; }
+    .ld-lightbox figure, .ld-lightbox.desk figure { flex-direction: row; align-items: center; gap: 18px; }
+    .ld-phone-xl { height: calc(100dvh - 34px); }
+    .ld-desk-xl { max-width: calc(100vw - 340px); }
+    .ld-desk-xl img { max-height: calc(100dvh - 60px); }
+    .ld-lightbox figcaption, .ld-lightbox.desk figcaption { max-width: 200px; }
+    .ld-lightbox figcaption b { font-size: 18px; }
+    .ld-lightbox figcaption span { font-size: 12.5px; }
+    .ld-lightbox button { width: 38px; height: 38px; font-size: 22px; }
+    .ld-lightbox .ld-prev { position: absolute; left: 8px; top: 50%; bottom: auto; transform: translateY(-50%); }
+    .ld-lightbox .ld-next { position: absolute; right: 8px; top: 50%; bottom: auto; transform: translateY(-50%); }
+    .ld-lightbox .ld-x { top: 8px; right: 8px; }
+}
