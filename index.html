@@ -5,153 +5,73 @@
     <script>try{if(localStorage.getItem('kc-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kenneth Cueto, Software Developer focused on applied AI and automation. Builds complete, local-first apps across web, mobile and desktop: Flask and PostgreSQL backends, React/TypeScript and Flutter frontends, on-device LLMs, computer vision and automated workflows.">
-    <meta name="theme-color" content="#07050A">
+    <meta name="theme-color" content="#070507">
     <title>Kenneth Cueto · Software Developer, Applied AI &amp; Automation</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg stroke='%23C8203F' stroke-width='3' fill='%2307050A'%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(45)'/%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(135)'/%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(225)'/%3E%3Cpath d='M0-4C14-14 18-34 0-47C-18-34-14-14 0-4Z' transform='rotate(315)'/%3E%3C/g%3E%3Ccircle r='9' fill='%23C8203F'/%3E%3Ccircle r='4' fill='%23FF8FB8'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='46' fill='%23070507' stroke='%23D7263D' stroke-width='6'/%3E%3Ccircle r='36' fill='none' stroke='%23D9A520' stroke-width='2'/%3E%3Cpath d='M0 0L-20 -16' stroke='%23D9A520' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M0 0L13 -30' stroke='%23EDE3DC' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle r='7' fill='%23D7263D'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="light.css">
 </head>
 <body>
-    <!-- ═══════════ Shared SVG: the Evernight flower ═══════════ -->
+    <!-- ═══════════ Shared SVG: the clock mark, gears and the bullet (original artwork) ═══════════ -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
-            <linearGradient id="evPetalGrad" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#2a0a14"/>
-                <stop offset=".45" stop-color="#07050A"/>
-                <stop offset="1" stop-color="#1c0710"/>
-            </linearGradient>
-            <radialGradient id="evCore">
-                <stop offset="0" stop-color="#FFC1D6"/>
-                <stop offset=".45" stop-color="#FF8FB8"/>
-                <stop offset="1" stop-color="#A3142F"/>
-            </radialGradient>
-            <radialGradient id="jfBell" cx="50%" cy="30%" r="70%">
-                <stop offset="0" stop-color="#FFC1D6" stop-opacity=".55"/>
-                <stop offset=".45" stop-color="#C8203F" stop-opacity=".32"/>
-                <stop offset="1" stop-color="#4A0815" stop-opacity=".12"/>
-            </radialGradient>
-            <path id="evPetalPath" d="M0 -4 C 14 -14, 18 -34, 0 -47 C -18 -34, -14 -14, 0 -4 Z"/>
-            <path id="evSepalPath" d="M0 -6 C 4 -12, 3 -20, 0 -25 C -3 -20, -4 -12, 0 -6 Z"/>
-            <g id="evPetal">
-                <use href="#evPetalPath" fill="url(#evPetalGrad)" stroke="#C8203F" stroke-width="1.6"/>
-                <path d="M0 -9 C 1 -20, 1 -32, 0 -41" stroke="#6E0B1E" stroke-width=".9" fill="none"/>
-                <path d="M0 -18 L 6 -26 M0 -24 L -6 -32" stroke="#4A0815" stroke-width=".7" fill="none"/>
-            </g>
+            <path id="kcSpikes" d="M-4.19 -34.75Q-2.74 -41.41 0 -48Q2.74 -41.41 4.19 -34.75ZM6.19 -34.45Q8.24 -37.61 10.87 -40.57Q11.67 -36.69 11.86 -32.93ZM13.75 -32.19Q18.33 -37.23 24 -41.57Q23.08 -34.49 21 -28ZM22.59 -26.74Q25.94 -28.45 29.7 -29.7Q28.45 -25.94 26.74 -22.59ZM28 -21Q34.49 -23.08 41.57 -24Q37.23 -18.33 32.19 -13.75ZM32.93 -11.86Q36.69 -11.67 40.57 -10.87Q37.61 -8.24 34.45 -6.19ZM34.75 -4.19Q41.41 -2.74 48 0Q41.41 2.74 34.75 4.19ZM34.45 6.19Q37.61 8.24 40.57 10.87Q36.69 11.67 32.93 11.86ZM32.19 13.75Q37.23 18.33 41.57 24Q34.49 23.08 28 21ZM26.74 22.59Q28.45 25.94 29.7 29.7Q25.94 28.45 22.59 26.74ZM21 28Q23.08 34.49 24 41.57Q18.33 37.23 13.75 32.19ZM11.86 32.93Q11.67 36.69 10.87 40.57Q8.24 37.61 6.19 34.45ZM4.19 34.75Q2.74 41.41 0 48Q-2.74 41.41 -4.19 34.75ZM-6.19 34.45Q-8.24 37.61 -10.87 40.57Q-11.67 36.69 -11.86 32.93ZM-13.75 32.19Q-18.33 37.23 -24 41.57Q-23.08 34.49 -21 28ZM-22.59 26.74Q-25.94 28.45 -29.7 29.7Q-28.45 25.94 -26.74 22.59ZM-28 21Q-34.49 23.08 -41.57 24Q-37.23 18.33 -32.19 13.75ZM-32.93 11.86Q-36.69 11.67 -40.57 10.87Q-37.61 8.24 -34.45 6.19ZM-34.75 4.19Q-41.41 2.74 -48 0Q-41.41 -2.74 -34.75 -4.19ZM-34.45 -6.19Q-37.61 -8.24 -40.57 -10.87Q-36.69 -11.67 -32.93 -11.86ZM-32.19 -13.75Q-37.23 -18.33 -41.57 -24Q-34.49 -23.08 -28 -21ZM-26.74 -22.59Q-28.45 -25.94 -29.7 -29.7Q-25.94 -28.45 -22.59 -26.74ZM-21 -28Q-23.08 -34.49 -24 -41.57Q-18.33 -37.23 -13.75 -32.19ZM-11.86 -32.93Q-11.67 -36.69 -10.87 -40.57Q-8.24 -37.61 -6.19 -34.45Z"/>
+            <path id="kcTicks" d="M0 -33.5L0 -28.5M16.75 -29.01L15.25 -26.41M29.01 -16.75L26.41 -15.25M33.5 0L28.5 0M29.01 16.75L26.41 15.25M16.75 29.01L15.25 26.41M0 33.5L0 28.5M-16.75 29.01L-15.25 26.41M-29.01 16.75L-26.41 15.25M-33.5 0L-28.5 0M-29.01 -16.75L-26.41 -15.25M-16.75 -29.01L-15.25 -26.41"/>
+            <path id="kcGearPath" fill-rule="evenodd" d="M1.88 -40.96L6.27 -47.59L12.42 -46.36L13.94 -38.56L22.1 -34.53L29.22 -38.08L33.94 -33.94L31.35 -26.42L36.41 -18.85L44.35 -18.37L46.36 -12.42L40.36 -7.21L40.96 1.88L47.59 6.27L46.36 12.42L38.56 13.94L34.53 22.1L38.08 29.22L33.94 33.94L26.42 31.35L18.85 36.41L18.37 44.35L12.42 46.36L7.21 40.36L-1.88 40.96L-6.27 47.59L-12.42 46.36L-13.94 38.56L-22.1 34.53L-29.22 38.08L-33.94 33.94L-31.35 26.42L-36.41 18.85L-44.35 18.37L-46.36 12.42L-40.36 7.21L-40.96 -1.88L-47.59 -6.27L-46.36 -12.42L-38.56 -13.94L-34.53 -22.1L-38.08 -29.22L-33.94 -33.94L-26.42 -31.35L-18.85 -36.41L-18.37 -44.35L-12.42 -46.36L-7.21 -40.36ZM12.69 2.84L32.68 9.4A34 34 0 0 1 19.03 28.17L6.62 11.19A13 13 0 0 0 12.69 2.84ZM1.22 12.94L1.16 33.98A34 34 0 0 1 -20.91 26.81L-8.6 9.75A13 13 0 0 0 1.22 12.94ZM-11.93 5.16L-31.96 11.6A34 34 0 0 1 -31.96 -11.6L-11.93 -5.16A13 13 0 0 0 -11.93 5.16ZM-8.6 -9.75L-20.91 -26.81A34 34 0 0 1 1.16 -33.98L1.22 -12.94A13 13 0 0 0 -8.6 -9.75ZM6.62 -11.19L19.03 -28.17A34 34 0 0 1 32.68 -9.4L12.69 -2.84A13 13 0 0 0 6.62 -11.19ZM9 0A9 9 0 1 0 -9 0A9 9 0 1 0 9 0Z"/>
+            <!-- Inverse: the sword's blade, the astral band, frost for a held clock -->
+            <linearGradient id="kcBlade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9EC3E6"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E6F1FA"/><stop offset="1" stop-color="#7EA9D8"/></linearGradient>
+            <linearGradient id="kcAstral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9E0F7"/><stop offset=".45" stop-color="#5B8FE0"/><stop offset="1" stop-color="#2F63C8"/></linearGradient>
+            <pattern id="kcFrost" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity=".9"><path d="M10 54 L22 40 L20 30 M22 40 L32 38 M20 30 L28 22 M20 30 L12 24"/><path d="M44 12 L50 26 L62 30 M50 26 L46 36 M50 26 L56 18"/><path d="M40 50 L48 56 M44 53 L44 62 M44 53 L36 58"/></g><g fill="none" stroke="#7EC4E0" stroke-width=".7" opacity=".8"><path d="M2 8 L12 14 L8 22 M12 14 L20 10"/><path d="M54 44 L60 52 M57 48 L63 44"/></g></pattern>
+            <radialGradient id="kcFrostRad"><stop offset=".45" stop-color="#000"/><stop offset=".8" stop-color="#777"/><stop offset="1" stop-color="#FFF"/></radialGradient>
+            <mask id="kcFrostMask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#kcFrostRad)"/></mask>
         </defs>
-        <symbol id="ev-flower" viewBox="-50 -50 100 100">
-            <g fill="#A3142F">
-                <use href="#evSepalPath"/><use href="#evSepalPath" transform="rotate(90)"/>
-                <use href="#evSepalPath" transform="rotate(180)"/><use href="#evSepalPath" transform="rotate(270)"/>
-            </g>
-            <use href="#evPetal" transform="rotate(45)"/><use href="#evPetal" transform="rotate(135)"/>
-            <use href="#evPetal" transform="rotate(225)"/><use href="#evPetal" transform="rotate(315)"/>
-            <circle r="8.5" fill="url(#evCore)"/>
-            <g fill="#FFC1D6"><circle cx="0" cy="-4" r="1.3"/><circle cx="3.8" cy="-1.2" r="1.3"/><circle cx="2.4" cy="3.2" r="1.3"/><circle cx="-2.4" cy="3.2" r="1.3"/><circle cx="-3.8" cy="-1.2" r="1.3"/></g>
+        <!-- the clock mark: a gothic dial, spiked bezel, hands at ten past ten to the hour -->
+        <symbol id="kc-mark" viewBox="-50 -50 100 100">
+            <use href="#kcSpikes" style="fill:var(--red-500)"/>
+            <circle r="34.5" style="fill:var(--ink-800);stroke:var(--red-400)" stroke-width="2.4"/>
+            <circle r="26.5" style="fill:none;stroke:var(--pink-400)" stroke-width=".9" opacity=".8"/>
+            <use href="#kcTicks" style="stroke:var(--text)" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+            <path d="M0 2 L-15.5 -13 L-13 -15.5 Z" style="fill:var(--pink-400)"/>
+            <path d="M0 3 L7 -24.5 L10.5 -23.5 Z" style="fill:var(--heading)"/>
+            <circle r="5.2" style="fill:var(--red-400)"/>
+            <circle r="1.8" style="fill:var(--pink-300)"/>
         </symbol>
-        <symbol id="ev-flower-line" viewBox="-50 -50 100 100">
+        <symbol id="kc-mark-line" viewBox="-50 -50 100 100">
             <g fill="none" stroke="currentColor" stroke-width=".8">
-                <use href="#evPetalPath" transform="rotate(45)"/><use href="#evPetalPath" transform="rotate(135)"/>
-                <use href="#evPetalPath" transform="rotate(225)"/><use href="#evPetalPath" transform="rotate(315)"/>
-                <circle r="8.5"/>
+                <use href="#kcSpikes"/>
+                <circle r="34.5"/><circle r="26.5"/>
+                <use href="#kcTicks"/>
+                <path d="M0 2 L-15.5 -13 M0 3 L8.7 -24"/>
+                <circle r="5"/>
             </g>
         </symbol>
-        <!-- ═══ Columbina (light theme): feather, wing, and the trilune (waxing · full · waning) ═══ -->
-        <defs>
-            <linearGradient id="coFeatherGrad" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#C6D1E2"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6F8FB"/>
-            </linearGradient>
-            <radialGradient id="coHaloGrad"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EBEFF5"/></radialGradient>
-            <radialGradient id="coFullMoon" cx="40%" cy="35%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C6D1E2"/></radialGradient>
-            <path id="coVane" d="M0 46 C 3 30, 13 8, 11 -14 C 9 -31, 3 -42, 0 -48 C -3 -42, -10 -30, -12 -14 C -14 8, -4 30, 0 46 Z"/>
-            <g id="co-feather">
-                <use href="#coVane" fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.6"/>
-                <path d="M0 46 L0 -44" stroke="#1F2132" stroke-width="1.1" fill="none"/>
-                <path d="M0 12 L9 2 M0 -2 L10 -12 M0 -16 L8 -26 M0 -30 L5 -38 M0 6 L-10 -4 M0 -8 L-11 -18 M0 -22 L-8 -31 M0 24 L-6 17" stroke="#C6D1E2" stroke-width=".8" fill="none"/>
-                <path d="M0 -38 C 1.6 -41, 1.6 -45, 0 -48 C -1.6 -45, -1.6 -41, 0 -38Z" fill="#7C9CD0"/>
-            </g>
-            <g id="coWingS"><g transform="rotate(-20) scale(.82)"><path d="M0 0 C 8 -5, 22 -7, 33 -3 C 23 0, 10 3, 0 0 Z"/></g><path d="M0 0 C 8 -5, 22 -7, 33 -3 C 23 0, 10 3, 0 0 Z"/><g transform="rotate(20) scale(.66)"><path d="M0 0 C 8 -5, 22 -7, 33 -3 C 23 0, 10 3, 0 0 Z"/></g></g>
-            <!-- the trilune: waxing crescent, full moon, waning crescent -->
-            <g id="coTrilune">
-                <path d="M-17 -6 A6 6 0 0 1 -17 6 A2.52 6 0 0 0 -17 -6Z" fill="#1F2132"/>
-                <circle r="7.2" fill="url(#coFullMoon)" stroke="#1F2132" stroke-width="1"/>
-                <path d="M17 -6 A6 6 0 0 0 17 6 A2.52 6 0 0 1 17 -6Z" fill="#1F2132"/>
-            </g>
-        </defs>
-        <symbol id="co-sigil" viewBox="-50 -50 100 100">
-            <g fill="url(#coFeatherGrad)" stroke="#1F2132" stroke-width="1.1" stroke-linejoin="round"><g transform="translate(19,-9) rotate(-42) scale(.86)"><use href="#coWingS"/></g><g transform="translate(22,0) rotate(-4) scale(.8)"><use href="#coWingS"/></g><g transform="translate(19,9) rotate(36) scale(.86)"><use href="#coWingS"/></g><g transform="scale(-1,1)"><g transform="translate(19,-9) rotate(-42) scale(.86)"><use href="#coWingS"/></g><g transform="translate(22,0) rotate(-4) scale(.8)"><use href="#coWingS"/></g><g transform="translate(19,9) rotate(36) scale(.86)"><use href="#coWingS"/></g></g></g>
-            <circle r="11.5" fill="url(#coHaloGrad)" stroke="#7C9CD0" stroke-width="2.2"/>
-            <circle r="7" fill="url(#coFullMoon)" stroke="#1F2132" stroke-width="1"/>
-            <path d="M-17.5 -6.5 A6.5 6.5 0 0 1 -17.5 6.5 A2.60 6.5 0 0 0 -17.5 -6.5Z" fill="#1F2132"/>
-            <path d="M17.5 -6.5 A6.5 6.5 0 0 0 17.5 6.5 A2.60 6.5 0 0 1 17.5 -6.5Z" fill="#1F2132"/>
-        </symbol>
-        <symbol id="co-sigil-line" viewBox="-50 -50 100 100">
-            <g fill="none" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"><g transform="translate(19,-9) rotate(-42) scale(.86)"><use href="#coWingS"/></g><g transform="translate(22,0) rotate(-4) scale(.8)"><use href="#coWingS"/></g><g transform="translate(19,9) rotate(36) scale(.86)"><use href="#coWingS"/></g><g transform="scale(-1,1)"><g transform="translate(19,-9) rotate(-42) scale(.86)"><use href="#coWingS"/></g><g transform="translate(22,0) rotate(-4) scale(.8)"><use href="#coWingS"/></g><g transform="translate(19,9) rotate(36) scale(.86)"><use href="#coWingS"/></g></g><circle r="11.5"/><circle r="7"/><path d="M-17.5 -6.5 A6.5 6.5 0 0 1 -17.5 6.5 A2.60 6.5 0 0 0 -17.5 -6.5Z"/><path d="M17.5 -6.5 A6.5 6.5 0 0 0 17.5 6.5 A2.60 6.5 0 0 1 17.5 -6.5Z"/></g>
-        </symbol>
-        <!-- Evey-style jellyfish (fallback when WebGL is unavailable) -->
-        <symbol id="ev-jelly" viewBox="-50 -42 100 182">
-            <g class="ej-tent" fill="none" stroke-linecap="round">
-                <path d="M-30 14 C -36 50, -22 80, -32 120 S -26 150, -30 170" stroke="#C8203F" stroke-width="1.2" opacity=".7"/>
-                <path d="M30 14 C 36 50, 22 80, 32 120 S 26 150, 30 170" stroke="#C8203F" stroke-width="1.2" opacity=".7"/>
-                <path d="M-14 16 C -20 54, -6 84, -16 124 S -10 150, -12 160" stroke="#A3142F" stroke-width="1" opacity=".7"/>
-                <path d="M14 16 C 20 54, 6 84, 16 124 S 10 150, 12 160" stroke="#A3142F" stroke-width="1" opacity=".7"/>
-                <path d="M-5 12 C -10 40, 4 64, -6 96 S 0 116, -4 128" stroke="#FF8FB8" stroke-width="2.6" opacity=".5"/>
-                <path d="M5 12 C 10 40, -4 64, 6 96 S 0 116, 4 128" stroke="#FF8FB8" stroke-width="2.6" opacity=".5"/>
-            </g>
-            <path d="M-38 4 C -42 -36, 42 -36, 38 4 C 36 14, 30 20, 24 26 C 20 17, 14 12, 8 12 C 6 20, 2 27, 0 32 C -2 27, -6 20, -8 12 C -14 12, -20 17, -24 26 C -30 20, -36 14, -38 4 Z" fill="url(#jfBell)" stroke="#FF8FB8" stroke-width="1.1"/>
-            <path d="M0 -24 C 1 -10, 1 0, 0 30 M-20 -18 C -18 -4, -12 6, -8 12 M20 -18 C 18 -4, 12 6, 8 12" stroke="#4A0815" stroke-width="1" fill="none" opacity=".75"/>
-            <use href="#ev-flower" x="-9" y="-21" width="18" height="18"/>
+        <symbol id="kc-gear" viewBox="-50 -50 100 100"><use href="#kcGearPath" style="fill:var(--red-500)"/></symbol>
+        <symbol id="kc-gear-line" viewBox="-50 -50 100 100"><use href="#kcGearPath" fill="none" stroke="currentColor" stroke-width=".9"/></symbol>
+        <!-- a brass round: casing, rim and ogive -->
+        <symbol id="kc-bullet" viewBox="-50 -50 100 100">
+            <path d="M-11 -6 C -11 -30, -4 -44, 0 -47 C 4 -44, 11 -30, 11 -6 Z" style="fill:var(--red-400)"/>
+            <rect x="-12" y="-7" width="24" height="44" rx="2" style="fill:var(--pink-400)"/>
+            <rect x="-14" y="36" width="28" height="7" rx="1.5" style="fill:var(--pink-300)"/>
+            <path d="M-12 4 H12" style="stroke:var(--ink-900)" stroke-width="1.6" opacity=".35"/>
         </symbol>
     </svg>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- ═══════════ Loader ═══════════ -->
-    <div class="loader" id="loader" aria-hidden="true">
-        <svg class="loader-sigil co-only" viewBox="-70 -60 140 120">
-            <circle class="ls-glow" r="38" fill="url(#coHaloGrad)" opacity=".8"/>
-            <g class="ls-wings" fill="url(#coFeatherGrad)" stroke="#1F2132" stroke-width=".9" stroke-linejoin="round">
-                <g class="ls-w" style="--d:.55s"><g transform="translate(30,-13) rotate(-40) scale(1.2)"><use href="#coWingS"/></g><g transform="scale(-1,1) translate(30,-13) rotate(-40) scale(1.2)"><use href="#coWingS"/></g></g>
-                <g class="ls-w" style="--d:.68s"><g transform="translate(33,0) rotate(-4) scale(1.15)"><use href="#coWingS"/></g><g transform="scale(-1,1) translate(33,0) rotate(-4) scale(1.15)"><use href="#coWingS"/></g></g>
-                <g class="ls-w" style="--d:.81s"><g transform="translate(30,13) rotate(32) scale(1.2)"><use href="#coWingS"/></g><g transform="scale(-1,1) translate(30,13) rotate(32) scale(1.2)"><use href="#coWingS"/></g></g>
-            </g>
-            <circle class="ls-halo" r="17" pathLength="1" fill="#FFFFFF" stroke="#7C9CD0" stroke-width="2.2"/>
-            <circle class="ls-moon" r="11" fill="url(#coFullMoon)" stroke="#1F2132" stroke-width="1.2"/>
-            <path class="ls-wax" d="M-27 -9 A9 9 0 0 1 -27 9 A3.78 9 0 0 0 -27 -9Z" fill="#1F2132"/>
-            <path class="ls-wan" d="M27 -9 A9 9 0 0 0 27 9 A3.78 9 0 0 1 27 -9Z" fill="#1F2132"/>
-        </svg>
-        <svg class="loader-flower ev-only" viewBox="-50 -50 100 100">
-            <g class="lf-sepals" fill="#A3142F">
-                <use href="#evSepalPath"/><use href="#evSepalPath" transform="rotate(90)"/>
-                <use href="#evSepalPath" transform="rotate(180)"/><use href="#evSepalPath" transform="rotate(270)"/>
-            </g>
-            <g class="lf-petal" style="--r:45deg;--d:0s"><use href="#evPetal"/></g>
-            <g class="lf-petal" style="--r:135deg;--d:.12s"><use href="#evPetal"/></g>
-            <g class="lf-petal" style="--r:225deg;--d:.24s"><use href="#evPetal"/></g>
-            <g class="lf-petal" style="--r:315deg;--d:.36s"><use href="#evPetal"/></g>
-            <circle class="lf-core" r="8.5" fill="url(#evCore)"/>
-        </svg>
-        <p class="loader-name">Kenneth Cueto</p>
-    </div>
-
-    <!-- Ambient layers -->
-    <div class="nebula" aria-hidden="true"><i class="neb-a"></i><i class="neb-b"></i></div>
-    <canvas id="nightSky" class="night-sky" aria-hidden="true"></canvas>
-    <canvas id="jellyLayer" class="jelly-layer ev-only" aria-hidden="true"></canvas>
-    <canvas id="doveLayer" class="dove-layer co-only" aria-hidden="true"></canvas>
-    <div class="jelly-fallback ev-only" id="jellyFallback" aria-hidden="true">
-        <svg class="jfb jfb1" viewBox="-50 -42 100 182"><use href="#ev-jelly"/></svg>
-        <svg class="jfb jfb2" viewBox="-50 -42 100 182"><use href="#ev-jelly"/></svg>
-        <svg class="jfb jfb3" viewBox="-50 -42 100 182"><use href="#ev-jelly"/></svg>
-        <svg class="jfb jfb4" viewBox="-50 -42 100 182"><use href="#ev-jelly"/></svg>
-        <svg class="jfb jfb5" viewBox="-50 -42 100 182"><use href="#ev-jelly"/></svg>
-    </div>
+    <!-- Ambient layers: shadows that drift and pool (shadows.js), grain, the gunfire layer -->
+    <canvas id="shadowLayer" class="shadow-layer" aria-hidden="true"></canvas>
     <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-    <div class="cur-dot" id="curDot" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#ev-flower"/></svg></div>
-    <div class="cur-ring" id="curRing" aria-hidden="true"><span>View</span></div>
+    <canvas id="fireLayer" class="fire-layer" aria-hidden="true"></canvas>
+    <div class="cur-dot" id="curDot" aria-hidden="true"><svg viewBox="-12 -12 24 24"><circle r="2.2"/><path d="M0 -10V-5M0 5V10M-10 0H-5M5 0H10"/></svg></div>
+    <div class="cur-ring" id="curRing" aria-hidden="true"><i class="cur-hand"></i><span>View</span></div>
+    <div class="time-veil" id="timeVeil" aria-hidden="true"><span class="tv-ring"></span></div>
+    <div class="time-sweep time-exempt" id="timeSweep" aria-hidden="true"></div>
+    <a class="time-status time-exempt" id="timeStatus" href="#skillsClock" role="status" aria-live="polite" hidden><svg class="ts-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ts-track" cx="18" cy="18" r="15"/><circle class="ts-fill" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="ts-num"></b><span class="ts-name"></span><span class="ts-left"></span></a>
+    <div class="age-veil" id="ageVeil" aria-hidden="true"></div>
+    <div class="cast-banner time-exempt" id="castBanner" role="status" aria-live="polite"><span class="cb-ring" aria-hidden="true"></span><span class="cb-num"></span><span class="cb-name"></span></div>
 
     <!-- ═══════════ NAVBAR ═══════════ -->
     <header class="navbar" id="navbar">
@@ -161,7 +81,14 @@
                     <circle class="ring-track" cx="24" cy="24" r="21"/>
                     <circle class="ring-fill" id="ringFill" cx="24" cy="24" r="21" pathLength="100"/>
                 </svg>
-                <svg class="logo-flower" id="logoFlower" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower"/></svg>
+                <svg class="logo-mark" id="logoMark" viewBox="-50 -50 100 100" aria-hidden="true">
+                    <use href="#kcSpikes" class="lm-spikes"/>
+                    <circle r="34.5" class="lm-face"/>
+                    <use href="#kcTicks" class="lm-ticks"/>
+                    <g class="lm-hour" id="logoHour"><path d="M0 3 L-2.4 0 L0 -17 L2.4 0 Z"/></g>
+                    <g class="lm-min" id="logoMin"><path d="M0 4 L-1.6 0 L0 -27 L1.6 0 Z"/></g>
+                    <circle r="4.6" class="lm-hub"/>
+                </svg>
             </span>
             <span class="brand-text"><b>Kenneth Cueto</b><small>Software Developer · AI &amp; Automation</small></span>
             <span class="nav-chapter" id="navChapter" aria-hidden="true"></span>
@@ -176,12 +103,13 @@
             <a href="#contact" class="nav-link"><i>VI</i><span class="roll"><span data-t="Contact">Contact</span></span></a>
         </nav>
         <div class="nav-actions">
-            <button class="sound-toggle co-only" type="button" aria-pressed="false" aria-label="Turn chimes on">
+            <button class="quick-toggle" type="button" aria-pressed="false" aria-label="Quick read: calm the effects and show a one-screen summary" title="Quick read"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.2"/><path d="M12 13.5V9.6M12 13.5l2.4 1.5M9.8 2.8h4.4M12 2.8v3.5M18.2 6.6l1.5-1.5"/></svg></button>
+            <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn clock sounds on">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="st-wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="st-mute" d="M16 9.6l5 5M21 9.6l-5 5"/></svg>
             </button>
-            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to Columbina light theme">
-                <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2Z"/><path class="tt-petal" d="M18.6 7.4c1.7-.5 2.8-1.9 3-3.6-1.7 0-3.2.9-3.8 2.3"/></svg>
-                <svg class="tt-halo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 -4.2 A4.2 4.2 0 0 1 4.6 4.2 A1.68 4.2 0 0 0 4.6 -4.2Z" transform="translate(0 12)"/><circle cx="12" cy="12" r="4.4"/><path d="M19.4 -4.2 A4.2 4.2 0 0 0 19.4 4.2 A1.68 4.2 0 0 1 19.4 -4.2Z" transform="translate(0 12)"/></svg>
+            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to Inverse, the light mode">
+                <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2Z"/><path class="tt-hand" d="M11 12.5V8.6M11 12.5l2.6 1.6"/></svg>
+                <svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M5.4 18.6l1.8-1.8M16.8 7.2l1.8-1.8"/><path class="tt-hand" d="M12 12V9.4M12 12l1.8 1"/></svg>
             </button>
             <a href="#contact" class="nav-cta"><span>Let's talk</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
             <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
@@ -189,7 +117,7 @@
             </button>
         </div>
     </header>
-    <nav class="chapter-rail" id="chapterRail" aria-label="Chapters"></nav>
+    <nav class="chapter-rail" id="chapterRail" aria-label="Chapters"><span class="cr-face" aria-hidden="true"></span><i class="cr-hand" id="chapterHand" aria-hidden="true"></i><span class="cr-hub" aria-hidden="true"></span></nav>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <div class="mn-links">
             <a href="#hero"><i>I</i>Home</a>
@@ -201,266 +129,151 @@
         </div>
         <div class="mn-foot">
             <a href="mailto:kenn.dev4@gmail.com" class="mn-mail">kenn.dev4@gmail.com</a>
-            <div class="mn-actions"><button class="sound-toggle mn-sound co-only" type="button" aria-pressed="false" aria-label="Turn chimes on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="st-wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="st-mute" d="M16 9.6l5 5M21 9.6l-5 5"/></svg></button><button class="theme-toggle mn-theme" type="button" aria-pressed="false" aria-label="Switch to Columbina light theme">
-                <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2Z"/><path class="tt-petal" d="M18.6 7.4c1.7-.5 2.8-1.9 3-3.6-1.7 0-3.2.9-3.8 2.3"/></svg>
-                <svg class="tt-halo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 -4.2 A4.2 4.2 0 0 1 4.6 4.2 A1.68 4.2 0 0 0 4.6 -4.2Z" transform="translate(0 12)"/><circle cx="12" cy="12" r="4.4"/><path d="M19.4 -4.2 A4.2 4.2 0 0 0 19.4 4.2 A1.68 4.2 0 0 1 19.4 -4.2Z" transform="translate(0 12)"/></svg>
+            <div class="mn-actions"><button class="quick-toggle mn-quick" type="button" aria-pressed="false" aria-label="Quick read: calm the effects and show a one-screen summary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.2"/><path d="M12 13.5V9.6M12 13.5l2.4 1.5M9.8 2.8h4.4M12 2.8v3.5M18.2 6.6l1.5-1.5"/></svg></button><button class="sound-toggle mn-sound" type="button" aria-pressed="false" aria-label="Turn clock sounds on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="st-wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="st-mute" d="M16 9.6l5 5M21 9.6l-5 5"/></svg></button><button class="theme-toggle mn-theme" type="button" aria-pressed="false" aria-label="Switch to Inverse, the light mode">
+                <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2Z"/><path class="tt-hand" d="M11 12.5V8.6M11 12.5l2.6 1.6"/></svg>
+                <svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M5.4 18.6l1.8-1.8M16.8 7.2l1.8-1.8"/><path class="tt-hand" d="M12 12V9.4M12 12l1.8 1"/></svg>
             </button><a href="#contact" class="btn btn-primary"><span>Let's talk</span></a></div>
         </div>
     </nav>
 
     <main id="main">
-        <!-- ═══════════ HERO ═══════════ -->
-        <section id="hero" class="hero">
-            <div class="hero-stage" id="heroStage">
-                <canvas id="heroCanvas" class="ev-only" aria-label="A shattered pane of memoria suspended in the air. Hover the shards to read memories, click to scatter them, double-click or hold to make them whole again."></canvas>
-                <canvas id="heroCanvasLight" class="co-only" aria-label="A six-winged seraph of light around a halo and crescent moon. Hover the glowing feathers to read memories, click to pluck one, hold the centre to fold the wings."></canvas>
-                <div class="hero-fallback" id="heroFallback" aria-hidden="true">
-                    <svg class="seraph-svg co-only" viewBox="-230 -190 460 380">
-                        <defs><radialGradient id="seraphLight"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#C6D1E2" stop-opacity="0"/></radialGradient></defs>
-                        <circle r="185" fill="url(#seraphLight)"/>
-                        <g class="rose" fill="none" stroke="#8A97B1" stroke-width=".8" opacity=".55"><circle r="118"/><circle r="128"/><circle r="170"/><circle r="178"/><circle r="222"/><circle r="230"/><path d="M178.0 0.0 L222.0 0.0"/><path stroke="#7C9CD0" d="M127.1 -15.0 Q157.6 -11.2 170.0 0.0 Q157.6 11.2 127.1 15.0"/><path d="M171.9 46.1 L214.4 57.5"/><path stroke="#7C9CD0" d="M126.7 18.4 Q155.1 30.0 164.2 44.0 Q149.3 51.6 118.9 47.4"/><path d="M154.2 89.0 L192.3 111.0"/><path stroke="#7C9CD0" d="M117.6 50.5 Q142.1 69.1 147.2 85.0 Q130.9 88.5 102.6 76.6"/><path d="M125.9 125.9 L157.0 157.0"/><path stroke="#7C9CD0" d="M100.5 79.2 Q119.3 103.6 120.2 120.2 Q103.6 119.3 79.2 100.5"/><path d="M89.0 154.2 L111.0 192.3"/><path stroke="#7C9CD0" d="M76.6 102.6 Q88.5 130.9 85.0 147.2 Q69.1 142.1 50.5 117.6"/><path d="M46.1 171.9 L57.5 214.4"/><path stroke="#7C9CD0" d="M47.4 118.9 Q51.6 149.3 44.0 164.2 Q30.0 155.1 18.4 126.7"/><path d="M0.0 178.0 L0.0 222.0"/><path stroke="#7C9CD0" d="M15.0 127.1 Q11.2 157.6 0.0 170.0 Q-11.2 157.6 -15.0 127.1"/><path d="M-46.1 171.9 L-57.5 214.4"/><path stroke="#7C9CD0" d="M-18.4 126.7 Q-30.0 155.1 -44.0 164.2 Q-51.6 149.3 -47.4 118.9"/><path d="M-89.0 154.2 L-111.0 192.3"/><path stroke="#7C9CD0" d="M-50.5 117.6 Q-69.1 142.1 -85.0 147.2 Q-88.5 130.9 -76.6 102.6"/><path d="M-125.9 125.9 L-157.0 157.0"/><path stroke="#7C9CD0" d="M-79.2 100.5 Q-103.6 119.3 -120.2 120.2 Q-119.3 103.6 -100.5 79.2"/><path d="M-154.2 89.0 L-192.3 111.0"/><path stroke="#7C9CD0" d="M-102.6 76.6 Q-130.9 88.5 -147.2 85.0 Q-142.1 69.1 -117.6 50.5"/><path d="M-171.9 46.1 L-214.4 57.5"/><path stroke="#7C9CD0" d="M-118.9 47.4 Q-149.3 51.6 -164.2 44.0 Q-155.1 30.0 -126.7 18.4"/><path d="M-178.0 0.0 L-222.0 0.0"/><path stroke="#7C9CD0" d="M-127.1 15.0 Q-157.6 11.2 -170.0 0.0 Q-157.6 -11.2 -127.1 -15.0"/><path d="M-171.9 -46.1 L-214.4 -57.5"/><path stroke="#7C9CD0" d="M-126.7 -18.4 Q-155.1 -30.0 -164.2 -44.0 Q-149.3 -51.6 -118.9 -47.4"/><path d="M-154.2 -89.0 L-192.3 -111.0"/><path stroke="#7C9CD0" d="M-117.6 -50.5 Q-142.1 -69.1 -147.2 -85.0 Q-130.9 -88.5 -102.6 -76.6"/><path d="M-125.9 -125.9 L-157.0 -157.0"/><path stroke="#7C9CD0" d="M-100.5 -79.2 Q-119.3 -103.6 -120.2 -120.2 Q-103.6 -119.3 -79.2 -100.5"/><path d="M-89.0 -154.2 L-111.0 -192.3"/><path stroke="#7C9CD0" d="M-76.6 -102.6 Q-88.5 -130.9 -85.0 -147.2 Q-69.1 -142.1 -50.5 -117.6"/><path d="M-46.1 -171.9 L-57.5 -214.4"/><path stroke="#7C9CD0" d="M-47.4 -118.9 Q-51.6 -149.3 -44.0 -164.2 Q-30.0 -155.1 -18.4 -126.7"/><path d="M-0.0 -178.0 L-0.0 -222.0"/><path stroke="#7C9CD0" d="M-15.0 -127.1 Q-11.2 -157.6 -0.0 -170.0 Q11.2 -157.6 15.0 -127.1"/><path d="M46.1 -171.9 L57.5 -214.4"/><path stroke="#7C9CD0" d="M18.4 -126.7 Q30.0 -155.1 44.0 -164.2 Q51.6 -149.3 47.4 -118.9"/><path d="M89.0 -154.2 L111.0 -192.3"/><path stroke="#7C9CD0" d="M50.5 -117.6 Q69.1 -142.1 85.0 -147.2 Q88.5 -130.9 76.6 -102.6"/><path d="M125.9 -125.9 L157.0 -157.0"/><path stroke="#7C9CD0" d="M79.2 -100.5 Q103.6 -119.3 120.2 -120.2 Q119.3 -103.6 100.5 -79.2"/><path d="M154.2 -89.0 L192.3 -111.0"/><path stroke="#7C9CD0" d="M102.6 -76.6 Q130.9 -88.5 147.2 -85.0 Q142.1 -69.1 117.6 -50.5"/><path d="M171.9 -46.1 L214.4 -57.5"/><path stroke="#7C9CD0" d="M118.9 -47.4 Q149.3 -51.6 164.2 -44.0 Q155.1 -30.0 126.7 -18.4"/><circle r="250" stroke-dasharray="2 6"/></g>
-                        <g transform="translate(44,-26) rotate(-40)"><g class="sw" style="--d:0s"><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C13.5 13.6 22.2 40.0 19.8 54.5 C10.2 44.4 -0.1 18.5 0.0 0.0Z"/><path d="M11.5 -6.5 C28.9 6.3 45.1 33.9 46.7 50.2 C34.2 40.7 16.6 13.9 11.5 -6.5Z"/><path d="M23.0 -13.0 C44.4 -2.2 68.9 24.6 75.2 41.5 C59.7 33.4 34.0 7.8 23.0 -13.0Z"/><path d="M34.5 -19.5 C59.9 -11.8 92.8 11.7 104.0 28.1 C85.6 22.2 51.7 0.1 34.5 -19.5Z"/><path d="M46.0 -26.0 C74.8 -22.7 115.8 -4.9 131.9 9.6 C110.9 6.9 69.3 -9.4 46.0 -26.0Z"/><path d="M57.5 -32.5 C89.0 -34.7 136.8 -24.9 157.5 -13.7 C134.5 -12.4 86.3 -20.6 57.5 -32.5Z"/><path d="M69.0 -39.0 C102.0 -47.7 155.0 -48.1 179.5 -41.4 C155.3 -35.3 102.3 -33.3 69.0 -39.0Z"/><path d="M80.5 -45.5 C113.5 -61.4 169.5 -73.6 196.6 -72.6 C172.4 -61.2 116.8 -47.4 80.5 -45.5Z"/><path d="M92.0 -52.0 C123.4 -75.5 179.4 -100.7 208.0 -106.1 C184.9 -89.1 129.5 -62.4 92.0 -52.0Z"/></g><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C12.0 6.0 21.0 21.8 20.1 32.2 C11.6 27.7 1.3 12.6 0.0 0.0Z"/><path d="M10.5 -5.9 C24.5 -1.4 38.3 14.0 40.3 25.2 C30.2 21.8 15.4 7.3 10.5 -5.9Z"/><path d="M21.0 -11.9 C36.9 -9.4 55.6 4.3 60.8 15.5 C49.3 13.5 29.8 0.9 21.0 -11.9Z"/><path d="M31.5 -17.8 C49.0 -18.1 72.4 -7.4 80.8 2.9 C68.0 2.9 44.1 -6.4 31.5 -17.8Z"/><path d="M42.1 -23.8 C60.7 -27.2 88.1 -21.1 99.5 -12.5 C85.9 -10.1 58.2 -14.9 42.1 -23.8Z"/><path d="M52.6 -29.7 C71.6 -36.9 102.2 -36.5 116.3 -30.3 C102.3 -25.3 71.7 -24.3 52.6 -29.7Z"/><path d="M63.1 -35.7 C81.8 -46.9 114.2 -53.2 130.4 -50.3 C116.6 -42.3 84.5 -34.6 63.1 -35.7Z"/><path d="M73.6 -41.6 C91.0 -57.0 123.8 -70.8 141.2 -71.7 C128.3 -60.6 96.2 -45.5 73.6 -41.6Z"/></g><g fill="#FFFFFF" stroke="#C6D1E2" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C8.9 -0.0 16.4 7.5 16.3 14.7 C9.9 14.6 1.7 8.0 0.0 0.0Z"/><path d="M9.5 -5.4 C18.9 -6.8 28.6 -0.2 30.4 7.2 C23.6 8.0 13.3 2.5 9.5 -5.4Z"/><path d="M19.0 -10.7 C28.6 -13.6 40.4 -8.7 44.1 -1.6 C37.1 0.3 24.9 -3.5 19.0 -10.7Z"/><path d="M28.5 -16.1 C38.1 -20.7 51.7 -17.9 57.2 -11.6 C50.2 -8.4 36.4 -10.0 28.5 -16.1Z"/><path d="M38.0 -21.5 C47.2 -27.8 62.3 -27.7 69.3 -22.6 C62.6 -18.1 47.6 -17.0 38.0 -21.5Z"/><path d="M47.5 -26.9 C56.0 -35.0 71.9 -38.0 80.3 -34.4 C74.1 -28.7 58.5 -24.5 47.5 -26.9Z"/><path d="M57.0 -32.2 C64.5 -42.1 80.5 -48.6 89.9 -46.9 C84.4 -39.8 68.9 -32.2 57.0 -32.2Z"/></g></g></g><g transform="scale(-1,1) translate(44,-26) rotate(-40)"><g class="sw l" style="--d:0s"><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C13.5 13.6 22.2 40.0 19.8 54.5 C10.2 44.4 -0.1 18.5 0.0 0.0Z"/><path d="M11.5 -6.5 C28.9 6.3 45.1 33.9 46.7 50.2 C34.2 40.7 16.6 13.9 11.5 -6.5Z"/><path d="M23.0 -13.0 C44.4 -2.2 68.9 24.6 75.2 41.5 C59.7 33.4 34.0 7.8 23.0 -13.0Z"/><path d="M34.5 -19.5 C59.9 -11.8 92.8 11.7 104.0 28.1 C85.6 22.2 51.7 0.1 34.5 -19.5Z"/><path d="M46.0 -26.0 C74.8 -22.7 115.8 -4.9 131.9 9.6 C110.9 6.9 69.3 -9.4 46.0 -26.0Z"/><path d="M57.5 -32.5 C89.0 -34.7 136.8 -24.9 157.5 -13.7 C134.5 -12.4 86.3 -20.6 57.5 -32.5Z"/><path d="M69.0 -39.0 C102.0 -47.7 155.0 -48.1 179.5 -41.4 C155.3 -35.3 102.3 -33.3 69.0 -39.0Z"/><path d="M80.5 -45.5 C113.5 -61.4 169.5 -73.6 196.6 -72.6 C172.4 -61.2 116.8 -47.4 80.5 -45.5Z"/><path d="M92.0 -52.0 C123.4 -75.5 179.4 -100.7 208.0 -106.1 C184.9 -89.1 129.5 -62.4 92.0 -52.0Z"/></g><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C12.0 6.0 21.0 21.8 20.1 32.2 C11.6 27.7 1.3 12.6 0.0 0.0Z"/><path d="M10.5 -5.9 C24.5 -1.4 38.3 14.0 40.3 25.2 C30.2 21.8 15.4 7.3 10.5 -5.9Z"/><path d="M21.0 -11.9 C36.9 -9.4 55.6 4.3 60.8 15.5 C49.3 13.5 29.8 0.9 21.0 -11.9Z"/><path d="M31.5 -17.8 C49.0 -18.1 72.4 -7.4 80.8 2.9 C68.0 2.9 44.1 -6.4 31.5 -17.8Z"/><path d="M42.1 -23.8 C60.7 -27.2 88.1 -21.1 99.5 -12.5 C85.9 -10.1 58.2 -14.9 42.1 -23.8Z"/><path d="M52.6 -29.7 C71.6 -36.9 102.2 -36.5 116.3 -30.3 C102.3 -25.3 71.7 -24.3 52.6 -29.7Z"/><path d="M63.1 -35.7 C81.8 -46.9 114.2 -53.2 130.4 -50.3 C116.6 -42.3 84.5 -34.6 63.1 -35.7Z"/><path d="M73.6 -41.6 C91.0 -57.0 123.8 -70.8 141.2 -71.7 C128.3 -60.6 96.2 -45.5 73.6 -41.6Z"/></g><g fill="#FFFFFF" stroke="#C6D1E2" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C8.9 -0.0 16.4 7.5 16.3 14.7 C9.9 14.6 1.7 8.0 0.0 0.0Z"/><path d="M9.5 -5.4 C18.9 -6.8 28.6 -0.2 30.4 7.2 C23.6 8.0 13.3 2.5 9.5 -5.4Z"/><path d="M19.0 -10.7 C28.6 -13.6 40.4 -8.7 44.1 -1.6 C37.1 0.3 24.9 -3.5 19.0 -10.7Z"/><path d="M28.5 -16.1 C38.1 -20.7 51.7 -17.9 57.2 -11.6 C50.2 -8.4 36.4 -10.0 28.5 -16.1Z"/><path d="M38.0 -21.5 C47.2 -27.8 62.3 -27.7 69.3 -22.6 C62.6 -18.1 47.6 -17.0 38.0 -21.5Z"/><path d="M47.5 -26.9 C56.0 -35.0 71.9 -38.0 80.3 -34.4 C74.1 -28.7 58.5 -24.5 47.5 -26.9Z"/><path d="M57.0 -32.2 C64.5 -42.1 80.5 -48.6 89.9 -46.9 C84.4 -39.8 68.9 -32.2 57.0 -32.2Z"/></g></g></g><g transform="translate(52,0) rotate(-2)"><g class="sw" style="--d:-.8s"><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C13.5 13.6 22.2 40.0 19.8 54.5 C10.2 44.4 -0.1 18.5 0.0 0.0Z"/><path d="M11.5 -6.5 C28.9 6.3 45.1 33.9 46.7 50.2 C34.2 40.7 16.6 13.9 11.5 -6.5Z"/><path d="M23.0 -13.0 C44.4 -2.2 68.9 24.6 75.2 41.5 C59.7 33.4 34.0 7.8 23.0 -13.0Z"/><path d="M34.5 -19.5 C59.9 -11.8 92.8 11.7 104.0 28.1 C85.6 22.2 51.7 0.1 34.5 -19.5Z"/><path d="M46.0 -26.0 C74.8 -22.7 115.8 -4.9 131.9 9.6 C110.9 6.9 69.3 -9.4 46.0 -26.0Z"/><path d="M57.5 -32.5 C89.0 -34.7 136.8 -24.9 157.5 -13.7 C134.5 -12.4 86.3 -20.6 57.5 -32.5Z"/><path d="M69.0 -39.0 C102.0 -47.7 155.0 -48.1 179.5 -41.4 C155.3 -35.3 102.3 -33.3 69.0 -39.0Z"/><path d="M80.5 -45.5 C113.5 -61.4 169.5 -73.6 196.6 -72.6 C172.4 -61.2 116.8 -47.4 80.5 -45.5Z"/><path d="M92.0 -52.0 C123.4 -75.5 179.4 -100.7 208.0 -106.1 C184.9 -89.1 129.5 -62.4 92.0 -52.0Z"/></g><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C12.0 6.0 21.0 21.8 20.1 32.2 C11.6 27.7 1.3 12.6 0.0 0.0Z"/><path d="M10.5 -5.9 C24.5 -1.4 38.3 14.0 40.3 25.2 C30.2 21.8 15.4 7.3 10.5 -5.9Z"/><path d="M21.0 -11.9 C36.9 -9.4 55.6 4.3 60.8 15.5 C49.3 13.5 29.8 0.9 21.0 -11.9Z"/><path d="M31.5 -17.8 C49.0 -18.1 72.4 -7.4 80.8 2.9 C68.0 2.9 44.1 -6.4 31.5 -17.8Z"/><path d="M42.1 -23.8 C60.7 -27.2 88.1 -21.1 99.5 -12.5 C85.9 -10.1 58.2 -14.9 42.1 -23.8Z"/><path d="M52.6 -29.7 C71.6 -36.9 102.2 -36.5 116.3 -30.3 C102.3 -25.3 71.7 -24.3 52.6 -29.7Z"/><path d="M63.1 -35.7 C81.8 -46.9 114.2 -53.2 130.4 -50.3 C116.6 -42.3 84.5 -34.6 63.1 -35.7Z"/><path d="M73.6 -41.6 C91.0 -57.0 123.8 -70.8 141.2 -71.7 C128.3 -60.6 96.2 -45.5 73.6 -41.6Z"/></g><g fill="#FFFFFF" stroke="#C6D1E2" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C8.9 -0.0 16.4 7.5 16.3 14.7 C9.9 14.6 1.7 8.0 0.0 0.0Z"/><path d="M9.5 -5.4 C18.9 -6.8 28.6 -0.2 30.4 7.2 C23.6 8.0 13.3 2.5 9.5 -5.4Z"/><path d="M19.0 -10.7 C28.6 -13.6 40.4 -8.7 44.1 -1.6 C37.1 0.3 24.9 -3.5 19.0 -10.7Z"/><path d="M28.5 -16.1 C38.1 -20.7 51.7 -17.9 57.2 -11.6 C50.2 -8.4 36.4 -10.0 28.5 -16.1Z"/><path d="M38.0 -21.5 C47.2 -27.8 62.3 -27.7 69.3 -22.6 C62.6 -18.1 47.6 -17.0 38.0 -21.5Z"/><path d="M47.5 -26.9 C56.0 -35.0 71.9 -38.0 80.3 -34.4 C74.1 -28.7 58.5 -24.5 47.5 -26.9Z"/><path d="M57.0 -32.2 C64.5 -42.1 80.5 -48.6 89.9 -46.9 C84.4 -39.8 68.9 -32.2 57.0 -32.2Z"/></g></g></g><g transform="scale(-1,1) translate(52,0) rotate(-2)"><g class="sw l" style="--d:-.8s"><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C13.5 13.6 22.2 40.0 19.8 54.5 C10.2 44.4 -0.1 18.5 0.0 0.0Z"/><path d="M11.5 -6.5 C28.9 6.3 45.1 33.9 46.7 50.2 C34.2 40.7 16.6 13.9 11.5 -6.5Z"/><path d="M23.0 -13.0 C44.4 -2.2 68.9 24.6 75.2 41.5 C59.7 33.4 34.0 7.8 23.0 -13.0Z"/><path d="M34.5 -19.5 C59.9 -11.8 92.8 11.7 104.0 28.1 C85.6 22.2 51.7 0.1 34.5 -19.5Z"/><path d="M46.0 -26.0 C74.8 -22.7 115.8 -4.9 131.9 9.6 C110.9 6.9 69.3 -9.4 46.0 -26.0Z"/><path d="M57.5 -32.5 C89.0 -34.7 136.8 -24.9 157.5 -13.7 C134.5 -12.4 86.3 -20.6 57.5 -32.5Z"/><path d="M69.0 -39.0 C102.0 -47.7 155.0 -48.1 179.5 -41.4 C155.3 -35.3 102.3 -33.3 69.0 -39.0Z"/><path d="M80.5 -45.5 C113.5 -61.4 169.5 -73.6 196.6 -72.6 C172.4 -61.2 116.8 -47.4 80.5 -45.5Z"/><path d="M92.0 -52.0 C123.4 -75.5 179.4 -100.7 208.0 -106.1 C184.9 -89.1 129.5 -62.4 92.0 -52.0Z"/></g><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C12.0 6.0 21.0 21.8 20.1 32.2 C11.6 27.7 1.3 12.6 0.0 0.0Z"/><path d="M10.5 -5.9 C24.5 -1.4 38.3 14.0 40.3 25.2 C30.2 21.8 15.4 7.3 10.5 -5.9Z"/><path d="M21.0 -11.9 C36.9 -9.4 55.6 4.3 60.8 15.5 C49.3 13.5 29.8 0.9 21.0 -11.9Z"/><path d="M31.5 -17.8 C49.0 -18.1 72.4 -7.4 80.8 2.9 C68.0 2.9 44.1 -6.4 31.5 -17.8Z"/><path d="M42.1 -23.8 C60.7 -27.2 88.1 -21.1 99.5 -12.5 C85.9 -10.1 58.2 -14.9 42.1 -23.8Z"/><path d="M52.6 -29.7 C71.6 -36.9 102.2 -36.5 116.3 -30.3 C102.3 -25.3 71.7 -24.3 52.6 -29.7Z"/><path d="M63.1 -35.7 C81.8 -46.9 114.2 -53.2 130.4 -50.3 C116.6 -42.3 84.5 -34.6 63.1 -35.7Z"/><path d="M73.6 -41.6 C91.0 -57.0 123.8 -70.8 141.2 -71.7 C128.3 -60.6 96.2 -45.5 73.6 -41.6Z"/></g><g fill="#FFFFFF" stroke="#C6D1E2" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C8.9 -0.0 16.4 7.5 16.3 14.7 C9.9 14.6 1.7 8.0 0.0 0.0Z"/><path d="M9.5 -5.4 C18.9 -6.8 28.6 -0.2 30.4 7.2 C23.6 8.0 13.3 2.5 9.5 -5.4Z"/><path d="M19.0 -10.7 C28.6 -13.6 40.4 -8.7 44.1 -1.6 C37.1 0.3 24.9 -3.5 19.0 -10.7Z"/><path d="M28.5 -16.1 C38.1 -20.7 51.7 -17.9 57.2 -11.6 C50.2 -8.4 36.4 -10.0 28.5 -16.1Z"/><path d="M38.0 -21.5 C47.2 -27.8 62.3 -27.7 69.3 -22.6 C62.6 -18.1 47.6 -17.0 38.0 -21.5Z"/><path d="M47.5 -26.9 C56.0 -35.0 71.9 -38.0 80.3 -34.4 C74.1 -28.7 58.5 -24.5 47.5 -26.9Z"/><path d="M57.0 -32.2 C64.5 -42.1 80.5 -48.6 89.9 -46.9 C84.4 -39.8 68.9 -32.2 57.0 -32.2Z"/></g></g></g><g transform="translate(44,26) rotate(34)"><g class="sw" style="--d:-1.6s"><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C13.5 13.6 22.2 40.0 19.8 54.5 C10.2 44.4 -0.1 18.5 0.0 0.0Z"/><path d="M11.5 -6.5 C28.9 6.3 45.1 33.9 46.7 50.2 C34.2 40.7 16.6 13.9 11.5 -6.5Z"/><path d="M23.0 -13.0 C44.4 -2.2 68.9 24.6 75.2 41.5 C59.7 33.4 34.0 7.8 23.0 -13.0Z"/><path d="M34.5 -19.5 C59.9 -11.8 92.8 11.7 104.0 28.1 C85.6 22.2 51.7 0.1 34.5 -19.5Z"/><path d="M46.0 -26.0 C74.8 -22.7 115.8 -4.9 131.9 9.6 C110.9 6.9 69.3 -9.4 46.0 -26.0Z"/><path d="M57.5 -32.5 C89.0 -34.7 136.8 -24.9 157.5 -13.7 C134.5 -12.4 86.3 -20.6 57.5 -32.5Z"/><path d="M69.0 -39.0 C102.0 -47.7 155.0 -48.1 179.5 -41.4 C155.3 -35.3 102.3 -33.3 69.0 -39.0Z"/><path d="M80.5 -45.5 C113.5 -61.4 169.5 -73.6 196.6 -72.6 C172.4 -61.2 116.8 -47.4 80.5 -45.5Z"/><path d="M92.0 -52.0 C123.4 -75.5 179.4 -100.7 208.0 -106.1 C184.9 -89.1 129.5 -62.4 92.0 -52.0Z"/></g><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C12.0 6.0 21.0 21.8 20.1 32.2 C11.6 27.7 1.3 12.6 0.0 0.0Z"/><path d="M10.5 -5.9 C24.5 -1.4 38.3 14.0 40.3 25.2 C30.2 21.8 15.4 7.3 10.5 -5.9Z"/><path d="M21.0 -11.9 C36.9 -9.4 55.6 4.3 60.8 15.5 C49.3 13.5 29.8 0.9 21.0 -11.9Z"/><path d="M31.5 -17.8 C49.0 -18.1 72.4 -7.4 80.8 2.9 C68.0 2.9 44.1 -6.4 31.5 -17.8Z"/><path d="M42.1 -23.8 C60.7 -27.2 88.1 -21.1 99.5 -12.5 C85.9 -10.1 58.2 -14.9 42.1 -23.8Z"/><path d="M52.6 -29.7 C71.6 -36.9 102.2 -36.5 116.3 -30.3 C102.3 -25.3 71.7 -24.3 52.6 -29.7Z"/><path d="M63.1 -35.7 C81.8 -46.9 114.2 -53.2 130.4 -50.3 C116.6 -42.3 84.5 -34.6 63.1 -35.7Z"/><path d="M73.6 -41.6 C91.0 -57.0 123.8 -70.8 141.2 -71.7 C128.3 -60.6 96.2 -45.5 73.6 -41.6Z"/></g><g fill="#FFFFFF" stroke="#C6D1E2" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C8.9 -0.0 16.4 7.5 16.3 14.7 C9.9 14.6 1.7 8.0 0.0 0.0Z"/><path d="M9.5 -5.4 C18.9 -6.8 28.6 -0.2 30.4 7.2 C23.6 8.0 13.3 2.5 9.5 -5.4Z"/><path d="M19.0 -10.7 C28.6 -13.6 40.4 -8.7 44.1 -1.6 C37.1 0.3 24.9 -3.5 19.0 -10.7Z"/><path d="M28.5 -16.1 C38.1 -20.7 51.7 -17.9 57.2 -11.6 C50.2 -8.4 36.4 -10.0 28.5 -16.1Z"/><path d="M38.0 -21.5 C47.2 -27.8 62.3 -27.7 69.3 -22.6 C62.6 -18.1 47.6 -17.0 38.0 -21.5Z"/><path d="M47.5 -26.9 C56.0 -35.0 71.9 -38.0 80.3 -34.4 C74.1 -28.7 58.5 -24.5 47.5 -26.9Z"/><path d="M57.0 -32.2 C64.5 -42.1 80.5 -48.6 89.9 -46.9 C84.4 -39.8 68.9 -32.2 57.0 -32.2Z"/></g></g></g><g transform="scale(-1,1) translate(44,26) rotate(34)"><g class="sw l" style="--d:-1.6s"><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C13.5 13.6 22.2 40.0 19.8 54.5 C10.2 44.4 -0.1 18.5 0.0 0.0Z"/><path d="M11.5 -6.5 C28.9 6.3 45.1 33.9 46.7 50.2 C34.2 40.7 16.6 13.9 11.5 -6.5Z"/><path d="M23.0 -13.0 C44.4 -2.2 68.9 24.6 75.2 41.5 C59.7 33.4 34.0 7.8 23.0 -13.0Z"/><path d="M34.5 -19.5 C59.9 -11.8 92.8 11.7 104.0 28.1 C85.6 22.2 51.7 0.1 34.5 -19.5Z"/><path d="M46.0 -26.0 C74.8 -22.7 115.8 -4.9 131.9 9.6 C110.9 6.9 69.3 -9.4 46.0 -26.0Z"/><path d="M57.5 -32.5 C89.0 -34.7 136.8 -24.9 157.5 -13.7 C134.5 -12.4 86.3 -20.6 57.5 -32.5Z"/><path d="M69.0 -39.0 C102.0 -47.7 155.0 -48.1 179.5 -41.4 C155.3 -35.3 102.3 -33.3 69.0 -39.0Z"/><path d="M80.5 -45.5 C113.5 -61.4 169.5 -73.6 196.6 -72.6 C172.4 -61.2 116.8 -47.4 80.5 -45.5Z"/><path d="M92.0 -52.0 C123.4 -75.5 179.4 -100.7 208.0 -106.1 C184.9 -89.1 129.5 -62.4 92.0 -52.0Z"/></g><g fill="url(#coFeatherGrad)" stroke="#8A97B1" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C12.0 6.0 21.0 21.8 20.1 32.2 C11.6 27.7 1.3 12.6 0.0 0.0Z"/><path d="M10.5 -5.9 C24.5 -1.4 38.3 14.0 40.3 25.2 C30.2 21.8 15.4 7.3 10.5 -5.9Z"/><path d="M21.0 -11.9 C36.9 -9.4 55.6 4.3 60.8 15.5 C49.3 13.5 29.8 0.9 21.0 -11.9Z"/><path d="M31.5 -17.8 C49.0 -18.1 72.4 -7.4 80.8 2.9 C68.0 2.9 44.1 -6.4 31.5 -17.8Z"/><path d="M42.1 -23.8 C60.7 -27.2 88.1 -21.1 99.5 -12.5 C85.9 -10.1 58.2 -14.9 42.1 -23.8Z"/><path d="M52.6 -29.7 C71.6 -36.9 102.2 -36.5 116.3 -30.3 C102.3 -25.3 71.7 -24.3 52.6 -29.7Z"/><path d="M63.1 -35.7 C81.8 -46.9 114.2 -53.2 130.4 -50.3 C116.6 -42.3 84.5 -34.6 63.1 -35.7Z"/><path d="M73.6 -41.6 C91.0 -57.0 123.8 -70.8 141.2 -71.7 C128.3 -60.6 96.2 -45.5 73.6 -41.6Z"/></g><g fill="#FFFFFF" stroke="#C6D1E2" stroke-width="1.1" stroke-linejoin="round"><path d="M0.0 0.0 C8.9 -0.0 16.4 7.5 16.3 14.7 C9.9 14.6 1.7 8.0 0.0 0.0Z"/><path d="M9.5 -5.4 C18.9 -6.8 28.6 -0.2 30.4 7.2 C23.6 8.0 13.3 2.5 9.5 -5.4Z"/><path d="M19.0 -10.7 C28.6 -13.6 40.4 -8.7 44.1 -1.6 C37.1 0.3 24.9 -3.5 19.0 -10.7Z"/><path d="M28.5 -16.1 C38.1 -20.7 51.7 -17.9 57.2 -11.6 C50.2 -8.4 36.4 -10.0 28.5 -16.1Z"/><path d="M38.0 -21.5 C47.2 -27.8 62.3 -27.7 69.3 -22.6 C62.6 -18.1 47.6 -17.0 38.0 -21.5Z"/><path d="M47.5 -26.9 C56.0 -35.0 71.9 -38.0 80.3 -34.4 C74.1 -28.7 58.5 -24.5 47.5 -26.9Z"/><path d="M57.0 -32.2 C64.5 -42.1 80.5 -48.6 89.9 -46.9 C84.4 -39.8 68.9 -32.2 57.0 -32.2Z"/></g></g></g>
-                        <circle r="52" fill="#FFFFFF" stroke="#7C9CD0" stroke-width="4"/>
-                        <circle r="64" fill="none" stroke="#1F2132" stroke-width="1.6" stroke-dasharray="1.5 7" stroke-linecap="round"/>
-                        <circle r="34" fill="url(#coFullMoon)" stroke="#1F2132" stroke-width="2"/>
-                        <path d="M-84 -26 A26 26 0 0 1 -84 26 A10.9 26 0 0 0 -84 -26Z" fill="#1F2132"/>
-                        <path d="M84 -26 A26 26 0 0 0 84 26 A10.9 26 0 0 1 84 -26Z" fill="#1F2132"/>
-                    </svg>
-                    <svg class="shard-svg ev-only" viewBox="-150 -170 300 340">
-                        <defs>
-                            <linearGradient id="shardGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">
-                                <stop offset="0" stop-color="#FF8FB8" stop-opacity=".34"/>
-                                <stop offset=".5" stop-color="#C8203F" stop-opacity=".2"/>
-                                <stop offset="1" stop-color="#2a0a14" stop-opacity=".16"/>
-                            </linearGradient>
-                            <radialGradient id="riftGlow">
-                                <stop offset="0" stop-color="#fff4f7" stop-opacity=".95"/>
-                                <stop offset=".15" stop-color="#FFC1D6" stop-opacity=".7"/>
-                                <stop offset=".5" stop-color="#C8203F" stop-opacity=".22"/>
-                                <stop offset="1" stop-color="#C8203F" stop-opacity="0"/>
-                            </radialGradient>
-                        </defs>
-                        <circle r="104" fill="#020003" opacity=".9"/>
-                        <circle r="70" fill="url(#riftGlow)"/>
-                        <g class="rift-cracks" fill="none" stroke="#FFC1D6" stroke-width=".8" stroke-linecap="round" opacity=".8"><path d="M0 0 L6.6 3.0 L13.5 4.8 L20.3 7.2 L27.3 7.7 L34.3 8.6 L41.1 10.6 L48.0 12.3"/><path d="M0 0 L6.1 4.5 L11.6 10.1 L16.5 16.5 L21.0 23.4 L26.7 28.7 L32.5 33.8 L38.6 38.2"/><path d="M0 0 L4.1 7.3 L7.4 15.2 L10.0 23.6 L13.5 31.5 L18.2 38.1 L22.2 45.5 L26.9 52.1"/><path d="M0 0 L3.4 7.9 L6.8 15.7 L8.7 24.4 L11.4 32.7 L15.4 40.1 L18.3 48.3 L21.8 56.1"/><path d="M0 0 L-2.5 8.4 L-4.3 17.1 L-5.6 26.0 L-6.0 34.9 L-7.6 43.7 L-10.0 52.1 L-13.6 59.9"/><path d="M0 0 L-4.5 6.9 L-9.4 13.3 L-13.3 20.8 L-17.7 27.9 L-22.2 34.8 L-26.2 42.2 L-30.9 48.8"/><path d="M0 0 L-4.6 6.8 L-10.3 12.1 L-15.6 18.0 L-20.6 24.3 L-26.4 29.4 L-31.6 35.4 L-36.1 42.3"/><path d="M0 0 L-6.8 2.3 L-13.8 2.3 L-20.6 4.5 L-27.3 7.3 L-34.2 9.1 L-40.9 11.6 L-47.8 13.4"/><path d="M0 0 L-6.9 1.7 L-13.9 2.3 L-20.9 2.8 L-27.8 4.4 L-34.8 4.1 L-41.7 5.8 L-48.7 6.5"/><path d="M0 0 L-5.9 -4.9 L-11.7 -9.9 L-16.8 -16.1 L-20.9 -23.4 L-24.9 -30.8 L-27.4 -39.2 L-29.2 -47.9"/><path d="M0 0 L-5.1 -6.1 L-10.7 -11.6 L-16.2 -17.1 L-22.4 -21.4 L-29.0 -24.6 L-35.1 -28.9 L-41.8 -31.8"/><path d="M0 0 L-3.1 -8.1 L-5.2 -16.7 L-6.8 -25.4 L-8.7 -34.1 L-11.9 -42.1 L-15.8 -49.6 L-18.2 -58.1"/><path d="M0 0 L1.4 -8.8 L3.6 -17.4 L4.5 -26.3 L6.3 -35.0 L9.5 -43.0 L13.1 -50.7 L15.4 -59.2"/><path d="M0 0 L3.1 -8.1 L4.7 -16.9 L6.0 -25.7 L8.7 -34.0 L10.8 -42.6 L13.8 -50.7 L15.3 -59.5"/><path d="M0 0 L5.2 -6.1 L10.4 -12.1 L16.3 -17.0 L21.6 -22.9 L27.1 -28.4 L31.6 -35.3 L35.8 -42.6"/><path d="M0 0 L6.7 -2.8 L13.5 -4.8 L20.1 -8.0 L26.3 -12.1 L33.1 -14.2 L40.1 -15.7 L47.0 -17.4"/></g>
-                        <g fill="#0b070d" stroke="#FF8FB8" stroke-width=".8" stroke-linejoin="round">
-                            <polygon class="sf" style="--d:0s" opacity="1.00" points="-5.8,-9.0 -6.0,-12.9 -9.0,-15.9 -13.9,-14.5 -15.1,-11.7 -14.0,-7.5 -9.6,-6.5" transform="rotate(-6 -10.4 -11.1)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.93" points="27.7,-4.5 20.2,-1.0 20.4,3.1 29.2,8.0 35.5,2.9" transform="rotate(5 27.3 1.8)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.94" points="13.4,-24.9 11.5,-17.1 14.7,-14.0 22.1,-17.5 20.9,-24.2" transform="rotate(3 16.7 -19.8)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.93" points="-12.5,-25.7 -7.3,-18.9 -2.3,-20.3 -0.3,-28.2 -7.9,-35.7" transform="rotate(1 -6.3 -26.6)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.93" points="-29.4,-7.1 -19.3,-7.0 -18.1,-9.9 -23.3,-16.7 -33.2,-11.5" transform="rotate(-1 -25.1 -10.9)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.94" points="-24.8,16.6 -18.4,9.6 -19.5,5.1 -29.5,5.0 -26.9,15.5" transform="rotate(-3 -24.1 9.6)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.93" points="-1.9,28.3 -3.8,19.7 -8.4,18.7 -14.9,25.8 -10.0,35.0" transform="rotate(-5 -8.1 26.3)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.94" points="14.7,14.2 10.8,16.9 12.6,25.4 21.6,24.3 23.4,19.2" transform="rotate(6 16.6 20.2)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.88" points="31.8,-24.2 25.2,-18.0 26.5,-11.1 34.5,-3.4 41.1,-4.3 43.0,-12.8" transform="rotate(4 34.1 -13.0)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.88" points="-1.0,-40.0 -0.1,-35.6 7.7,-27.8 15.4,-27.1 22.1,-33.2 22.1,-37.5 2.2,-43.4" transform="rotate(2 10.4 -35.1)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.87" points="-35.0,-17.5 -29.8,-16.3 -19.5,-21.7 -14.6,-32.1 -15.5,-36.6 -32.8,-38.5 -37.1,-22.6" transform="rotate(0 -26.5 -28.1)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.86" points="-46.9,16.5 -27.4,13.0 -30.2,2.0 -34.2,-2.6 -39.4,-3.9 -50.7,15.1" transform="rotate(-2 -38.1 7.6)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.86" points="-15.8,32.5 -15.7,31.7 -20.8,22.0 -23.0,20.9 -42.6,24.3 -26.4,39.9" transform="rotate(-4 -27.4 29.1)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.87" points="22.5,40.6 16.5,26.9 7.2,28.1 -1.1,35.1 -1.2,35.9 8.5,44.0" transform="rotate(-6 11.1 35.6)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.86" points="40.1,8.5 33.4,9.5 26.8,14.8 24.8,20.2 30.8,34.1 34.8,35.7 45.8,14.9" transform="rotate(5 34.8 20.5)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.76" points="58.9,-21.4 43.6,-9.0 41.6,0.2 47.6,7.0 58.3,9.3 76.0,-2.2 75.9,-2.4" transform="rotate(3 57.3 -4.5)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.78" points="36.1,-40.4 29.6,-32.0 29.5,-27.5 41.4,-15.4 56.5,-27.6 55.7,-44.0" transform="rotate(1 43.8 -30.9)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.80" points="6.1,-59.9 1.5,-43.3 22.6,-37.1 29.1,-45.3 11.2,-63.2" transform="rotate(-1 14.3 -48.8)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.78" points="-29.2,-43.5 -27.7,-41.6 -9.3,-39.6 -5.9,-43.2 -1.3,-60.0 -24.3,-67.4" transform="rotate(-3 -15.9 -52.5)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.76" points="-57.9,-21.9 -39.2,-19.3 -34.5,-36.4 -36.1,-38.4 -58.1,-42.9 -61.0,-39.8" transform="rotate(-5 -48.2 -31.2)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.78" points="-51.2,11.9 -51.1,11.8 -39.2,-8.2 -41.3,-13.6 -59.7,-16.1 -67.7,-4.2" transform="rotate(6 -53.0 -4.5)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.76" points="-29.2,49.0 -26.6,39.3 -44.0,22.6 -48.1,21.1 -48.2,21.2 -60.5,40.3 -57.3,50.3" transform="rotate(4 -44.2 38.6)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.80" points="-1.4,57.8 1.6,44.2 -8.7,35.8 -19.7,43.4 -22.2,52.9 -14.9,63.7" transform="rotate(2 -10.3 49.8)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.77" points="30.3,45.5 27.6,41.8 23.4,40.1 8.5,43.7 5.4,57.5 22.8,66.6" transform="rotate(0 18.0 52.0)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.76" points="45.8,14.5 34.1,36.7 36.8,40.4 57.3,43.7 60.7,41.6 56.4,16.7" transform="rotate(-2 48.7 30.6)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.66" points="59.4,-46.4 57.4,-43.3 58.3,-25.3 76.6,-4.8 86.5,-20.0 78.6,-48.3" transform="rotate(-4 71.7 -29.3)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.71" points="18.1,-72.1 13.3,-62.9 32.4,-43.7 53.0,-47.6 55.0,-50.6 47.6,-69.3" transform="rotate(-6 34.9 -58.7)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.67" points="-21.0,-84.6 -25.8,-73.2 -23.0,-68.8 1.9,-60.7 7.6,-64.4 12.5,-73.9 9.7,-85.2 -0.4,-92.8" transform="rotate(5 -5.3 -76.4)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.69" points="-56.3,-46.1 -33.0,-41.3 -27.8,-66.8 -30.6,-71.1 -55.3,-71.3 -56.8,-67.6" transform="rotate(3 -42.9 -57.7)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.66" points="-77.9,-5.7 -68.4,-5.8 -59.6,-18.9 -62.9,-38.2 -85.2,-34.9 -92.5,-27.4 -88.9,-12.4" transform="rotate(1 -75.3 -22.1)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.70" points="-63.4,36.4 -50.6,16.4 -68.2,-0.8 -77.5,-0.7 -82.8,29.4" transform="rotate(-1 -68.3 17.8)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.68" points="-20.0,73.8 -18.3,63.2 -26.2,51.5 -55.8,52.8 -59.3,68.4" transform="rotate(-3 -38.0 62.2)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.67" points="13.3,89.6 20.6,69.0 20.3,68.0 1.6,58.2 -13.2,64.7 -15.0,75.4 -10.6,90.5 11.1,91.4" transform="rotate(-5 1.8 75.7)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.70" points="55.1,47.2 33.5,43.7 25.6,66.0 25.9,67.0 51.4,70.7" transform="rotate(6 41.2 57.5)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.67" points="76.9,1.3 57.9,13.6 62.4,40.3 78.5,41.0 86.3,35.4 87.1,10.3" transform="rotate(4 73.5 22.6)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.59" points="88.5,-18.0 78.1,-1.9 78.1,-1.7 89.0,7.9 109.7,4.4 100.7,-21.7" transform="rotate(2 94.4 -5.4)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.61" points="12.9,-85.9 15.9,-74.1 47.8,-71.1 48.3,-72.7 35.6,-105.4" transform="rotate(0 30.7 -84.7)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.58" points="-56.0,-73.6 -29.1,-73.4 -23.8,-85.7 -39.5,-113.6 -57.3,-76.6" transform="rotate(-2 -39.8 -87.8)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.61" points="-85.2,-37.4 -62.1,-40.9 -58.9,-44.4 -59.4,-67.2 -87.8,-58.9" transform="rotate(-4 -72.5 -51.5)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.60" points="-86.4,29.9 -84.7,29.6 -78.9,-2.9 -90.4,-9.9 -105.3,3.4 -103.4,20.3" transform="rotate(-6 -91.8 9.5)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.59" points="-67.6,75.1 -63.0,67.8 -59.2,51.1 -62.8,39.8 -83.8,32.3 -85.5,32.6 -99.7,53.5 -68.6,75.7" transform="rotate(5 -76.9 52.4)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.60" points="-14.0,91.5 -18.6,75.4 -60.4,69.7 -65.0,76.9 -39.6,96.0 -14.7,92.2" transform="rotate(3 -37.9 82.4)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.62" points="51.1,72.8 51.0,72.7 23.8,68.8 16.2,90.2 43.9,93.7" transform="rotate(1 33.7 81.4)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.59" points="78.4,44.5 61.3,43.6 57.5,46.0 53.5,71.4 53.6,71.5 85.4,82.7" transform="rotate(-1 69.4 61.9)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.49" points="129.2,3.5 129.9,-16.0 124.9,-34.8 121.6,-38.6 103.5,-23.2 113.2,5.2 128.6,6.2" transform="rotate(-3 118.6 -14.6)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.54" points="119.1,-38.0 109.5,-49.0 100.1,-61.1 80.5,-50.7 89.1,-19.5 101.8,-23.4" transform="rotate(-5 97.9 -40.3)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.57" points="98.4,-61.6 97.0,-63.4 86.6,-76.5 75.2,-88.9 71.4,-91.8 50.8,-71.8 50.3,-70.2 58.5,-49.4 79.2,-51.5" transform="rotate(6 72.2 -67.8)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.54" points="71.4,-93.6 61.6,-101.1 45.4,-107.1 37.6,-110.0 36.8,-107.7 50.2,-73.0" transform="rotate(4 52.8 -93.2)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.54" points="36.5,-110.1 28.4,-113.1 11.8,-116.0 -2.6,-117.7 0.6,-95.7 11.8,-87.3 35.7,-107.9" transform="rotate(2 13.9 -104.7)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.53" points="-3.5,-118.2 -5.8,-118.5 -23.4,-121.9 -40.1,-124.1 -39.4,-116.0 -23.1,-86.9 -0.2,-96.0" transform="rotate(0 -19.2 -107.1)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.49" points="-41.1,-126.2 -43.7,-126.6 -61.7,-119.6 -77.8,-109.0 -88.2,-100.8 -59.7,-77.8 -40.4,-117.9" transform="rotate(-2 -61.7 -103.7)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.51" points="-87.4,-99.8 -91.9,-96.2 -103.3,-81.4 -106.2,-76.1 -90.6,-60.7 -59.7,-69.8 -58.0,-74.1 -59.5,-77.2" transform="rotate(-4 -83.4 -78.3)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.50" points="-106.7,-76.1 -112.7,-65.4 -122.8,-50.2 -127.6,-38.4 -96.3,-28.7 -88.1,-37.2 -91.0,-60.6" transform="rotate(-6 -105.4 -49.2)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.51" points="-127.1,-38.0 -129.2,-32.8 -127.3,-14.1 -125.9,-1.2 -108.1,2.8 -92.1,-11.5 -96.2,-28.3" transform="rotate(5 -112.3 -17.2)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.50" points="-126.5,-1.0 -126.0,3.5 -121.3,20.1 -121.2,29.6 -106.4,21.5 -108.5,3.1" transform="rotate(3 -116.1 12.9)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.51" points="-120.7,29.7 -120.7,37.3 -119.2,55.3 -118.1,58.5 -103.0,54.3 -87.8,31.9 -106.0,21.6" transform="rotate(1 -107.3 39.2)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.48" points="-119.9,59.3 -115.1,73.7 -105.8,90.4 -91.3,102.7 -89.0,104.2 -69.9,79.5 -104.3,55.0" transform="rotate(-1 -96.0 78.0)"/>
-                            <polygon class="sf" style="--d:0.6s" opacity="0.49" points="-88.7,103.6 -75.7,112.5 -59.4,121.5 -51.1,126.9 -40.7,99.5 -68.7,78.5 -69.8,79.1" transform="rotate(-3 -63.1 102.4)"/>
-                            <polygon class="sf" style="--d:1.2s" opacity="0.49" points="-51.1,126.8 -43.2,131.8 -24.4,134.5 -18.4,134.6 -13.3,95.3 -40.7,99.5" transform="rotate(-5 -30.5 115.7)"/>
-                            <polygon class="sf" style="--d:1.7999999999999998s" opacity="0.51" points="-18.1,133.4 -5.4,133.5 12.4,128.6 21.7,124.7 12.4,95.0 -12.3,94.0 -13.1,94.8" transform="rotate(6 0.3 114.1)"/>
-                            <polygon class="sf" style="--d:2.4s" opacity="0.53" points="22.0,123.8 29.1,120.9 43.0,110.0 52.5,107.3 45.1,96.2 15.3,92.5 12.8,94.5" transform="rotate(4 30.3 105.6)"/>
-                            <polygon class="sf" style="--d:3s" opacity="0.53" points="53.1,107.0 60.1,105.0 74.7,96.1 87.7,85.9 87.1,85.2 53.4,73.4 45.7,95.9" transform="rotate(2 62.9 89.9)"/>
-                            <polygon class="sf" style="--d:3.5999999999999996s" opacity="0.53" points="88.2,85.2 89.0,84.6 99.3,70.5 107.0,55.0 111.3,44.4 88.8,37.8 80.2,44.1 87.6,84.5" transform="rotate(0 93.7 56.8)"/>
-                            <polygon class="sf" style="--d:0s" opacity="0.53" points="111.6,5.5 90.0,9.1 89.0,37.0 111.4,43.6 113.6,38.1 123.0,21.9 126.5,6.5" transform="rotate(-2 106.0 22.4)"/>
-                        </g>
-                    </svg>
-                </div>
-                <div class="memory-tip" id="memoryTip" role="status" aria-live="polite"></div>
-                <p class="hero-hint" id="heroHint" data-dark="hover the shards · click to scatter · hold to remember" data-light="hover a feather · click to pluck · hold the halo">hover the shards · click to scatter · hold to remember</p>
+        <!-- ═══════════ HERO: the landing is the clock ═══════════ -->
+        <section id="hero" class="hero dial-hero">
+            <div class="intro-veil" id="introVeil" aria-hidden="true"><span class="iv-line"></span></div>
+            <div class="dial-stage" id="dialStage" role="group" aria-label="A giant gothic clock showing your local time. Numerals one to six travel to each chapter; seven to twelve are bullets that cast time powers. Drag the hour or minute hand to turn time.">
+                <svg class="clock-static" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-mark"/></svg>
             </div>
-            <div class="hero-content">
-                <p class="hero-eyebrow"><svg class="mini-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower"/></svg> Hello, I'm</p>
-                <h1 class="hero-title" id="heroTitle"><span class="w">Kenneth</span> <span class="w accent">Cueto</span></h1>
-                <p class="hero-role"><span class="typed" id="typed"></span><span class="caret" aria-hidden="true">|</span></p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary magnetic"><span>View My Work</span></a>
-                    <a href="#contact" class="btn btn-ghost magnetic"><span>Get In Touch</span></a>
+            <canvas class="shadow-hands" id="shadowHands" aria-hidden="true"></canvas>
+            <div class="dial-plate" id="dialPlate">
+                <div class="plate-inner">
+                    <p class="hero-eyebrow"><span class="eb-mark" aria-hidden="true"></span>Software Developer · Applied AI &amp; Automation</p>
+                    <h1 class="hero-title" id="heroTitle"><span class="w">Kenneth</span> <span class="w accent">Cueto</span></h1>
+                    <p class="hero-role"><span class="role-k">Now</span><span class="typed" id="typed"></span><span class="caret" aria-hidden="true">|</span></p>
+                    <p class="hero-lede">I build complete apps, from the database to the phone in your hand, and put AI to work inside them. <em>Local-first, private, made to last.</em></p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary magnetic" data-fire><span>See my work</span></a>
+                        <a href="#contact" class="btn btn-ghost magnetic" data-fire><span>Get in touch</span></a>
+                    </div>
+                    <ul class="hero-stats plate-stats" id="heroStats" aria-label="Portfolio at a glance"></ul>
                 </div>
-                <ul class="hero-stats" id="heroStats" aria-label="Portfolio at a glance"></ul>
             </div>
-            <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span>Scroll</a>
+            <div class="memory-tip" id="memoryTip" role="status" aria-live="polite"></div>
         </section>
 
         <div class="marquee" aria-hidden="true">
             <div class="marquee-track" id="marqueeTrack"></div>
         </div>
 
-        <!-- ═══════════ ABOUT ═══════════ -->
-        <section id="about" class="section">
+        <!-- ═══════════ ABOUT: text on the left, a pocket watch hanging on the right ═══════════ -->
+        <section id="about" class="section about-section">
             <div class="container">
-                <header class="section-head" data-num="II" data-animate>
-                    <span class="chapter">Get to know me</span>
-                    <h2 class="section-title">About Me</h2>
-                </header>
-                <div class="about-grid">
-                    <div class="medallion-wrap" data-animate>
-                        <div class="medallion" id="medallion">
-                            <div class="md-layer md-ring1"></div>
-                            <div class="md-layer md-ring2"></div>
-                            <svg class="md-layer md-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower"/></svg>
-                            <div class="md-layer md-initials">KC</div>
-                            <div class="md-layer md-orbit"><i></i><i></i><i></i></div>
+                <div class="about-layout">
+                    <div class="about-main">
+                        <header class="section-head head-left" data-num="II" data-animate>
+                            <span class="chapter">Get to know me</span>
+                            <h2 class="section-title">About Me</h2>
+                        </header>
+                        <div class="about-text" data-animate>
+                            <p class="lead dropcap">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are working parts of what I ship, not extras on top.</p>
+                            <p>Most of what I make is local-first and private. Language models run on your own machine, apps keep working offline, and sync stays encrypted so the server can't read it. I also like handing repetitive work to software: an AI that sorts announcements and advances tournament brackets on its own, task pipelines that process scans in the background, monitors that watch a system and explain what went wrong, and scripts that build and check a whole game's content for me.</p>
                         </div>
-                    </div>
-                    <div class="about-text" data-animate>
-                        <p class="lead">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are working parts of what I ship, not extras on top.</p>
-                        <p>Most of what I make is local-first and private. Language models run on your own machine, apps keep working offline, and sync stays encrypted so the server can't read it. I also like handing repetitive work to software: an AI that sorts announcements and advances tournament brackets on its own, task pipelines that process scans in the background, monitors that watch a system and explain what went wrong, and scripts that build and check a whole game's content for me.</p>
-                        <div class="about-facts">
+                        <div class="about-facts plaques" data-animate>
                             <div><span class="fact-k">Focus</span><span class="fact-v">Software Development · Applied AI · Automation</span></div>
                             <div><span class="fact-k">Degree</span><span class="fact-v">BIT, Computer Technology (graduating)</span></div>
                             <div><span class="fact-k">Open to</span><span class="fact-v">Junior / entry-level roles</span></div>
                         </div>
                     </div>
+                    <div class="watch-hang">
+                        <div class="watch-swing" id="watchSwing">
+                            <span class="pw-chain" aria-hidden="true"></span>
+                            <div class="pocket-watch" id="pocketWatch">
+                                <span class="pw-bow" aria-hidden="true"></span>
+                                <div class="pw-case">
+                                    <div class="pw-face" id="pwFace" aria-hidden="true"></div>
+                                    <button class="pw-lid" id="pwLid" type="button" aria-expanded="false" aria-label="Open the pocket watch">
+                                        <span class="pw-lid-front" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#kc-mark-line"/></svg><b>KC</b></span>
+                                        <span class="pw-lid-back" aria-hidden="true"><em>Made to last.</em></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="pw-caption" id="pwCaption">Swing it, or click the lid</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════ SKILLS ═══════════ -->
-        <section id="skills" class="section section-band">
+        <!-- ═══════════ SKILLS: one clock that keeps real time; each numeral holds a card ═══════════ -->
+        <section id="skills" class="section section-band laced skills-section">
             <div class="container">
                 <header class="section-head" data-num="III" data-animate>
                     <span class="chapter">What I do</span>
                     <h2 class="section-title">Skills &amp; Expertise</h2>
                 </header>
-                <div class="skills-layout">
-                    <div class="skills-side">
-                        <div class="skills-legend" data-animate>
-                            <span><i class="chip-dot strong"></i>Proficient</span>
-                            <span><i class="chip-dot familiar"></i>Familiar</span>
-                            <span class="legend-tip">Select a card to bring it to the front of the sphere</span>
-                        </div>
-                        <div class="skill-bento">
-                            <article class="skill-card" data-cat="backend" tabindex="0" role="button" aria-pressed="false" data-animate>
-                                <header><span class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div><h3>Backend &amp; APIs</h3><p>Services, databases and real-time sync</p></div></header>
-                                <div class="sk-meter"></div>
-                                <div class="chips"><span class="chip strong">Python</span><span class="chip strong">Flask</span><span class="chip strong">PostgreSQL</span><span class="chip strong">REST APIs</span><span class="chip">SQLAlchemy</span><span class="chip">WebSockets</span><span class="chip">Celery &amp; Redis</span><span class="chip">Node.js</span></div>
-                            </article>
-                            <article class="skill-card" data-cat="frontend" tabindex="0" role="button" aria-pressed="false" data-animate>
-                                <header><span class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span><div><h3>Frontend &amp; 3D</h3><p>Interfaces, PWAs and interactive scenes</p></div></header>
-                                <div class="sk-meter"></div>
-                                <div class="chips"><span class="chip strong">JavaScript</span><span class="chip strong">TypeScript</span><span class="chip strong">HTML &amp; CSS</span><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></div>
-                            </article>
-                            <article class="skill-card" data-cat="ai" tabindex="0" role="button" aria-pressed="false" data-animate>
-                                <header><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Applied AI &amp; Automation</h3><p>LLMs, vision and automated workflows inside real apps</p></div></header>
-                                <div class="sk-meter"></div>
-                                <div class="chips"><span class="chip strong">Ollama</span><span class="chip strong">RAG</span><span class="chip strong">OpenCV</span><span class="chip strong">Gemini API</span><span class="chip">PyTorch</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">Celery Pipelines</span><span class="chip">Playwright</span></div>
-                            </article>
-                            <article class="skill-card" data-cat="mobile" tabindex="0" role="button" aria-pressed="false" data-animate>
-                                <header><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></span><div><h3>Mobile, Desktop &amp; IoT</h3><p>Cross-platform apps and embedded devices</p></div></header>
-                                <div class="sk-meter"></div>
-                                <div class="chips"><span class="chip strong">Flutter</span><span class="chip strong">Dart</span><span class="chip">Kotlin</span><span class="chip">PyWebView</span><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">Unity &amp; C#</span></div>
-                            </article>
-                            <article class="skill-card" data-cat="analytics" tabindex="0" role="button" aria-pressed="false" data-animate>
-                                <header><span class="sk-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="9" width="3" height="9" rx=".5"/></svg></span><div><h3>Data &amp; Analytics</h3><p>The foundation: analysis, reporting, dashboards</p></div></header>
-                                <div class="sk-meter"></div>
-                                <div class="chips"><span class="chip strong">SQL</span><span class="chip strong">Pandas</span><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span></div>
-                            </article>
-                            <article class="skill-card" data-cat="tools" tabindex="0" role="button" aria-pressed="false" data-animate>
-                                <header><span class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></span><div><h3>Tooling &amp; DevOps</h3><p>Shipping, testing and running it</p></div></header>
-                                <div class="sk-meter"></div>
-                                <div class="chips"><span class="chip strong">Git</span><span class="chip strong">GitHub</span><span class="chip strong">Docker</span><span class="chip">pytest</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Cloudflare Tunnel</span></div>
-                            </article>
-                        </div>
+                <p class="skills-intro" data-animate>This clock keeps your time. Whenever the second hand reaches a numeral, it reads out that numeral's skills: odd numerals hold what I'm <b class="t-pro">proficient</b> in, even numerals what I'm <b class="t-fam">familiar</b> with. Press the crown or pushers, or drag the second hand, to bend time.</p>
+                <div class="zk-stage time-exempt">
+                    <div class="zk-left" data-animate>
+                        <div class="zk-clock" id="skillsClock"></div>
+                        <p class="zk-drift" id="zkDrift" hidden><span id="zkDriftText"></span><button type="button" id="zkNow">Return to now</button></p>
                     </div>
-                    <div class="sphere-wrap" data-animate>
-                        <div class="tag-sphere" id="tagSphere" role="img" aria-label="Interactive sphere of skills"></div>
-                        <p class="sphere-caption" id="sphereCaption" aria-live="polite"></p>
+                    <div class="zk-right" data-animate>
+                        <article class="skill-reader" id="skillReader" aria-live="off"></article>
+                        <div class="zk-fuse" aria-hidden="true"><i id="zkFuse"></i></div>
+                    </div>
+                </div>
+                <div class="ledger" id="skillLedger" data-animate>
+                    <div class="lg-head" aria-hidden="true">
+                        <span class="lg-th cat">The ledger</span>
+                        <span class="lg-th pro"><i class="seal pro"></i><b>Proficient</b><small>Tools I reach for first and ship with</small></span>
+                        <span class="lg-th fam"><i class="seal fam"></i><b>Familiar</b><small>Used in real projects, still sharpening</small></span>
+                    </div>
+                    <div class="lg-row" data-cat="backend" data-short="Backend">
+                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div><h3>Backend &amp; APIs</h3><p>Services, databases and real-time sync</p></div></div>
+                        <button class="lg-cell pro" type="button" data-slot="1" aria-label="I: Backend and APIs, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">I</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Python</span><span class="chip strong">Flask</span><span class="chip strong">PostgreSQL</span><span class="chip strong">REST APIs</span></span></button>
+                        <button class="lg-cell fam" type="button" data-slot="2" aria-label="II: Backend and APIs, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">II</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">SQLAlchemy</span><span class="chip">WebSockets</span><span class="chip">Celery &amp; Redis</span><span class="chip">Node.js</span></span></button>
+                    </div>
+                    <div class="lg-row" data-cat="frontend" data-short="Frontend">
+                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span><div><h3>Frontend &amp; 3D</h3><p>Interfaces, PWAs and interactive scenes</p></div></div>
+                        <button class="lg-cell pro" type="button" data-slot="3" aria-label="III: Frontend and 3D, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">III</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">JavaScript</span><span class="chip strong">TypeScript</span><span class="chip strong">HTML &amp; CSS</span></span></button>
+                        <button class="lg-cell fam" type="button" data-slot="4" aria-label="IV: Frontend and 3D, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">IV</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></span></button>
+                    </div>
+                    <div class="lg-row" data-cat="ai" data-short="Applied AI">
+                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Applied AI &amp; Automation</h3><p>LLMs, vision and automated workflows inside real apps</p></div></div>
+                        <button class="lg-cell pro" type="button" data-slot="5" aria-label="V: Applied AI and Automation, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">V</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Ollama</span><span class="chip strong">RAG</span><span class="chip strong">OpenCV</span><span class="chip strong">Gemini API</span></span></button>
+                        <button class="lg-cell fam" type="button" data-slot="6" aria-label="VI: Applied AI and Automation, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VI</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">PyTorch</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">Celery Pipelines</span><span class="chip">Playwright</span></span></button>
+                    </div>
+                    <div class="lg-row" data-cat="mobile" data-short="Mobile &amp; IoT">
+                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></span><div><h3>Mobile, Desktop &amp; IoT</h3><p>Cross-platform apps and embedded devices</p></div></div>
+                        <button class="lg-cell pro" type="button" data-slot="7" aria-label="VII: Mobile, Desktop and IoT, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">VII</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Flutter</span><span class="chip strong">Dart</span></span></button>
+                        <button class="lg-cell fam" type="button" data-slot="8" aria-label="VIII: Mobile, Desktop and IoT, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VIII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Kotlin</span><span class="chip">PyWebView</span><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">Unity &amp; C#</span></span></button>
+                    </div>
+                    <div class="lg-row" data-cat="analytics" data-short="Data">
+                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="9" width="3" height="9" rx=".5"/></svg></span><div><h3>Data &amp; Analytics</h3><p>The foundation: analysis, reporting, dashboards</p></div></div>
+                        <button class="lg-cell pro" type="button" data-slot="9" aria-label="IX: Data and Analytics, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">IX</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">SQL</span><span class="chip strong">Pandas</span></span></button>
+                        <button class="lg-cell fam" type="button" data-slot="10" aria-label="X: Data and Analytics, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">X</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span></span></button>
+                    </div>
+                    <div class="lg-row" data-cat="tools" data-short="Tooling">
+                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></span><div><h3>Tooling &amp; DevOps</h3><p>Shipping, testing and running it</p></div></div>
+                        <button class="lg-cell pro" type="button" data-slot="11" aria-label="XI: Tooling and DevOps, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">XI</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Git</span><span class="chip strong">GitHub</span><span class="chip strong">Docker</span></span></button>
+                        <button class="lg-cell fam" type="button" data-slot="12" aria-label="XII: Tooling and DevOps, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">XII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">pytest</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Cloudflare Tunnel</span></span></button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════ PROJECTS (full-section constellation) ═══════════ -->
+        <!-- ═══════════ PROJECTS: anchor display cases, supporting cards, the archive ═══════════ -->
         <section id="projects" class="section projects-section">
-            <div class="sky-layer" id="skyLayer">
-                <canvas id="hymnCanvas" class="co-only" aria-label="A hymn of projects: a five-line staff waving in 3D where every note is a project. Whole notes are long-term, half notes academic, quarter notes casual. The cards below list the same projects."></canvas>
-                <canvas id="skyCanvas" class="ev-only" aria-label="Constellation of projects. Each star is a project; the grid of cards below lists the same projects."></canvas>
-            </div>
-            <div class="sky-tip" id="skyTip" role="status"></div>
             <div class="container">
                 <header class="section-head" data-num="IV" data-animate>
                     <span class="chapter">What I've built</span>
-                    <h2 class="section-title">Projects Constellation</h2>
-                    <p class="section-sub" data-dark="Three anchor projects, three supporting systems, and an archive of everything else. Every project is also a star in this sky; open any card or star for an interactive case file." data-light="Three anchor projects, three supporting systems, and an archive of everything else. Every project is also a note in this hymn; open any card or note for an interactive case file.">Three anchor projects, three supporting systems, and an archive of everything else. Every project is also a star in this sky; open any card or star for an interactive case file.</p>
+                    <h2 class="section-title">Projects</h2>
+                    <p class="section-sub">Three anchor projects, three supporting systems, and an archive of everything else. Open any of them for an interactive case file.</p>
                 </header>
-
-                <div class="observatory" id="observatory" data-animate>
-                    <div class="filter-bar" role="tablist" aria-label="Project categories" id="filterBar">
-                        <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All <span class="count"></span></button>
-                        <button class="filter-btn" role="tab" aria-selected="false" data-filter="academic">Academic <span class="count"></span></button>
-                        <button class="filter-btn" role="tab" aria-selected="false" data-filter="casual">Casual <span class="count"></span></button>
-                        <button class="filter-btn" role="tab" aria-selected="false" data-filter="longterm">Long-Term <span class="count"></span></button>
-                    </div>
-                    <span class="obs-divider" aria-hidden="true"></span>
-                    <div class="view-switch" role="group" aria-label="Project view" id="viewSwitch">
-                        <span class="vs-thumb" id="vsThumb" aria-hidden="true"></span>
-                        <button class="vs-btn active" data-view="grid" aria-pressed="true">
-                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Cards</button>
-                        <button class="vs-btn" data-view="sky" aria-pressed="false">
-                            <svg class="ev-only" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/></svg><svg class="co-only" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><ellipse cx="6.5" cy="18" rx="2.8" ry="2.2" fill="currentColor"/><ellipse cx="17.5" cy="16" rx="2.8" ry="2.2" fill="currentColor"/></svg><span data-dark="Constellation" data-light="Hymn Staff">Constellation</span></button>
-                    </div>
-                    <span class="obs-count" id="obsCount"></span>
-                </div>
-
-                <div class="sky-stage" id="skyStage" hidden>
-                    <div class="sky-legend">
-                        <span><i class="lg-long"></i><b data-dark="Long-Term · inner orbit" data-light="I · Long-Term · whole notes">Long-Term · inner orbit</b></span>
-                        <span><i class="lg-acad"></i><b data-dark="Academic · middle orbit" data-light="II · Academic · half notes">Academic · middle orbit</b></span>
-                        <span><i class="lg-cas"></i><b data-dark="Casual · outer orbit" data-light="III · Casual · quarter notes">Casual · outer orbit</b></span>
-                        <span class="sky-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" aria-label="Reset zoom">◦</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></span><span class="sky-help" data-dark="drag to orbit · ctrl + scroll or ± to zoom · click a star" data-light="drag to scroll the hymn · ctrl + scroll or ± to zoom · click a note">drag to orbit · ctrl + scroll or ± to zoom · click a star</span>
-                    </div>
-                </div>
 
                 <div class="project-views" id="gridView">
                     <div class="project-group showcase" data-tier="flagship">
                         <h3 class="group-title"><span>Anchor Projects</span></h3>
-                        <div class="feature-grid" id="grid-flagship"></div>
+                        <div class="anchor-list" id="grid-flagship"></div>
                     </div>
                     <div class="project-group showcase" data-tier="supporting">
                         <h3 class="group-title"><span>Supporting</span></h3>
@@ -480,17 +293,17 @@
                                 <button type="button" class="archive-tab" role="tab" id="atab-casual" data-cat="casual" aria-controls="archive-casual" aria-selected="false" tabindex="-1">Casual <span class="count"></span></button>
                             </div>
                             <div class="project-group" data-group="longterm" id="archive-longterm" role="tabpanel" aria-labelledby="atab-longterm" hidden>
-                                <h3 class="group-title"><span>Long-Term</span><small data-dark="Ongoing passion projects · inner orbit" data-light="Ongoing passion projects · first movement">Ongoing passion projects · inner orbit</small></h3>
+                                <h3 class="group-title"><span>Long-Term</span><small>Ongoing passion projects · inner ring</small></h3>
                                 <div class="feature-grid" id="grid-longterm"></div>
                                 <p class="archive-empty" hidden>Every long-term project is featured above.</p>
                             </div>
                             <div class="project-group" data-group="academic" id="archive-academic" role="tabpanel" aria-labelledby="atab-academic" hidden>
-                                <h3 class="group-title"><span>Academic</span><small data-dark="Coursework, capstones &amp; thesis · middle orbit" data-light="Coursework, capstones &amp; thesis · second movement">Coursework, capstones &amp; thesis · middle orbit</small></h3>
+                                <h3 class="group-title"><span>Academic</span><small>Coursework, capstones &amp; thesis · middle ring</small></h3>
                                 <div class="project-grid" id="grid-academic"></div>
                                 <p class="archive-empty" hidden>Every academic project is featured above.</p>
                             </div>
                             <div class="project-group" data-group="casual" id="archive-casual" role="tabpanel" aria-labelledby="atab-casual" hidden>
-                                <h3 class="group-title"><span>Casual</span><small data-dark="Experiments driven by curiosity · outer orbit" data-light="Experiments driven by curiosity · third movement">Experiments driven by curiosity · outer orbit</small></h3>
+                                <h3 class="group-title"><span>Casual</span><small>Experiments driven by curiosity · outer ring</small></h3>
                                 <div class="project-grid" id="grid-casual"></div>
                                 <p class="archive-empty" hidden>Every casual project is featured above.</p>
                             </div>
@@ -501,20 +314,21 @@
         </section>
 
         <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
-        <section id="achievements" class="section section-band">
+        <section id="achievements" class="section section-band laced">
             <div class="container">
                 <header class="section-head" data-num="V" data-animate>
                     <span class="chapter">My credentials</span>
                     <h2 class="section-title">Achievements &amp; Certifications</h2>
                 </header>
-                <div class="cert-viewer" data-animate>
-                    <div class="cert-info cert-info-left">
-                        <span class="cert-info-label">Certificate Type</span>
-                        <h3 class="cert-type-text" id="certType">Professional Certificate</h3>
-                        <span class="cert-counter" id="certCounter">01 / 05</span>
-                    </div>
-
-                    <div class="cert-center">
+                <div class="cert-layout" data-animate>
+                    <div class="cert-stage">
+                        <div class="cert-head">
+                            <span class="cert-info-label">Certificate type</span>
+                            <h3 class="cert-type-text" id="certType">Professional Certificate</h3>
+                            <span class="cert-counter" id="certCounter">01 / 05</span>
+                        </div>
+                        <div class="cert-center">
+                        <svg class="cert-gear" id="certGear" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
                         <div class="coverflow" id="certScroll">
                             <div class="cert-slide active" data-type="Professional Certificate" data-provider="Coursera by Google" data-link="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" data-name="Google Data Analytics" data-badge-png="google-data-analytics-professional-certificate.2.png">
                                 <span class="cert-badge">Professional</span>
@@ -552,15 +366,16 @@
                         </div>
                         <p class="cert-hint">Click a side certificate, swipe, scroll or use the arrow keys</p>
                     </div>
-
-                    <div class="cert-info cert-info-right">
+                    </div>
+                    <aside class="cert-side">
                         <div class="badge-display" id="badgeDisplay">
                             <img class="cert-badge-png" id="badgeImg" alt="Certificate badge" hidden>
-                            <svg class="badge-fallback" id="badgeFallback" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower"/></svg>
+                            <svg class="badge-fallback" id="badgeFallback" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-mark"/></svg>
                         </div>
-                        <span class="cert-info-label">Issued By</span>
+                        <span class="cert-info-label">Issued by</span>
                         <h3 class="cert-provider-text" id="certProvider">Coursera by Google</h3>
-                    </div>
+                        <ol class="cert-index" id="certIndex" aria-label="All certificates"></ol>
+                    </aside>
                 </div>
                 <div class="badges-cta" data-animate>
                     <button class="btn btn-ghost badges-open" id="badgesOpen" aria-haspopup="dialog" aria-controls="badgeOverlay">
@@ -579,53 +394,56 @@
                     <span class="chapter">Reach out</span>
                     <h2 class="section-title">Get In Touch</h2>
                 </header>
-                <div class="contact-grid">
-                    <div class="contact-info" data-animate>
-                        <h3>Hiring for a software developer, applied AI or automation role?</h3>
-                        <p>I'm graduating soon and open to work. Send a message here or email me. I'm also happy to talk about a project, a collaboration, or anything you saw on this page.</p>
-                        <div class="contact-methods">
+                <div class="contact-layout">
+                    <div class="letter" data-animate>
+                        <span class="letter-fold" aria-hidden="true"></span>
+                        <div class="letter-head">
+                            <span class="letter-to">To Kenneth Cueto ·</span>
+                            <h3>Hiring for a software developer, applied AI or automation role?</h3>
+                            <p>I'm graduating soon and open to work. Write to me here, or use any of the cards beside this letter. I'm also happy to talk about a project, a collaboration, or anything you saw on this page.</p>
+                        </div>
+                        <form class="contact-form letter-form" id="contactForm" novalidate>
+                            <!-- Web3Forms: replace with your own access key from https://web3forms.com -->
+                            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                            <input type="hidden" name="subject" value="New message from your portfolio">
+                            <input type="hidden" name="from_name" value="Portfolio Contact Form">
+                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+                            <div class="field"><input type="text" id="f-name" name="name" placeholder=" " required><label for="f-name">Your name</label></div>
+                            <div class="field"><input type="email" id="f-email" name="email" placeholder=" " required><label for="f-email">Your email</label></div>
+                            <div class="field"><textarea id="f-msg" name="message" rows="5" placeholder=" " required></textarea><label for="f-msg">Your message</label></div>
+                            <div class="letter-foot">
+                                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                                <button type="submit" class="wax-seal" data-fire aria-label="Seal and send your message"><span class="ws-wax" aria-hidden="true"><b>KC</b></span><span class="ws-text">Seal &amp; send</span></button>
+                            </div>
+                        </form>
+                    </div>
+                    <aside class="calling-cards contact-methods" data-animate aria-label="Other ways to reach me">
+                            <div class="local-time" id="localTime">
+                                <svg class="lt-clock" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="o" r="46"/><circle class="i" r="41"/><g class="lt-ticks"></g><line class="h" id="ltH" x1="0" y1="5" x2="0" y2="-22"/><line class="m" id="ltM" x1="0" y1="6" x2="0" y2="-32"/><line class="s" id="ltS" x1="0" y1="9" x2="0" y2="-36"/><circle class="hub" r="3"/></svg>
+                                <div class="lt-text"><span class="contact-label">My local time</span><b class="lt-time" id="ltTime">--:--</b><small class="lt-zone">Manila, Philippines · UTC+8</small><span class="lt-status" id="ltStatus"></span><small class="lt-note">Usually replies within a day</small></div>
+                            </div>
                             <a href="mailto:kenn.dev4@gmail.com" class="contact-method"><span class="contact-label">Email</span><span class="contact-value">kenn.dev4@gmail.com</span></a>
                             <a href="tel:+639984264361" class="contact-method"><span class="contact-label">Phone</span><span class="contact-value">+63 998 426 4361</span></a>
                             <a href="https://www.linkedin.com/in/kenneth-cueto-7776702b6" target="_blank" rel="noopener" class="contact-method"><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/kenneth-cueto-7776702b6</span></a>
                             <a href="https://github.com/kenndev4-rgb" target="_blank" rel="noopener" class="contact-method"><span class="contact-label">GitHub</span><span class="contact-value">github.com/kenndev4-rgb</span></a>
                             <a href="https://www.facebook.com/profile.php?id=61596769241559" target="_blank" rel="noopener" class="contact-method"><span class="contact-label">Facebook</span><span class="contact-value">Kenneth Cueto</span></a>
-                        </div>
-                    </div>
-                    <form class="contact-form" id="contactForm" data-animate novalidate>
-                        <!-- Web3Forms: replace with your own access key from https://web3forms.com -->
-                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-                        <input type="hidden" name="subject" value="New message from your portfolio">
-                        <input type="hidden" name="from_name" value="Portfolio Contact Form">
-                        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-                        <div class="field"><input type="text" id="f-name" name="name" placeholder=" " required><label for="f-name">Your name</label></div>
-                        <div class="field"><input type="email" id="f-email" name="email" placeholder=" " required><label for="f-email">Your email</label></div>
-                        <div class="field"><textarea id="f-msg" name="message" rows="5" placeholder=" " required></textarea><label for="f-msg">Your message</label></div>
-                        <button type="submit" class="btn btn-primary magnetic"><span>Send Message</span></button>
-                        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                    </form>
+                    </aside>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="footer" id="footer">
-        <svg class="footer-flower footer-dove co-only" viewBox="-50 -50 100 100" aria-hidden="true">
-            <g fill="none" stroke="#1F2132" stroke-width=".7" stroke-linejoin="round" stroke-linecap="round">
-                <path pathLength="1" d="M18 -14 A 22 22 0 1 0 30 18 A 17 17 0 0 1 18 -14 Z"/>
-                <path pathLength="1" d="M-26 8 C -14 2, 0 2, 10 -3 L 17 -6 L 21 -4 L 16 -1 C 10 6, -2 11, -14 11 L -27 17 L -23 10 Z"/>
-                <path pathLength="1" d="M-6 3 C -6 -12, 2 -26, 18 -33 C 12 -22, 10 -10, 6 0"/>
-                <path pathLength="1" d="M-10 4 C -14 -8, -16 -20, -10 -32 C -6 -20, -4 -8, -2 2"/>
+        <svg class="footer-tower" viewBox="0 0 120 150" aria-hidden="true">
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <path class="ft-red" pathLength="1" d="M60 4 L52 34 H68 Z M52 34 L46 46 H74 L68 34"/>
+                <path class="ft-red" pathLength="1" d="M40 46 H80 V126 H40 Z"/>
+                <path class="ft-ink" pathLength="1" d="M28 126 H92 M34 126 V146 M86 126 V146 M22 146 H98"/>
+                <path class="ft-ink" pathLength="1" d="M50 100 V114 A10 10 0 0 1 70 114 V100 M54 92 A6 6 0 0 1 66 92"/>
+                <circle class="ft-gold" pathLength="1" cx="60" cy="68" r="14"/>
+                <path class="ft-gold" pathLength="1" d="M60 68 V58 M60 68 L67 72"/>
+                <path class="ft-ink" pathLength="1" d="M40 46 L32 56 V126 M80 46 L88 56 V126"/>
             </g>
-            <circle pathLength="1" cx="18.5" cy="-5.2" r=".9" fill="none" stroke="#7C9CD0" stroke-width=".7"/>
-        </svg>
-        <svg class="footer-flower ev-only" viewBox="-50 -50 100 100" aria-hidden="true">
-            <g fill="none" stroke="#C8203F" stroke-width=".6">
-                <path pathLength="1" transform="rotate(45)" d="M0 -4 C 14 -14, 18 -34, 0 -47 C -18 -34, -14 -14, 0 -4 Z"/>
-                <path pathLength="1" transform="rotate(135)" d="M0 -4 C 14 -14, 18 -34, 0 -47 C -18 -34, -14 -14, 0 -4 Z"/>
-                <path pathLength="1" transform="rotate(225)" d="M0 -4 C 14 -14, 18 -34, 0 -47 C -18 -34, -14 -14, 0 -4 Z"/>
-                <path pathLength="1" transform="rotate(315)" d="M0 -4 C 14 -14, 18 -34, 0 -47 C -18 -34, -14 -14, 0 -4 Z"/>
-            </g>
-            <circle pathLength="1" r="8.5" fill="none" stroke="#FF8FB8" stroke-width=".6"/>
         </svg>
         <nav class="footer-links" aria-label="Social links">
             <a href="https://www.linkedin.com/in/kenneth-cueto-7776702b6" target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true">·</span>
@@ -636,13 +454,12 @@
         <p>© 2026 Kenneth Cueto. All rights reserved.</p>
     </footer>
 
-    <!-- ═══════════ PROJECT CASE FILE MODAL ═══════════ -->
     <!-- ═══════════ MY BADGES (Credly badges, served locally) ═══════════ -->
     <div class="modal-overlay badge-overlay" id="badgeOverlay" aria-hidden="true">
         <div class="modal badge-modal" role="dialog" aria-modal="true" aria-labelledby="badgeTitle">
             <button class="modal-close" id="badgeClose" aria-label="Close badges">&times;</button>
             <header class="bm-head">
-                <svg class="bm-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower-line"/></svg>
+                <svg class="bm-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
                 <span class="chapter">Credentials</span>
                 <h2 id="badgeTitle">My Badges</h2>
                 <p class="bm-sub" id="badgeSub"></p>
@@ -655,29 +472,42 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="projectModal" aria-hidden="true">
+    <div class="modal-overlay time-exempt" id="projectModal" aria-hidden="true">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <svg class="modal-watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower-line"/></svg>
+            <svg class="modal-watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
             <button class="modal-close" id="modalClose" aria-label="Close case file">&times;</button>
-            <header class="modal-head">
-                <div class="modal-emblem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ev-flower-line"/></svg><span id="modalGlyph"></span></div>
-                <div>
-                    <div class="modal-meta"><span class="cat-tag" id="modalCategory"></span><span class="status-pill" id="modalStatus"></span><span class="next-pill" id="modalNext" hidden></span></div>
-                    <h3 class="modal-title" id="modalTitle"></h3>
-                    <p class="modal-pitch" id="modalPitch"></p>
-                </div>
-            </header>
-            <div class="modal-tabs" role="tablist" id="modalTabs">
-                <button role="tab" class="mtab active" data-tab="overview" aria-selected="true">Overview</button>
-                <button role="tab" class="mtab" data-tab="architecture" aria-selected="false">Architecture</button>
-                <button role="tab" class="mtab" data-tab="stack" aria-selected="false">Tech Stack</button>
-                <button role="tab" class="mtab" data-tab="demo" aria-selected="false">Concept Demo</button>
-                <button role="tab" class="mtab" data-tab="media" aria-selected="false" hidden>Live Demo</button>
-                <button role="tab" class="mtab" data-tab="timeline" aria-selected="false">Timeline</button>
-                <span class="mtab-indicator" id="mtabIndicator" aria-hidden="true"></span>
+            <div class="modal-body" id="modalBody">
+                <header class="modal-head vg-head">
+                    <div class="modal-emblem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-mark-line"/></svg><span id="modalGlyph"></span></div>
+                    <div class="vg-head-text">
+                        <p class="vg-crumb"><span>Projects</span><i aria-hidden="true">›</i><span id="modalCategory"></span></p>
+                        <h3 class="modal-title" id="modalTitle"></h3>
+                        <div class="modal-meta"><span class="status-pill" id="modalStatus"></span><span class="next-pill" id="modalNext" hidden></span></div>
+                    </div>
+                </header>
+                <nav class="vg-bar" id="vgBar" aria-label="Case file sections">
+                    <span class="vg-bar-id" aria-hidden="true"><b id="vgBarGlyph"></b><span id="vgBarTitle"></span></span>
+                    <div class="vg-bar-links">
+                        <button type="button" class="mtab active" data-tab="media" aria-current="true"><i aria-hidden="true">◆</i>Live Demo</button>
+                        <button type="button" class="mtab" data-tab="overview" aria-current="false"><i aria-hidden="true">I</i>About</button>
+                        <button type="button" class="mtab" data-tab="architecture" aria-current="false"><i aria-hidden="true">II</i>Architecture</button>
+                        <button type="button" class="mtab" data-tab="stack" aria-current="false"><i aria-hidden="true">III</i>Tech Stack</button>
+                        <button type="button" class="mtab" data-tab="timeline" aria-current="false"><i aria-hidden="true">IV</i>Timeline</button>
+                        <span class="vg-ind" id="vgInd" aria-hidden="true"><b></b></span>
+                    </div>
+                    <span class="vg-bar-track" aria-hidden="true"><i id="drFill"></i></span>
+                </nav>
+                <div class="vg-content" id="vgContent"></div>
             </div>
-            <div class="modal-body" id="modalBody"></div>
-            <footer class="modal-foot" id="modalFoot"></footer>
+            <nav class="vg-dial" id="vgDial" aria-label="Chapter dial">
+                <svg class="vg-dial-face" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="t" r="44"/><circle class="f" id="vgDialArc" r="44" pathLength="100"/><circle class="i" r="36"/><g class="vg-dial-hand" id="vgDialHand"><path d="M0 6 L-1.6 0 L0 -30 L1.6 0 Z"/><circle r="3.4"/></g></svg>
+                <b class="vg-dial-n" id="vgDialN" aria-hidden="true">◆</b>
+                <button type="button" class="vg-dt" data-tab="media" data-label="Live Demo" style="--a:0deg" aria-label="Go to Live Demo"><i></i></button>
+                <button type="button" class="vg-dt" data-tab="overview" data-label="About" style="--a:72deg" aria-label="Go to About"><i></i></button>
+                <button type="button" class="vg-dt" data-tab="architecture" data-label="Architecture" style="--a:144deg" aria-label="Go to Architecture"><i></i></button>
+                <button type="button" class="vg-dt" data-tab="stack" data-label="Tech Stack" style="--a:216deg" aria-label="Go to Tech Stack"><i></i></button>
+                <button type="button" class="vg-dt" data-tab="timeline" data-label="Timeline" style="--a:288deg" aria-label="Go to Timeline"><i></i></button>
+            </nav>
         </div>
     </div>
 
@@ -686,13 +516,12 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="theme.js"></script>
     <script src="projects.js"></script>
     <script src="credly.js"></script>
     <script src="viz.js"></script>
-    <script src="scenes3d.js"></script>
-    <script src="scenes-light.js"></script>
+    <script src="shadows.js"></script>
+    <script src="clockwork.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
