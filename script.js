@@ -300,6 +300,40 @@
   /* ═════════ About: the pocket watch ═════════ */
   if (CW) window.__scenes.watch = CW.pocketWatch($('#pocketWatch'), $('#pwFace'), $('#pwLid'), $('#pwCaption'));
 
+  /* ═════════ Floating windows (the ledger, the archive) ═════════ */
+  function floatWin(ov, opener) {
+    var box = $('.fw', ov), last = null;
+    function isOpen() { return ov.classList.contains('open'); }
+    function open(from) {
+      var src = from || opener; last = src || document.activeElement;
+      if (src) {   // the window grows out of the button that opened it
+        var r = src.getBoundingClientRect(), b = box.getBoundingClientRect();
+        box.style.setProperty('--ox', Math.round(r.left + r.width / 2 - b.left) + 'px'); box.style.setProperty('--oy', Math.round(r.top + r.height / 2 - b.top) + 'px');
+      }
+      ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('win-open');
+      setTimeout(function () { var x = $('.fw-x', box); if (x) x.focus({ preventScroll: true }); }, 80);
+    }
+    function close() {
+      if (!isOpen()) return;
+      ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true');
+      if (!$('.fw-overlay.open')) document.documentElement.classList.remove('win-open');
+      if (last && last.focus) last.focus({ preventScroll: true });
+    }
+    $('.fw-x', box).addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen() || modal.classList.contains('open') || document.body.classList.contains('badges-open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') {
+        var f = $$('button, [href], input, [tabindex]:not([tabindex="-1"])', box).filter(function (x) { return x.offsetParent !== null && !x.closest('[hidden]'); });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    return { open: open, close: close, isOpen: isOpen, box: box };
+  }
+
   /* ═════════ Skills: one clock keeps real time; each numeral holds a card ═════════
      The ledger in the HTML is the source: six rows, a Proficient and a Familiar cell each.
      Cell k (1–12) is numeral k. Zayin stops time, Dalet goes back a card, Aleph ahead. */
@@ -349,11 +383,45 @@
         '<p class="sr-pos" aria-hidden="true">' + R[s.k % 12] + ' of XII</p>' +
         '</div>';
     }
-    var reader = $('#skillReader'), fuse = $('#zkFuse'), userAct = false, cur = 0;
+    var reader = $('#skillReader'), fuse = $('#zkFuse'), userAct = false, cur = 0, clock = null;
+    // the twelve numerals under the reader: odd = proficient, even = familiar
+    var idxBox = $('#zkIndex');
+    if (idxBox) idxBox.innerHTML = Object.keys(slots).map(Number).sort(function (a, b) { return a - b; }).map(function (k) {
+      var sl = slots[k], t = TIER[sl.tier][0];
+      return '<button type="button" class="zi ' + sl.tier + '" data-k="' + k + '" data-tip="' + R[k % 12] + ' · ' + esc(sl.short) + ' · ' + t + '" aria-label="' + R[k % 12] + ': ' + esc(sl.cat) + ', ' + t + '">' + R[k % 12] + '</button>';
+    }).join('');
+    function pick(k) { userAct = true; if (clock) clock.go(k); else show(k, 1); }
+    $$('.zi', idxBox || document.createElement('div')).forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.k); }); });
+    var nSkills = 0; Object.keys(slots).forEach(function (k) { nSkills += slots[k].skills.length; });
+    if ($('#ledgerCount')) $('#ledgerCount').textContent = $$('.lg-row', ledger).length + ' fields · ' + cells.length + ' sets · ' + nSkills + ' skills';
+    // the ledger opens in its own window, like a watchmaker's cabinet
+    var lwOv = $('#ledgerWin'), lw = lwOv ? floatWin(lwOv, $('#ledgerOpen')) : null;
+    if (lw) {
+      var sw = $$('.lw-switch [data-f]', lwOv), knob = $('.lw-knob', lwOv), find = $('#ledgerFind'), hits = $('#ledgerHits');
+      var setF = function (f) {
+        ledger.dataset.filter = f;
+        sw.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.f === f ? 'true' : 'false'); });
+        var a = sw.filter(function (b) { return b.dataset.f === f; })[0];
+        if (a && knob) { knob.style.width = a.offsetWidth + 'px'; knob.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+      };
+      sw.forEach(function (b) { b.addEventListener('click', function () { setF(b.dataset.f); }); });
+      find.addEventListener('input', function () {
+        var q = find.value.trim().toLowerCase(), n = 0;
+        $$('.chip', ledger).forEach(function (c) { var m = !!q && c.textContent.toLowerCase().indexOf(q) >= 0; c.classList.toggle('hit', m); if (m) n++; });
+        cells.forEach(function (c) { c.classList.toggle('has-hit', !!$('.chip.hit', c)); });
+        ledger.classList.toggle('searching', !!q);
+        hits.textContent = q ? (n ? n + ' found' : 'none found') : '';
+      });
+      $('#ledgerOpen').addEventListener('click', function () { lw.open(); requestAnimationFrame(function () { setF(ledger.dataset.filter || 'all'); }); });
+      // picking a tray closes the cabinet; the clock then turns to that numeral
+      cells.forEach(function (c) { c.addEventListener('click', function () { lw.close(); if (!CW) show(+c.dataset.slot, 1); }); });
+      window.__ledger = lw;
+    }
     function show(k, dir) {
       var s = slots[k]; if (!s) return;
       cur = k;
       cells.forEach(function (c) { c.classList.toggle('on', +c.dataset.slot === k); });
+      $$('.zi', idxBox || document.createElement('div')).forEach(function (b) { var on = +b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
       reader.setAttribute('aria-live', userAct ? 'polite' : 'off'); userAct = false;
       reader.setAttribute('aria-label', R[k % 12] + ': ' + s.cat + ', ' + TIER[s.tier][0]);
       var old = $('.sr-inner:not(.leaving)', reader), tmp = document.createElement('div'); tmp.innerHTML = cardHTML(s);
@@ -379,7 +447,7 @@
     }
     var stage = $('.zk-stage');
     function setFrozen(on) { stage.classList.toggle('frozen', !!on); }
-    var clock = CW.skillsClock($('#skillsClock'), slots, { onSlot: show, onTick: tick, onPick: function () { userAct = true; }, onFreeze: setFrozen });
+    clock = CW.skillsClock($('#skillsClock'), slots, { onSlot: show, onTick: tick, onPick: function () { userAct = true; }, onFreeze: setFrozen });
     window.__scenes.skills = clock;
     $('#zkNow').addEventListener('click', function () { userAct = true; clock.toNow(); });
     cells.forEach(function (c) {
@@ -528,48 +596,52 @@
     window.__vitrines = window.__vitrines || {}; window.__vitrines[p.id] = { mode: mode, index: function () { return i; }, show: show };
   }
   $('#grid-supporting').innerHTML = pick(SC.supporting).map(function (p) { return card(p, false); }).join('');
-  var archived = PROJECTS.filter(function (p) { return !spot[p.id]; }), archCount = {};
-  ['longterm', 'academic', 'casual'].forEach(function (cat) {
-    var list = archived.filter(function (p) { return p.category === cat; });
-    archCount[cat] = list.length;
-    $('#grid-' + cat).innerHTML = list.map(function (p) { return card(p); }).join('');
-    $('#archive-' + cat + ' .archive-empty').hidden = list.length > 0;
-    $('#atab-' + cat + ' .count').textContent = list.length;
-  });
-  $('#archiveSummary').textContent = archived.length + ' more project' + (archived.length === 1 ? '' : 's') + ' · long-term, academic and casual';
+  var archived = PROJECTS.filter(function (p) { return !spot[p.id]; }), archCount = { all: archived.length };
+  ['longterm', 'academic', 'casual'].forEach(function (cat) { archCount[cat] = archived.filter(function (p) { return p.category === cat; }).length; });
+  var catNames = ['longterm', 'academic', 'casual'].filter(function (c) { return archCount[c]; }).map(function (c) { return Viz.CAT_LABEL[c].toLowerCase(); });
+  $('#archiveSummary').textContent = archived.length + ' more project' + (archived.length === 1 ? '' : 's') + (catNames.length ? ' · ' + (catNames.length > 1 ? catNames.slice(0, -1).join(', ') + ' and ' + catNames[catNames.length - 1] : catNames[0]) : '');
   $('#archiveWrap').hidden = !archived.length;
+  $('#archiveGlyphs').innerHTML = archived.slice(0, 7).map(function (p, i) { return '<b style="--i:' + i + '">' + esc(p.glyph) + '</b>'; }).join('') + (archived.length > 7 ? '<em>+' + (archived.length - 7) + '</em>' : '');
 
-  /* Archive: unfolds inline, one category at a time */
-  (function () {
-    var tog = $('#archiveToggle'), panel = $('#archive'), tabs = $$('.archive-tab');
-    var cur = ['longterm', 'academic', 'casual'].filter(function (c) { return archCount[c]; })[0] || 'longterm';
+  /* Archive: a card catalogue in its own window, so the page stays short */
+  (function catalogue() {
+    var ov = $('#archiveWin'); if (!ov) return;
+    var win = floatWin(ov, $('#archiveToggle')), list = $('#archiveList'), find = $('#archiveFind'), tabs = $$('#archiveTabs .archive-tab'), empty = $('#archiveEmpty'), cur = 'all';
+    tabs.forEach(function (t) { $('.count', t).textContent = archCount[t.dataset.cat] || 0; t.hidden = !archCount[t.dataset.cat]; });   // an empty drawer is not offered
+    list.innerHTML = archived.map(function (p, i) {
+      var chips = []; Object.keys(p.stack).forEach(function (k) { if (chips.length < 3 && p.stack[k][0]) chips.push(p.stack[k][0]); });
+      var pitch = p.pitch.replace(/^"[^"]*"\s*/, ''); pitch = pitch.length > 150 ? pitch.slice(0, 147).replace(/\s+\S*$/, '') + '…' : pitch;
+      var hay = (p.title + ' ' + p.pitch + ' ' + Object.keys(p.stack).map(function (k) { return p.stack[k].join(' '); }).join(' ')).toLowerCase();
+      return '<li class="aw-card" data-id="' + p.id + '" data-cat="' + p.category + '" data-hay="' + esc(hay) + '" style="--k:' + i + '">' +
+        '<span class="aw-num" aria-hidden="true">' + ROMANS[i] + '</span>' +
+        '<span class="p-emblem aw-emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#kc-mark-line"/></svg><b>' + esc(p.glyph) + '</b></span>' +
+        '<div class="aw-main"><h3>' + esc(p.title) + '</h3><div class="aw-meta"><span class="cat-tag">' + Viz.CAT_LABEL[p.category] + '</span><span class="status-pill" data-s="' + esc(p.status) + '">' + esc(p.status) + '</span>' +
+        (p.next ? '<span class="next-pill">' + esc(p.next.label) + '</span>' : '') + '</div><p>' + esc(pitch) + '</p><div class="aw-chips">' + chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div></div>' +
+        '<button type="button" class="aw-open" data-pid="' + p.id + '">Open case file <i aria-hidden="true">→</i></button></li>';
+    }).join('');
+    function apply() {
+      var q = find.value.trim().toLowerCase(), n = 0;
+      $$('.aw-card', list).forEach(function (c) { var ok = (cur === 'all' || c.dataset.cat === cur) && (!q || c.dataset.hay.indexOf(q) >= 0); c.hidden = !ok; if (ok) n++; });
+      empty.hidden = n > 0;
+    }
     function select(cat, focus) {
       cur = cat;
-      tabs.forEach(function (t) { var on = t.dataset.cat === cat; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-      $$('.project-group', panel).forEach(function (g) { g.hidden = g.dataset.group !== cat; });
-      $$('#archive-' + cat + ' .p-card').forEach(function (c) { c.classList.add('in'); });
-      $$('#archive-' + cat + ' .progress-fill[data-w]').forEach(function (f) { f.style.width = f.dataset.w + '%'; });
+      tabs.forEach(function (t) { var on = t.dataset.cat === cat; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      apply();
     }
-    function setOpen(open) {
-      tog.setAttribute('aria-expanded', open);
-      $('#archiveWrap').classList.toggle('open', open);
-      if (open) {
-        panel.hidden = false; select(cur);
-        if (!reduceMotion && panel.animate) panel.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
-      } else if (!reduceMotion && panel.animate) {
-        panel.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in' }).onfinish = function () { if (tog.getAttribute('aria-expanded') === 'false') panel.hidden = true; };
-      } else panel.hidden = true;
-    }
-    tog.addEventListener('click', function () { setOpen(tog.getAttribute('aria-expanded') !== 'true'); });
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t.dataset.cat); });
       t.addEventListener('keydown', function (e) {
-        var k = e.key, n = tabs.length, j = k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
-        if (j < 0) return; e.preventDefault(); select(tabs[j].dataset.cat, true);
+        var vis = tabs.filter(function (x) { return !x.hidden; }), at = vis.indexOf(t), k = e.key, n = vis.length;   // hidden (empty) drawers are skipped
+        var j = k === 'ArrowRight' ? (at + 1) % n : k === 'ArrowLeft' ? (at - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (j < 0) return; e.preventDefault(); select(vis[j].dataset.cat, true);
       });
     });
-    select(cur);
-    window.__archive = { open: function () { setOpen(true); }, close: function () { setOpen(false); }, select: select };
+    find.addEventListener('input', apply);
+    list.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('.aw-card'); if (c) openModal(c.dataset.id, null, c); });
+    $('#archiveToggle').addEventListener('click', function () { win.open(); });
+    select('all');
+    window.__archive = { open: function () { win.open(); }, close: win.close, select: select, isOpen: win.isOpen };
   })();
   $$('.p-card').forEach(function (c) { c.addEventListener('click', function () { openModal(c.dataset.id, null, c); }); });
 
@@ -744,9 +816,15 @@
     $('#certIndex').innerHTML = slides.map(function (s, k) { return '<li><button type="button" data-i="' + k + '"><i>' + RN[k] + '</i><span><b>' + esc(s.dataset.name) + '</b><small>' + esc(s.dataset.provider) + '</small></span></button></li>'; }).join('');
     $$('#certIndex button').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.i); }); });
     var typeEl = $('#certType'), provEl = $('#certProvider'), nameEl = $('#certName'), linkEl = $('#certLink'), counter = $('#certCounter');
-    var badge = $('#badgeImg'), fallback = $('#badgeFallback'), prev = $('#certPrev'), next = $('#certNext');
+    var badge = $('#badgeImg'), fallback = $('#badgeFallback'), prev = $('#certPrev'), next = $('#certNext'), ribbon = $('#certRibbon'), seal = $('#certSeal');
+    var plaques = $('#vaultPlaques');
+    if (plaques) {   // the vault's ledger: certificates, verified badges, issuers
+      var iss = slides.map(function (x) { return x.dataset.provider.replace(/^Coursera by /, ''); }).filter(function (v, k, a) { return a.indexOf(v) === k; });
+      plaques.innerHTML = [[slides.length, 'Certificates'], [(window.BADGES || []).length, 'Verified badges'], [iss.length, 'Issuers']].map(function (q) {
+        return '<div class="vp"><b>' + q[0] + '</b><span>' + q[1] + '</span></div>'; }).join('<i class="vp-sep" aria-hidden="true"></i>');
+    }
     slides.forEach(function (s, i) {
-      var d = document.createElement('button'); d.className = 'cert-dot'; d.setAttribute('aria-label', 'Certificate ' + (i + 1));
+      var d = document.createElement('button'); d.className = 'cert-dot'; d.setAttribute('aria-label', 'Certificate ' + (i + 1) + ': ' + s.dataset.name); d.innerHTML = '<span>' + RN[i] + '</span>';
       d.addEventListener('click', function () { go(i); }); dotsBox.appendChild(d);
       s.addEventListener('click', function () { if (i !== idx) go(i); });
     });
@@ -771,7 +849,9 @@
       var gear = $('#certGear'); if (gear) gear.style.setProperty('--cg', (idx * 30) + 'deg');
       var s = slides[idx];
       layout();
-      dots.forEach(function (x, k) { x.classList.toggle('active', k === idx); });
+      dots.forEach(function (x, k) { x.classList.toggle('active', k === idx); x.classList.toggle('past', k < idx); });
+      if (ribbon) { ribbon.textContent = s.dataset.type.replace(/ Certificate$/, ''); ribbon.dataset.t = ribbon.textContent.toLowerCase(); }
+      if (seal && !reduceMotion) { seal.classList.remove('stamp'); void seal.offsetWidth; seal.classList.add('stamp'); }
       swap(typeEl, s.dataset.type); swap(provEl, s.dataset.provider); swap(nameEl, s.dataset.name);
       linkEl.href = s.dataset.link;
       counter.textContent = ('0' + (idx + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2);
@@ -798,7 +878,7 @@
     flow.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
     var section = $('#achievements');
     document.addEventListener('keydown', function (e) {
-      if (modal.classList.contains('open') || document.body.classList.contains('badges-open') || /input|textarea/i.test(document.activeElement.tagName)) return;
+      if (modal.classList.contains('open') || document.body.classList.contains('badges-open') || document.documentElement.classList.contains('win-open') || /input|textarea/i.test(document.activeElement.tagName)) return;
       var r = section.getBoundingClientRect();
       if (r.top > innerHeight * 0.6 || r.bottom < innerHeight * 0.4) return;
       if ((e.key === 'ArrowRight' || e.key === 'ArrowDown') && idx < slides.length - 1) { e.preventDefault(); go(idx + 1); }
@@ -820,7 +900,7 @@
     function shown() { return B.map(function (b, i) { return i; }).filter(function (i) { return filter === 'all' || group(B[i]) === filter; }); }
 
     $('#badgesCount').textContent = B.length;
-    $('#badgeStack').innerHTML = B.slice(0, 3).map(function (b) { return '<img src="' + esc(b.img) + '" alt="" loading="lazy">'; }).join('');
+    $('#badgeStack').innerHTML = B.slice(0, 6).map(function (b) { return '<img src="' + esc(b.img) + '" alt="" loading="lazy">'; }).join('');
 
     function build() {
       built = true;

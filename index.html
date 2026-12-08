@@ -174,8 +174,8 @@
                             <h2 class="section-title">About Me</h2>
                         </header>
                         <div class="about-text" data-animate>
-                            <p class="lead dropcap">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are working parts of what I ship, not extras on top.</p>
-                            <p>Most of what I make is local-first and private. Language models run on your own machine, apps keep working offline, and sync stays encrypted so the server can't read it. I also like handing repetitive work to software: an AI that sorts announcements and advances tournament brackets on its own, task pipelines that process scans in the background, monitors that watch a system and explain what went wrong, and scripts that build and check a whole game's content for me.</p>
+                            <p class="lead dropcap">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are part of how I build, wherever they genuinely save time or make a product smarter.</p>
+                            <p>I lean toward software that respects the people using it: private by default, dependable when the connection isn't, and built to keep working long after launch. I also enjoy turning repetitive work into systems that run on their own: assistants built into apps, background jobs that process data, monitoring that explains what went wrong, and tooling that checks my work before it ships.</p>
                         </div>
                         <div class="about-facts plaques" data-animate>
                             <div><span class="fact-k">Focus</span><span class="fact-v">Software Development · Applied AI · Automation</span></div>
@@ -210,7 +210,6 @@
                     <span class="chapter">What I do</span>
                     <h2 class="section-title">Skills &amp; Expertise</h2>
                 </header>
-                <p class="skills-intro" data-animate>This clock keeps your time. Whenever the second hand reaches a numeral, it reads out that numeral's skills: odd numerals hold what I'm <b class="t-pro">proficient</b> in, even numerals what I'm <b class="t-fam">familiar</b> with. Press the crown or pushers, or drag the second hand, to bend time.</p>
                 <div class="zk-stage time-exempt">
                     <div class="zk-left" data-animate>
                         <div class="zk-clock" id="skillsClock"></div>
@@ -219,43 +218,15 @@
                     <div class="zk-right" data-animate>
                         <article class="skill-reader" id="skillReader" aria-live="off"></article>
                         <div class="zk-fuse" aria-hidden="true"><i id="zkFuse"></i></div>
-                    </div>
-                </div>
-                <div class="ledger" id="skillLedger" data-animate>
-                    <div class="lg-head" aria-hidden="true">
-                        <span class="lg-th cat">The ledger</span>
-                        <span class="lg-th pro"><i class="seal pro"></i><b>Proficient</b><small>Tools I reach for first and ship with</small></span>
-                        <span class="lg-th fam"><i class="seal fam"></i><b>Familiar</b><small>Used in real projects, still sharpening</small></span>
-                    </div>
-                    <div class="lg-row" data-cat="backend" data-short="Backend">
-                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div><h3>Backend &amp; APIs</h3><p>Services, databases and real-time sync</p></div></div>
-                        <button class="lg-cell pro" type="button" data-slot="1" aria-label="I: Backend and APIs, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">I</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Python</span><span class="chip strong">Flask</span><span class="chip strong">PostgreSQL</span><span class="chip strong">REST APIs</span></span></button>
-                        <button class="lg-cell fam" type="button" data-slot="2" aria-label="II: Backend and APIs, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">II</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">SQLAlchemy</span><span class="chip">WebSockets</span><span class="chip">Celery &amp; Redis</span><span class="chip">Node.js</span></span></button>
-                    </div>
-                    <div class="lg-row" data-cat="frontend" data-short="Frontend">
-                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span><div><h3>Frontend &amp; 3D</h3><p>Interfaces, PWAs and interactive scenes</p></div></div>
-                        <button class="lg-cell pro" type="button" data-slot="3" aria-label="III: Frontend and 3D, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">III</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">JavaScript</span><span class="chip strong">TypeScript</span><span class="chip strong">HTML &amp; CSS</span></span></button>
-                        <button class="lg-cell fam" type="button" data-slot="4" aria-label="IV: Frontend and 3D, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">IV</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></span></button>
-                    </div>
-                    <div class="lg-row" data-cat="ai" data-short="Applied AI">
-                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Applied AI &amp; Automation</h3><p>LLMs, vision and automated workflows inside real apps</p></div></div>
-                        <button class="lg-cell pro" type="button" data-slot="5" aria-label="V: Applied AI and Automation, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">V</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Ollama</span><span class="chip strong">RAG</span><span class="chip strong">OpenCV</span><span class="chip strong">Gemini API</span></span></button>
-                        <button class="lg-cell fam" type="button" data-slot="6" aria-label="VI: Applied AI and Automation, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VI</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">PyTorch</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">Celery Pipelines</span><span class="chip">Playwright</span></span></button>
-                    </div>
-                    <div class="lg-row" data-cat="mobile" data-short="Mobile &amp; IoT">
-                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></span><div><h3>Mobile, Desktop &amp; IoT</h3><p>Cross-platform apps and embedded devices</p></div></div>
-                        <button class="lg-cell pro" type="button" data-slot="7" aria-label="VII: Mobile, Desktop and IoT, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">VII</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Flutter</span><span class="chip strong">Dart</span></span></button>
-                        <button class="lg-cell fam" type="button" data-slot="8" aria-label="VIII: Mobile, Desktop and IoT, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VIII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Kotlin</span><span class="chip">PyWebView</span><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">Unity &amp; C#</span></span></button>
-                    </div>
-                    <div class="lg-row" data-cat="analytics" data-short="Data">
-                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="9" width="3" height="9" rx=".5"/></svg></span><div><h3>Data &amp; Analytics</h3><p>The foundation: analysis, reporting, dashboards</p></div></div>
-                        <button class="lg-cell pro" type="button" data-slot="9" aria-label="IX: Data and Analytics, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">IX</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">SQL</span><span class="chip strong">Pandas</span></span></button>
-                        <button class="lg-cell fam" type="button" data-slot="10" aria-label="X: Data and Analytics, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">X</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span></span></button>
-                    </div>
-                    <div class="lg-row" data-cat="tools" data-short="Tooling">
-                        <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></span><div><h3>Tooling &amp; DevOps</h3><p>Shipping, testing and running it</p></div></div>
-                        <button class="lg-cell pro" type="button" data-slot="11" aria-label="XI: Tooling and DevOps, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">XI</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Git</span><span class="chip strong">GitHub</span><span class="chip strong">Docker</span></span></button>
-                        <button class="lg-cell fam" type="button" data-slot="12" aria-label="XII: Tooling and DevOps, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">XII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">pytest</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Cloudflare Tunnel</span></span></button>
+                        <div class="zk-dock">
+                            <div class="zk-index" id="zkIndex" role="group" aria-label="Jump the clock to a numeral"></div>
+                            <div class="zk-legend" aria-hidden="true"><span class="pro"><i></i>Proficient · odd numerals</span><span class="fam"><i></i>Familiar · even numerals</span></div>
+                            <button type="button" class="ledger-open" id="ledgerOpen" aria-haspopup="dialog" aria-controls="ledgerWin">
+                                <span class="lo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17"/><path d="M10.4 6.4h3.2M10.4 12h3.2M10.4 17.6h3.2"/></svg></span>
+                                <span class="lo-text"><b>Open the ledger</b><small id="ledgerCount">Every skill, in one place</small></span>
+                                <span class="lo-arrow" aria-hidden="true">→</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -267,7 +238,7 @@
                 <header class="section-head" data-num="IV" data-animate>
                     <span class="chapter">What I've built</span>
                     <h2 class="section-title">Projects</h2>
-                    <p class="section-sub">Three anchor projects, three supporting systems, and an archive of everything else. Open any of them for an interactive case file.</p>
+                    <p class="section-sub">Three anchor projects and three supporting systems. Open any of them for an interactive case file; the rest wait in the archive.</p>
                 </header>
 
                 <div class="project-views" id="gridView">
@@ -281,33 +252,12 @@
                     </div>
 
                     <div class="archive" id="archiveWrap">
-                        <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archive">
-                            <span class="at-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span>
-                            <span class="at-text"><b>Project archive</b><small id="archiveSummary">More projects · long-term, academic and casual</small></span>
-                            <span class="at-action"><span class="at-open">Open</span><span class="at-close">Close</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                        <button type="button" class="archive-strip" id="archiveToggle" aria-haspopup="dialog" aria-controls="archiveWin">
+                            <span class="as-pull" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18"/><path d="M9.5 8.6h5M9.5 15.4h5"/></svg></span>
+                            <span class="as-text"><b>The archive</b><small id="archiveSummary">More projects · long-term, academic and casual</small></span>
+                            <span class="as-glyphs" id="archiveGlyphs" aria-hidden="true"></span>
+                            <span class="as-go">Browse the catalogue <i aria-hidden="true">→</i></span>
                         </button>
-                        <div class="archive-panel" id="archive" hidden>
-                            <div class="archive-tabs" role="tablist" aria-label="Archive categories" id="archiveTabs">
-                                <button type="button" class="archive-tab" role="tab" id="atab-longterm" data-cat="longterm" aria-controls="archive-longterm" aria-selected="false" tabindex="-1">Long-Term <span class="count"></span></button>
-                                <button type="button" class="archive-tab" role="tab" id="atab-academic" data-cat="academic" aria-controls="archive-academic" aria-selected="false" tabindex="-1">Academic <span class="count"></span></button>
-                                <button type="button" class="archive-tab" role="tab" id="atab-casual" data-cat="casual" aria-controls="archive-casual" aria-selected="false" tabindex="-1">Casual <span class="count"></span></button>
-                            </div>
-                            <div class="project-group" data-group="longterm" id="archive-longterm" role="tabpanel" aria-labelledby="atab-longterm" hidden>
-                                <h3 class="group-title"><span>Long-Term</span><small>Ongoing passion projects · inner ring</small></h3>
-                                <div class="feature-grid" id="grid-longterm"></div>
-                                <p class="archive-empty" hidden>Every long-term project is featured above.</p>
-                            </div>
-                            <div class="project-group" data-group="academic" id="archive-academic" role="tabpanel" aria-labelledby="atab-academic" hidden>
-                                <h3 class="group-title"><span>Academic</span><small>Coursework, capstones &amp; thesis · middle ring</small></h3>
-                                <div class="project-grid" id="grid-academic"></div>
-                                <p class="archive-empty" hidden>Every academic project is featured above.</p>
-                            </div>
-                            <div class="project-group" data-group="casual" id="archive-casual" role="tabpanel" aria-labelledby="atab-casual" hidden>
-                                <h3 class="group-title"><span>Casual</span><small>Experiments driven by curiosity · outer ring</small></h3>
-                                <div class="project-grid" id="grid-casual"></div>
-                                <p class="archive-empty" hidden>Every casual project is featured above.</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -320,6 +270,7 @@
                     <span class="chapter">My credentials</span>
                     <h2 class="section-title">Achievements &amp; Certifications</h2>
                 </header>
+                <div class="vault-plaques" id="vaultPlaques" data-animate></div>
                 <div class="cert-layout" data-animate>
                     <div class="cert-stage">
                         <div class="cert-head">
@@ -329,6 +280,8 @@
                         </div>
                         <div class="cert-center">
                         <svg class="cert-gear" id="certGear" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
+                        <span class="cert-ribbon" id="certRibbon" aria-hidden="true">Professional</span>
+                        <span class="cert-seal" id="certSeal" aria-hidden="true"><b>KC</b></span>
                         <div class="coverflow" id="certScroll">
                             <div class="cert-slide active" data-type="Professional Certificate" data-provider="Coursera by Google" data-link="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" data-name="Google Data Analytics" data-badge-png="google-data-analytics-professional-certificate.2.png">
                                 <span class="cert-badge">Professional</span>
@@ -362,7 +315,6 @@
                         </div>
                         <div class="cert-bottom-bar">
                             <span class="cert-current-name" id="certName">Google Data Analytics</span>
-                            <a class="btn btn-small" id="certLink" href="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" target="_blank" rel="noopener noreferrer"><span>View Credential ↗</span></a>
                         </div>
                         <p class="cert-hint">Click a side certificate, swipe, scroll or use the arrow keys</p>
                     </div>
@@ -374,14 +326,15 @@
                         </div>
                         <span class="cert-info-label">Issued by</span>
                         <h3 class="cert-provider-text" id="certProvider">Coursera by Google</h3>
+                        <a class="verify-seal" id="certLink" href="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" target="_blank" rel="noopener noreferrer"><span class="vs-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.6 2.6 1 2.5-2 1.8-.4 2.7-2.7.6-1.7 2.1-2.5-1-2.5 1-1.7-2.1-2.7-.6-.4-2.7-2-1.8 1-2.5-.6-2.6 2.3-1.4.9-2.6 2.7.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><span>Verify credential ↗</span></a>
                         <ol class="cert-index" id="certIndex" aria-label="All certificates"></ol>
                     </aside>
                 </div>
-                <div class="badges-cta" data-animate>
-                    <button class="btn btn-ghost badges-open" id="badgesOpen" aria-haspopup="dialog" aria-controls="badgeOverlay">
+                <div class="badges-cta badge-shelf" data-animate>
+                    <button class="shelf-btn badges-open" id="badgesOpen" aria-haspopup="dialog" aria-controls="badgeOverlay">
                         <span class="badge-stack" id="badgeStack" aria-hidden="true"></span>
-                        <span>My Badges</span>
-                        <span class="badges-count" id="badgesCount"></span>
+                        <span class="shelf-text"><b>Open the badge case</b><small><span class="badges-count" id="badgesCount"></span> verified badges from Credly</small></span>
+                        <span class="shelf-go" aria-hidden="true">→</span>
                     </button>
                 </div>
             </div>
@@ -453,6 +406,91 @@
         </nav>
         <p>© 2026 Kenneth Cueto. All rights reserved.</p>
     </footer>
+
+    <!-- ═══════════ THE LEDGER: every skill, in a watchmaker's cabinet ═══════════ -->
+    <div class="fw-overlay time-exempt" id="ledgerWin" aria-hidden="true">
+        <div class="fw ledger-win" role="dialog" aria-modal="true" aria-labelledby="lwTitle">
+            <button type="button" class="fw-x" aria-label="Close the ledger">&times;</button>
+            <header class="fw-head">
+                <p class="fw-eyebrow"><i aria-hidden="true"></i>The watchmaker's cabinet</p>
+                <h2 id="lwTitle">The Ledger</h2>
+                <p class="fw-sub">Everything on the clock, in one place. Pick a tray to see it on the clock.</p>
+                <div class="fw-tools">
+                    <div class="lw-switch" role="radiogroup" aria-label="Show">
+                        <span class="lw-knob" aria-hidden="true"></span>
+                        <button type="button" role="radio" data-f="all" aria-checked="true">All</button>
+                        <button type="button" role="radio" data-f="pro" aria-checked="false"><i class="seal pro" aria-hidden="true"></i>Proficient</button>
+                        <button type="button" role="radio" data-f="fam" aria-checked="false"><i class="seal fam" aria-hidden="true"></i>Familiar</button>
+                    </div>
+                    <label class="fw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="ledgerFind" placeholder="Find a skill…" aria-label="Find a skill" autocomplete="off"><small id="ledgerHits" aria-live="polite"></small></label>
+                </div>
+            </header>
+            <div class="fw-body">
+                            <div class="ledger" id="skillLedger">
+                                <div class="lg-head" aria-hidden="true">
+                                    <span class="lg-th cat">The ledger</span>
+                                    <span class="lg-th pro"><i class="seal pro"></i><b>Proficient</b><small>Tools I reach for first and ship with</small></span>
+                                    <span class="lg-th fam"><i class="seal fam"></i><b>Familiar</b><small>Used in real projects, still sharpening</small></span>
+                                </div>
+                                <div class="lg-row" data-cat="backend" data-short="Backend">
+                                    <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div><h3>Backend &amp; APIs</h3><p>Services, databases and real-time sync</p></div></div>
+                                    <button class="lg-cell pro" type="button" data-slot="1" aria-label="I: Backend and APIs, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">I</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Python</span><span class="chip strong">Flask</span><span class="chip strong">PostgreSQL</span><span class="chip strong">REST APIs</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="2" aria-label="II: Backend and APIs, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">II</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">SQLAlchemy</span><span class="chip">WebSockets</span><span class="chip">Celery &amp; Redis</span><span class="chip">Node.js</span></span></button>
+                                </div>
+                                <div class="lg-row" data-cat="frontend" data-short="Frontend">
+                                    <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span><div><h3>Frontend &amp; 3D</h3><p>Interfaces, PWAs and interactive scenes</p></div></div>
+                                    <button class="lg-cell pro" type="button" data-slot="3" aria-label="III: Frontend and 3D, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">III</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">JavaScript</span><span class="chip strong">TypeScript</span><span class="chip strong">HTML &amp; CSS</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="4" aria-label="IV: Frontend and 3D, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">IV</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></span></button>
+                                </div>
+                                <div class="lg-row" data-cat="ai" data-short="Applied AI">
+                                    <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Applied AI &amp; Automation</h3><p>LLMs, vision and automated workflows inside real apps</p></div></div>
+                                    <button class="lg-cell pro" type="button" data-slot="5" aria-label="V: Applied AI and Automation, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">V</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Ollama</span><span class="chip strong">RAG</span><span class="chip strong">OpenCV</span><span class="chip strong">Gemini API</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="6" aria-label="VI: Applied AI and Automation, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VI</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">PyTorch</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">Celery Pipelines</span><span class="chip">Playwright</span></span></button>
+                                </div>
+                                <div class="lg-row" data-cat="mobile" data-short="Mobile &amp; IoT">
+                                    <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></span><div><h3>Mobile, Desktop &amp; IoT</h3><p>Cross-platform apps and embedded devices</p></div></div>
+                                    <button class="lg-cell pro" type="button" data-slot="7" aria-label="VII: Mobile, Desktop and IoT, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">VII</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Flutter</span><span class="chip strong">Dart</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="8" aria-label="VIII: Mobile, Desktop and IoT, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VIII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Kotlin</span><span class="chip">PyWebView</span><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">Unity &amp; C#</span></span></button>
+                                </div>
+                                <div class="lg-row" data-cat="analytics" data-short="Data">
+                                    <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="9" width="3" height="9" rx=".5"/></svg></span><div><h3>Data &amp; Analytics</h3><p>The foundation: analysis, reporting, dashboards</p></div></div>
+                                    <button class="lg-cell pro" type="button" data-slot="9" aria-label="IX: Data and Analytics, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">IX</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">SQL</span><span class="chip strong">Pandas</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="10" aria-label="X: Data and Analytics, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">X</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span></span></button>
+                                </div>
+                                <div class="lg-row" data-cat="tools" data-short="Tooling">
+                                    <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></span><div><h3>Tooling &amp; DevOps</h3><p>Shipping, testing and running it</p></div></div>
+                                    <button class="lg-cell pro" type="button" data-slot="11" aria-label="XI: Tooling and DevOps, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">XI</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Git</span><span class="chip strong">GitHub</span><span class="chip strong">Docker</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="12" aria-label="XII: Tooling and DevOps, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">XII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">pytest</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Cloudflare Tunnel</span></span></button>
+                                </div>
+                            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ THE ARCHIVE: a card catalogue of every other project ═══════════ -->
+    <div class="fw-overlay time-exempt" id="archiveWin" aria-hidden="true">
+        <div class="fw archive-win" role="dialog" aria-modal="true" aria-labelledby="awTitle">
+            <button type="button" class="fw-x" aria-label="Close the archive">&times;</button>
+            <header class="fw-head">
+                <p class="fw-eyebrow"><i aria-hidden="true"></i>Card catalogue</p>
+                <h2 id="awTitle">The Archive</h2>
+                <p class="fw-sub">Long-term work, coursework and experiments. Open any card for its full case file.</p>
+                <div class="fw-tools">
+                    <div class="aw-tabs" role="tablist" aria-label="Archive categories" id="archiveTabs">
+                        <button type="button" class="archive-tab" role="tab" data-cat="all" aria-selected="true">All <span class="count"></span></button>
+                        <button type="button" class="archive-tab" role="tab" data-cat="longterm" aria-selected="false" tabindex="-1">Long-Term <span class="count"></span></button>
+                        <button type="button" class="archive-tab" role="tab" data-cat="academic" aria-selected="false" tabindex="-1">Academic <span class="count"></span></button>
+                        <button type="button" class="archive-tab" role="tab" data-cat="casual" aria-selected="false" tabindex="-1">Casual <span class="count"></span></button>
+                    </div>
+                    <label class="fw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="archiveFind" placeholder="Search projects…" aria-label="Search the archive" autocomplete="off"></label>
+                </div>
+            </header>
+            <div class="fw-body">
+                <ol class="aw-list" id="archiveList"></ol>
+                <p class="aw-empty" id="archiveEmpty" hidden>No project matches that search.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- ═══════════ MY BADGES (Credly badges, served locally) ═══════════ -->
     <div class="modal-overlay badge-overlay" id="badgeOverlay" aria-hidden="true">
