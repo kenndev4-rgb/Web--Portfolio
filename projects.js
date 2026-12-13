@@ -810,61 +810,65 @@ window.PROJECTS = [
 },
 {
   id: 'aletheia',
-  title: 'Aletheia: Visual Novel',
-  short: 'Aletheia',
+  title: 'LETHE: Visual Novel',
+  short: 'LETHE',
+  tagline: 'a visual novel · Kendlelight',
+  byline: 'A game by K. Enn · Kendlelight',
   category: 'longterm',
   status: 'In Progress',
-  glyph: 'Al',
+  glyph: 'Le',
   progress: 38,
-  pitch: 'A psychological-romance visual novel where the horror lives in the interface: the dialogue box, the menus and the title quietly break depending on how much of her you uncover.',
-  overview: 'The player courts "Lethe" (Greek for oblivion), whose real name is Aletheia (Greek for truth). Three hidden meters (Affinity, Dread and Fixation) feed a single resolver that picks one of seven endings, and each dark ending breaks a different part of the interface. A save that persists across playthroughs means she remembers: the title screen changes to reflect the last ending, and its letters drift from LETHE toward ALETHEIA. It runs on a fully custom C# engine in Unity 6.5 with a bespoke scripting language, and one codebase produces four pitch builds.',
+  next: { label: 'Steam demo', detail: 'Final hand-drawn art and audio for the Vertical Slice, then a Coming Soon page and the demo.' },
+  pitch: 'A psychological romance set over one summer: a part-time job at the store at the edge of a lake town, and a quiet girl who comes in on the night shift for tea. A horror story disguised as a romance, and the disguise is sincere.',
+  overview: 'Summer vacation, a job on the night shift, and a girl who buys tea and a lighter, always with exact change, and says she lives in the old house at the point. Under the story is a fully custom engine in Unity 6.5: a hand-written scripting language and parser, a dialogue runner that keeps three hidden meters, one resolver that chooses among seven endings, and a save that persists across playthroughs, so the game remembers you. The Vertical Slice (four chapters, about fifty minutes) is content-complete and on its way to a Steam demo.',
   features: [
-    'Seven endings from one resolver grid over three hidden meters',
-    'Four dialogue-box text modes (normal, scribble, choked, dead) and a "grammar-break" effects kit',
-    'Title menu that remembers: seven identities, including a hand-drawn decay that plays while idle',
-    'Custom URP shader that glitches only her figure (warp, datamosh, RGB split)',
+    'Three hidden meters feed a single resolver; only the resolver ever chooses one of the seven endings',
+    'A save that persists across playthroughs: the game remembers you, and its title screen shows it',
     'Custom .vnscript language parsed by a hand-written engine, with no Naninovel, Fungus or Ink',
-    'Build profiles: one word switches between Prototype, First Playable, Vertical Slice and Full'
+    '"Still Water" UI: every panel is a pane of lake water that softly blurs the scene behind it, on custom shaders',
+    'Build profiles: one word switches between Prototype, First Playable, Vertical Slice and Full, each with isolated saves',
+    'An interactive phone, a living title page, an opening sequence and a credits roll, all driven from plain-text story files'
   ],
   stack: {
     'Engine':   ['Unity 6.5', 'URP 2D', 'C#', 'TextMeshPro', 'uGUI'],
-    'Systems':  ['Custom .vnscript parser', 'DialogueRunner', 'MetaSave (cross-run memory)'],
-    'Graphics': ['Custom HLSL shader', 'Post-processing'],
+    'Systems':  ['Custom .vnscript parser', 'DialogueRunner', 'Ending resolver', 'MetaSave (cross-run memory)'],
+    'Graphics': ['Custom HLSL shaders', 'Post-processing'],
     'Tooling':  ['Git', 'PowerShell validator', 'Editor scene builder']
   },
   langs: [['C#', 78], ['.vnscript', 22]],
   metrics: [
     { label: 'Endings', value: '7' },
-    { label: 'Chapters written', value: '4' },
-    { label: 'C# lines', value: '~8.3k' },
-    { label: 'Commits', value: '41' }
+    { label: 'Chapters in the slice', value: '4' },
+    { label: 'C# files', value: '61' },
+    { label: 'Minutes, warm path', value: '~50' }
   ],
   flow: {
     nodes: [
-      { id: 'script', label: '.vnscript Files', col: 0, detail: 'Story written in a custom scripting language.' },
+      { id: 'script', label: '.vnscript Files', col: 0, detail: 'Every line of the story, written in a custom scripting language.' },
       { id: 'parser', label: 'ScriptParser', col: 1, detail: 'Builds a command list and label map.' },
-      { id: 'runner', label: 'DialogueRunner', col: 2, detail: 'Coroutine loop holding meters, flags and memory.' },
-      { id: 'ui', label: 'UI · Characters · FX', col: 3, detail: 'Dialogue box modes, sprites, shader glitches, audio.' },
-      { id: 'resolver', label: 'Ending Resolver', col: 3, detail: 'Affinity / Dread / Fixation → 1 of 7 endings.' },
-      { id: 'meta', label: 'MetaSave', col: 4, detail: 'Cross-playthrough memory that rewrites the title screen.' }
+      { id: 'runner', label: 'DialogueRunner', col: 2, detail: 'The loop that holds the meters, flags and memory.' },
+      { id: 'ui', label: 'UI · Characters · FX', col: 3, detail: 'The Still Water dialogue box, sprites, effects and audio.' },
+      { id: 'resolver', label: 'Ending Resolver', col: 3, detail: 'Three hidden meters in, one of seven endings out.' },
+      { id: 'meta', label: 'MetaSave', col: 4, detail: 'Cross-playthrough memory that changes the title screen.' }
     ],
     edges: [['script','parser'],['parser','runner'],['runner','ui'],['runner','resolver'],['resolver','meta'],['meta','ui']]
   },
   timeline: [
     { date: '4 Jul 2026', label: 'Custom engine and scene builder' },
-    { date: '5–6 Jul', label: 'Seven-ending system and build profiles' },
-    { date: '7 Jul', label: 'Title decay and custom figure shader' },
-    { date: '9–10 Jul', label: 'Vertical Slice re-routed to the Good path' },
-    { date: '11–13 Jul', label: 'Chapters 1–4 in game, UI shell, art imports' }
+    { date: '5–6 Jul', label: 'Ending resolver and build profiles' },
+    { date: '11–13 Jul', label: 'Chapters 1–4 in game, UI shell' },
+    { date: '8 Dec', label: 'Still Water UI, living title page, opening sequence' },
+    { date: '9 Dec', label: 'Two weeks of daily life before she walks in; first audio pass' },
+    { date: '10 Dec', label: 'Credits roll and the scene after them' }
   ],
   roadmap: [
     { key: 'T0', label: 'Shader include and branding', done: false },
-    { key: 'T1', label: 'UI shell (save, load, log, config)', done: true },
+    { key: 'T1', label: 'UI shell (save, load, log, settings)', done: true },
     { key: 'T2', label: 'Final art, audio and fonts', done: false },
-    { key: 'T3', label: 'Chapters 5+ and reworked dark endings', done: false },
-    { key: 'T4', label: 'Mini-games and optional Live2D', done: false },
+    { key: 'T3', label: 'Chapters 5 and beyond', done: false },
+    { key: 'T4', label: 'Optional systems', done: false },
     { key: 'T5', label: 'QA, save migration, accessibility', done: false },
-    { key: 'T6', label: 'Steam / itch.io release and content rating', done: false }
+    { key: 'T6', label: 'Steam demo and release', done: false }
   ],
   source: { type: 'folder', path: 'C:\\Personal_Projects\\Visual_Novel', updatePending: false },
   widget: 'resolver'

@@ -1,0 +1,62 @@
+/* ════════════════════════════════════════════════════════════════════
+   HOURS: the light over the lake. The same tokens, three times of day.
+   Night is the default in style.css; day and dusk remap it here.
+   Taken from the scene-light presets of the game's own UI:
+   plain lake teal by day, dusk plum, night blue.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── Day: a pale mist field, deep lake ink on it ── */
+[data-hour="day"] {
+  --paper: #F4EDE0; --paper-2: #EAE1D1; --paper-3: #FAF6EE; --paper-rgb: 244, 237, 224;
+  --paper-ink: #2A251E; --paper-ink-rgb: 42, 37, 30; --paper-head: #1B1712; --paper-accent: #2F6E75; --paper-accent-rgb: 47, 110, 117;
+  --jr-shade: rgba(40, 52, 60, .34);
+  --bg: #E3EAEA; --bg-2: #D8E2E3; --bg-3: #EEF2F1; --bg-rgb: 227, 234, 234;
+  --ink: #1E2B31; --ink-soft: rgba(30, 43, 49, .80); --ink-faint: rgba(30, 43, 49, .58); --head: #13212A; --ink-rgb: 30, 43, 49;
+  --glass-rgb: 250, 252, 251; --glass-a: .58; --glass-deep-a: .9;
+  --line: rgba(30, 43, 49, .13); --line-strong: rgba(30, 43, 49, .26); --rim: rgba(255, 255, 255, .9);
+  --accent: #2F6E75; --accent-deep: #1F5157; --accent-rgb: 47, 110, 117; --on-accent: #F7F8F6;
+  --lilac: #6E5585; --ember: #B5651D; --lily: #B02A42; --petal: #C9A3B5;
+  --shadow: rgba(40, 62, 72, .22); --glow-a: .0;
+  --veil: linear-gradient(90deg, rgba(238, 243, 241, .84) 0%, rgba(238, 243, 241, .55) 38%, rgba(238, 243, 241, 0) 68%);
+  --veil-low: linear-gradient(0deg, rgba(227, 234, 234, .9), rgba(227, 234, 234, 0) 30%);
+  --blob-1: rgba(127, 183, 187, .30); --blob-2: rgba(255, 255, 255, .7); --blob-3: rgba(156, 127, 176, .14);
+  --grain-a: .035;
+  color-scheme: light;
+}
+
+/* ── Dusk: plum water, ember light ── */
+[data-hour="dusk"] {
+  --paper: #EDDCBF; --paper-2: #E2CFAE; --paper-3: #F4E7D0; --paper-rgb: 237, 220, 191;
+  --paper-ink: #33261A; --paper-ink-rgb: 51, 38, 26; --paper-head: #22180F; --paper-accent: #9A4820; --paper-accent-rgb: 154, 72, 32;
+  --jr-shade: rgba(28, 12, 20, .55);
+  --bg: #130D18; --bg-2: #1A1221; --bg-3: #22182B; --bg-rgb: 19, 13, 24;
+  --ink: #F4EBE6; --ink-soft: rgba(244, 235, 230, .78); --ink-faint: rgba(244, 235, 230, .52); --head: #FBF3EE; --ink-rgb: 244, 235, 230;
+  --glass-rgb: 45, 34, 48; --glass-a: .56; --glass-deep-a: .9;
+  --line: rgba(244, 235, 230, .12); --line-strong: rgba(244, 235, 230, .24); --rim: rgba(255, 236, 220, .14);
+  --accent: #E9A15B; --accent-deep: #B5713A; --accent-rgb: 233, 161, 91; --on-accent: #1A0F12;
+  --lilac: #B58BC9; --ember: #E9A15B; --lily: #D04A62; --petal: #E3B9CF;
+  --shadow: rgba(0, 0, 0, .5);
+  --veil: linear-gradient(90deg, rgba(18, 10, 22, .72) 0%, rgba(18, 10, 22, .4) 40%, rgba(18, 10, 22, 0) 70%);
+  --veil-low: linear-gradient(0deg, rgba(19, 13, 24, .95), rgba(19, 13, 24, 0) 32%);
+  --blob-1: rgba(233, 161, 91, .13); --blob-2: rgba(156, 127, 176, .16); --blob-3: rgba(196, 49, 75, .06);
+  --grain-a: .05;
+  color-scheme: dark;
+}
+
+/* ── Night: deep blue water, moonlight ── (the defaults in style.css, restated so the hour is explicit) */
+[data-hour="night"] {
+  --accent: #7FB7BB; --accent-deep: #3E7F86; --accent-rgb: 127, 183, 187;
+  color-scheme: dark;
+}
+
+/* the hour button shows the hour you are in */
+.hour-toggle svg { display: none; }
+.hour-toggle[data-hour="day"] .ht-day,
+.hour-toggle[data-hour="dusk"] .ht-dusk,
+.hour-toggle[data-hour="night"] .ht-night,
+.hour-toggle:not([data-hour]) .ht-night { display: block; }
+
+/* while the hour changes, colours ease instead of snapping */
+.hour-shift body, .hour-shift .glass, .hour-shift .navbar, .hour-shift .section-title, .hour-shift .chip, .hour-shift .hero-veil {
+  transition: background-color 1.2s ease, color 1.2s ease, border-color 1.2s ease, background 1.2s ease !important;
+}

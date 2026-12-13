@@ -7,9 +7,14 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PALETTE = ['#C8203F', '#FF8FB8', '#6E0B1E', '#FFC1D6', '#A3142F', '#5A4A52'];
-  var PALETTE_INV = ['#2F63C8', '#6CC4EE', '#1E3F94', '#CDEBFA', '#5B8FE0', '#5B6B82'];
-  function pal() { return document.documentElement.getAttribute('data-theme') === 'light' ? PALETTE_INV : PALETTE; }
+  // the language bars take their colours from the hour over the lake
+  var PALETTES = {
+    day:   ['#2F6E75', '#7A5E92', '#B5651D', '#4F8FA0', '#9E7A4E', '#5A6A70'],
+    dusk:  ['#E9A15B', '#B58BC9', '#7FB7BB', '#E3B9CF', '#C97B54', '#8D8296'],
+    night: ['#7FB7BB', '#9C7FB0', '#E9A15B', '#A9CFD6', '#5E8FB0', '#7D8895']
+  };
+  var PALETTE = PALETTES.night;
+  function pal() { return PALETTES[document.documentElement.getAttribute('data-hour')] || PALETTE; }
   var CAT_LABEL = { academic: 'Academic', casual: 'Casual', longterm: 'Long-Term' };
 
   function esc(s) {
@@ -61,12 +66,12 @@
     p.flow.edges.forEach(function (e) {
       var a = L.pos[e[0]], b = L.pos[e[1]];
       if (!a || !b) return;
-      s += '<line x1="' + (a.x + 4) + '" y1="' + (a.y + 4) + '" x2="' + (b.x + 4) + '" y2="' + (b.y + 4) + '" stroke="#6E0B1E" stroke-width="1"/>';
+      s += '<line x1="' + (a.x + 4) + '" y1="' + (a.y + 4) + '" x2="' + (b.x + 4) + '" y2="' + (b.y + 4) + '" style="stroke:var(--line-strong)" stroke-width="1"/>';
     });
     Object.keys(L.pos).forEach(function (id, i) {
       var q = L.pos[id];
       var pink = i === 0 || i === Object.keys(L.pos).length - 1;
-      s += '<circle cx="' + (q.x + 4) + '" cy="' + (q.y + 4) + '" r="' + (pink ? 3.2 : 2.4) + '" fill="' + (pink ? '#FF8FB8' : '#C8203F') + '"' + (pink ? ' style="filter:drop-shadow(0 0 3px #FF8FB8)"' : '') + '/>';
+      s += '<circle cx="' + (q.x + 4) + '" cy="' + (q.y + 4) + '" r="' + (pink ? 3.2 : 2.4) + '" style="fill:var(' + (pink ? '--ink' : '--accent') + ')' + (pink ? ';filter:drop-shadow(0 0 3px var(--accent))' : '') + '"/>';
     });
     return s + '</svg>';
   }
@@ -90,7 +95,7 @@
   function renderArchitecture(p, el) {
     var L = layout(p.flow);
     var svg = '<svg class="arch-svg" viewBox="0 0 ' + L.W + ' ' + (L.H + 30) + '" role="img" aria-label="Architecture diagram of ' + esc(p.title) + '">';
-    svg += '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#A3142F"/></marker></defs>';
+    svg += '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" style="fill:var(--accent)"/></marker></defs>';
     p.flow.edges.forEach(function (e, i) {
       var a = L.pos[e[0]], b = L.pos[e[1]];
       if (!a || !b) return;
@@ -172,7 +177,7 @@
     var right = '';
     if (p.roadmap) {
       var C = 2 * Math.PI * 40, prog = p.progress || 0;
-      right = '<div><div class="ring-wrap"><svg viewBox="0 0 100 100" aria-label="' + prog + '% complete"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8203F"/><stop offset="1" stop-color="#FF8FB8"/></linearGradient></defs>' +
+      right = '<div><div class="ring-wrap"><svg viewBox="0 0 100 100" aria-label="' + prog + '% complete"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent-deep)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient></defs>' +
         '<circle class="rt" cx="50" cy="50" r="40"/><circle class="rf" cx="50" cy="50" r="40" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" data-off="' + (C * (1 - prog / 100)) + '"/>' +
         '<text x="50" y="58" text-anchor="middle">' + prog + '%</text></svg><div><h4 class="ov-h" style="margin:0">Estimated progress</h4><p class="hint" style="margin:0">Remaining milestones on the roadmap</p></div></div>' +
         '<ul class="roadmap">' + p.roadmap.map(function (r) { return '<li class="' + (r.done ? 'done' : '') + '"><b>' + esc(r.key) + '</b>' + esc(r.label) + '<span class="tick">' + (r.done ? '✓ done' : 'open') + '</span></li>'; }).join('') + '</ul></div>';
@@ -243,11 +248,8 @@
     requestAnimationFrame(function () { lb.classList.add('on'); lb.querySelector('.ld-x').focus(); });
   }
 
-  function renderEmptyDemo(p, el) {   // no recording yet: a stopped clock and what comes next
-    var ticks = '';
-    for (var i = 0; i < 12; i++) { var a = i * 30 * Math.PI / 180; ticks += '<line x1="' + (Math.sin(a) * 38).toFixed(1) + '" y1="' + (-Math.cos(a) * 38).toFixed(1) + '" x2="' + (Math.sin(a) * (i % 3 ? 34 : 31)).toFixed(1) + '" y2="' + (-Math.cos(a) * (i % 3 ? 34 : 31)).toFixed(1) + '"/>'; }
-    el.innerHTML = '<div class="ld-empty"><svg class="ld-empty-clock" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="o" r="45"/><circle class="i" r="41"/>' + ticks +
-      '<line class="m" x1="0" y1="4" x2="0" y2="-28"/><line class="h" x1="0" y1="0" x2="17" y2="7"/><circle class="hub" r="3.6"/></svg>' +
+  function renderEmptyDemo(p, el) {   // no recording yet: still water, and what comes next
+    el.innerHTML = '<div class="ld-empty">' + stillSvg('ld-empty-still') +
       '<div><h5>Live demo not yet available</h5><p>' + (p.next ? 'Next step: <b>' + esc(p.next.label) + '</b>' + (p.next.detail ? ' · ' + esc(p.next.detail) : '') + '. ' : '') +
       'A real recording will appear here once it is ready. Until then, the architecture and timeline above and below tell the story.</p></div></div>';
   }
@@ -256,17 +258,10 @@
      (art, pitch, ledger, tags). Below: About, Architecture, Tech Stack and Timeline, with a sidebar. */
   var RN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'];
   function rn(i) { return RN[i] || String(i + 1); }
-  function sound() { return window.Theme && Theme.sound; }
-  function clockSvg(cls) {   // a stopped clock: rim, ticks, hands; its second hand only twitches
-    var t = '';
-    for (var i = 0; i < 60; i++) {
-      var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 41 : 37;
-      t += '<line class="' + (i % 5 ? 'tk' : 'tk5') + '" x1="' + (Math.sin(a) * 44).toFixed(2) + '" y1="' + (-Math.cos(a) * 44).toFixed(2) + '" x2="' + (Math.sin(a) * r1).toFixed(2) + '" y2="' + (-Math.cos(a) * r1).toFixed(2) + '"/>';
-    }
-    var nums = '';
-    for (var k = 0; k < 12; k++) { var b = k * 30 * Math.PI / 180; nums += '<text x="' + (Math.sin(b) * 30).toFixed(2) + '" y="' + (-Math.cos(b) * 30 + 2.6).toFixed(2) + '">' + RN[(k + 11) % 12] + '</text>'; }
-    return '<svg class="' + cls + '" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="o" r="48"/><circle class="i" r="45.5"/>' + t + nums +
-      '<line class="h" x1="0" y1="2" x2="13" y2="-9"/><line class="m" x1="0" y1="3" x2="-5" y2="-33"/><g class="s"><line x1="0" y1="7" x2="0" y2="-38"/></g><circle class="hub" r="2.4"/></svg>';
+  function stillSvg(cls) {   // still water: a drop hanging over three rings that wait for it
+    return '<svg class="' + cls + '" viewBox="-50 -50 100 100" aria-hidden="true">' +
+      '<g class="rings"><ellipse rx="44" ry="11" cy="24"/><ellipse rx="30" ry="7.5" cy="24"/><ellipse rx="16" ry="4" cy="24"/></g>' +
+      '<path class="drop" d="M0 -40c5.2 7.2 8.2 12.4 8.2 16.4a8.2 8.2 0 0 1-16.4 0C-8.2 -27.6 -5.2 -32.8 0 -40z"/></svg>';
   }
   function slideList(p) {
     var m = p.media, out = [];
@@ -279,7 +274,7 @@
     var live = slides.length > 0;
     var inner;
     if (!live) {
-      inner = '<div class="vg-slide vg-dormant on"><div class="vg-dormant-map">' + miniDiagram(p, true) + '</div>' + clockSvg('vg-dclock') +
+      inner = '<div class="vg-slide vg-dormant on"><div class="vg-dormant-map">' + miniDiagram(p, true) + '</div>' + stillSvg('vg-dclock') +
         '<div class="vg-dtext"><small>Live demo</small><h5>Not yet available</h5><p>' +
         (p.next ? 'Next step: <b>' + esc(p.next.label) + '</b>' + (p.next.detail ? '. ' + esc(p.next.detail) : '') : 'A real recording will appear here once it is ready.') + '</p></div></div>';
     } else {
@@ -321,7 +316,7 @@
       art = '<span class="vg-trio"><span class="vg-trio-bg" style="background-image:url(&quot;' + esc(sh[0]) + '&quot;)"></span>' +
         q.map(function (u, k) { return '<span class="vg-trio-ph ld-phone p' + k + '"><img src="' + esc(u) + '" alt="" decoding="async"></span>'; }).join('') + '</span>';
     }
-    else art = '<span class="vg-plate">' + clockSvg('vg-pclock') + '<b>' + esc(p.glyph) + '</b></span>';
+    else art = '<span class="vg-plate">' + stillSvg('vg-pclock') + '<b>' + esc(p.glyph) + '</b></span>';
     var tl = p.timeline || [], built = tl.length ? esc(tl[0].date) + (tl.length > 1 ? ' → ' + esc(tl[tl.length - 1].date) : '') : '—';
     var layers = Object.keys(p.stack), techs = layers.reduce(function (n, k) { return n + p.stack[k].length; }, 0);
     var prog = p.progress != null ? p.progress : (p.status === 'Completed' ? 100 : null);
@@ -342,7 +337,7 @@
       '<button type="button" class="vg-act ghost" data-go="overview"><span>Read about it</span><i aria-hidden="true">↓</i></button></div></aside>';
   }
   function secHead(n, title, sub) {   // a numeral in a turning gear medallion, the title, a short line under it, and a rule that draws itself
-    return '<header class="vg-sh"><span class="vg-medal" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#kc-mark-line"/></svg><em>' + n + '</em></span>' +
+    return '<header class="vg-sh"><span class="vg-medal" aria-hidden="true"><svg viewBox="-50 -50 100 100"><use href="#lt-rings"/></svg><em>' + n + '</em></span>' +
       '<span class="vg-sh-t"><h4>' + title + '</h4><small>' + sub + '</small></span><span class="vg-rule" aria-hidden="true"></span></header>';
   }
   function sideHTML(p) {
@@ -378,7 +373,6 @@
       if (count)count.textContent = rn(k) + ' / ' + rn(slides.length - 1);
       if (cap) cap.innerHTML = '<b>' + esc(s.title) + '</b>' + (s.caption ? '<span>' + esc(s.caption) + '</span>' : '');
       if (!reduceMotion) { th.classList.remove('sweep'); void th.offsetWidth; th.classList.add('sweep'); }
-      if (user && sound()) sound().tick(0.5);
       if (s.video && !reduceMotion) { var v = video(); if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     }
     function loop(now) {

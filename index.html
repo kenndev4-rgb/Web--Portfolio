@@ -1,414 +1,327 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-hour="night">
 <head>
     <meta charset="UTF-8">
-    <script>try{if(localStorage.getItem('kc-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+    <script>(function(){var h,d=new Date(),m=d.getHours()*60+d.getMinutes();h=m>=360&&m<1020?'day':m>=1020&&m<1170?'dusk':'night';try{var s=(localStorage.getItem('lt-hour')||'').split('|');if(/^(day|dusk|night)$/.test(s[0])&&!(+s[1]&&Date.now()-+s[1]>432e5))h=s[0];if(localStorage.getItem('kc-quick')==='1')document.documentElement.classList.add('calm');}catch(e){}document.documentElement.setAttribute('data-hour',h);document.documentElement.classList.add('js');})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kenneth Cueto, Software Developer focused on applied AI and automation. Builds complete, local-first apps across web, mobile and desktop: Flask and PostgreSQL backends, React/TypeScript and Flutter frontends, on-device LLMs, computer vision and automated workflows.">
-    <meta name="theme-color" content="#070507">
+    <meta name="theme-color" content="#0A1019">
     <title>Kenneth Cueto · Software Developer, Applied AI &amp; Automation</title>
     <link rel="canonical" href="https://kenndev4-rgb.github.io/Web--Portfolio/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kenneth Cueto">
     <meta property="og:title" content="Kenneth Cueto · Software Developer, Applied AI &amp; Automation">
-    <meta property="og:description" content="Freelance software developer building complete apps across web, mobile and desktop, with AI and automation built in.">
+    <meta property="og:description" content="Software developer building complete apps across web, mobile and desktop, with AI and automation built in.">
     <meta property="og:url" content="https://kenndev4-rgb.github.io/Web--Portfolio/">
     <meta property="og:image" content="https://kenndev4-rgb.github.io/Web--Portfolio/static/img/og-card.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Kenneth Cueto's portfolio: a crimson clock face with his name and title">
+    <meta property="og:image:alt" content="Kenneth Cueto's portfolio: his name over a still lake at dusk">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://kenndev4-rgb.github.io/Web--Portfolio/static/img/og-card.png">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='46' fill='%23070507' stroke='%23D7263D' stroke-width='6'/%3E%3Ccircle r='36' fill='none' stroke='%23D9A520' stroke-width='2'/%3E%3Cpath d='M0 0L-20 -16' stroke='%23D9A520' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M0 0L13 -30' stroke='%23EDE3DC' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle r='7' fill='%23D7263D'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1422'/%3E%3Cpath d='M44 10v40' stroke='%23E6EEF4' stroke-opacity='.16' stroke-width='3'/%3E%3Cpath d='M32 9c5 7 8 12 8 16a8 8 0 0 1-16 0c0-4 3-9 8-16z' fill='%23E6EEF4'/%3E%3Cellipse cx='32' cy='46' rx='17' ry='4.6' fill='none' stroke='%237FB7BB' stroke-width='2.4'/%3E%3Cellipse cx='32' cy='46' rx='8' ry='2' fill='none' stroke='%23E6EEF4' stroke-width='2'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="light.css">
+    <link rel="stylesheet" href="hours.css">
 </head>
 <body>
-    <!-- ═══════════ Shared SVG: the clock mark, gears and the bullet (original artwork) ═══════════ -->
+    <!-- ═══════════ Shared SVG: the drop, the rings, the paper boat (original artwork) ═══════════ -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <defs>
-            <path id="kcSpikes" d="M-4.19 -34.75Q-2.74 -41.41 0 -48Q2.74 -41.41 4.19 -34.75ZM6.19 -34.45Q8.24 -37.61 10.87 -40.57Q11.67 -36.69 11.86 -32.93ZM13.75 -32.19Q18.33 -37.23 24 -41.57Q23.08 -34.49 21 -28ZM22.59 -26.74Q25.94 -28.45 29.7 -29.7Q28.45 -25.94 26.74 -22.59ZM28 -21Q34.49 -23.08 41.57 -24Q37.23 -18.33 32.19 -13.75ZM32.93 -11.86Q36.69 -11.67 40.57 -10.87Q37.61 -8.24 34.45 -6.19ZM34.75 -4.19Q41.41 -2.74 48 0Q41.41 2.74 34.75 4.19ZM34.45 6.19Q37.61 8.24 40.57 10.87Q36.69 11.67 32.93 11.86ZM32.19 13.75Q37.23 18.33 41.57 24Q34.49 23.08 28 21ZM26.74 22.59Q28.45 25.94 29.7 29.7Q25.94 28.45 22.59 26.74ZM21 28Q23.08 34.49 24 41.57Q18.33 37.23 13.75 32.19ZM11.86 32.93Q11.67 36.69 10.87 40.57Q8.24 37.61 6.19 34.45ZM4.19 34.75Q2.74 41.41 0 48Q-2.74 41.41 -4.19 34.75ZM-6.19 34.45Q-8.24 37.61 -10.87 40.57Q-11.67 36.69 -11.86 32.93ZM-13.75 32.19Q-18.33 37.23 -24 41.57Q-23.08 34.49 -21 28ZM-22.59 26.74Q-25.94 28.45 -29.7 29.7Q-28.45 25.94 -26.74 22.59ZM-28 21Q-34.49 23.08 -41.57 24Q-37.23 18.33 -32.19 13.75ZM-32.93 11.86Q-36.69 11.67 -40.57 10.87Q-37.61 8.24 -34.45 6.19ZM-34.75 4.19Q-41.41 2.74 -48 0Q-41.41 -2.74 -34.75 -4.19ZM-34.45 -6.19Q-37.61 -8.24 -40.57 -10.87Q-36.69 -11.67 -32.93 -11.86ZM-32.19 -13.75Q-37.23 -18.33 -41.57 -24Q-34.49 -23.08 -28 -21ZM-26.74 -22.59Q-28.45 -25.94 -29.7 -29.7Q-25.94 -28.45 -22.59 -26.74ZM-21 -28Q-23.08 -34.49 -24 -41.57Q-18.33 -37.23 -13.75 -32.19ZM-11.86 -32.93Q-11.67 -36.69 -10.87 -40.57Q-8.24 -37.61 -6.19 -34.45Z"/>
-            <path id="kcTicks" d="M0 -33.5L0 -28.5M16.75 -29.01L15.25 -26.41M29.01 -16.75L26.41 -15.25M33.5 0L28.5 0M29.01 16.75L26.41 15.25M16.75 29.01L15.25 26.41M0 33.5L0 28.5M-16.75 29.01L-15.25 26.41M-29.01 16.75L-26.41 15.25M-33.5 0L-28.5 0M-29.01 -16.75L-26.41 -15.25M-16.75 -29.01L-15.25 -26.41"/>
-            <path id="kcGearPath" fill-rule="evenodd" d="M1.88 -40.96L6.27 -47.59L12.42 -46.36L13.94 -38.56L22.1 -34.53L29.22 -38.08L33.94 -33.94L31.35 -26.42L36.41 -18.85L44.35 -18.37L46.36 -12.42L40.36 -7.21L40.96 1.88L47.59 6.27L46.36 12.42L38.56 13.94L34.53 22.1L38.08 29.22L33.94 33.94L26.42 31.35L18.85 36.41L18.37 44.35L12.42 46.36L7.21 40.36L-1.88 40.96L-6.27 47.59L-12.42 46.36L-13.94 38.56L-22.1 34.53L-29.22 38.08L-33.94 33.94L-31.35 26.42L-36.41 18.85L-44.35 18.37L-46.36 12.42L-40.36 7.21L-40.96 -1.88L-47.59 -6.27L-46.36 -12.42L-38.56 -13.94L-34.53 -22.1L-38.08 -29.22L-33.94 -33.94L-26.42 -31.35L-18.85 -36.41L-18.37 -44.35L-12.42 -46.36L-7.21 -40.36ZM12.69 2.84L32.68 9.4A34 34 0 0 1 19.03 28.17L6.62 11.19A13 13 0 0 0 12.69 2.84ZM1.22 12.94L1.16 33.98A34 34 0 0 1 -20.91 26.81L-8.6 9.75A13 13 0 0 0 1.22 12.94ZM-11.93 5.16L-31.96 11.6A34 34 0 0 1 -31.96 -11.6L-11.93 -5.16A13 13 0 0 0 -11.93 5.16ZM-8.6 -9.75L-20.91 -26.81A34 34 0 0 1 1.16 -33.98L1.22 -12.94A13 13 0 0 0 -8.6 -9.75ZM6.62 -11.19L19.03 -28.17A34 34 0 0 1 32.68 -9.4L12.69 -2.84A13 13 0 0 0 6.62 -11.19ZM9 0A9 9 0 1 0 -9 0A9 9 0 1 0 9 0Z"/>
-            <!-- Inverse: the sword's blade, the astral band, frost for a held clock -->
-            <linearGradient id="kcBlade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9EC3E6"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E6F1FA"/><stop offset="1" stop-color="#7EA9D8"/></linearGradient>
-            <linearGradient id="kcAstral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9E0F7"/><stop offset=".45" stop-color="#5B8FE0"/><stop offset="1" stop-color="#2F63C8"/></linearGradient>
-            <pattern id="kcFrost" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity=".9"><path d="M10 54 L22 40 L20 30 M22 40 L32 38 M20 30 L28 22 M20 30 L12 24"/><path d="M44 12 L50 26 L62 30 M50 26 L46 36 M50 26 L56 18"/><path d="M40 50 L48 56 M44 53 L44 62 M44 53 L36 58"/></g><g fill="none" stroke="#7EC4E0" stroke-width=".7" opacity=".8"><path d="M2 8 L12 14 L8 22 M12 14 L20 10"/><path d="M54 44 L60 52 M57 48 L63 44"/></g></pattern>
-            <radialGradient id="kcFrostRad"><stop offset=".45" stop-color="#000"/><stop offset=".8" stop-color="#777"/><stop offset="1" stop-color="#FFF"/></radialGradient>
-            <mask id="kcFrostMask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#kcFrostRad)"/></mask>
+            <filter id="reflect" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency=".008 .07" numOctaves="2" seed="7"/>
+                <feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
         </defs>
-        <!-- the clock mark: a gothic dial, spiked bezel, hands at ten past ten to the hour -->
-        <symbol id="kc-mark" viewBox="-50 -50 100 100">
-            <use href="#kcSpikes" style="fill:var(--red-500)"/>
-            <circle r="34.5" style="fill:var(--ink-800);stroke:var(--red-400)" stroke-width="2.4"/>
-            <circle r="26.5" style="fill:none;stroke:var(--pink-400)" stroke-width=".9" opacity=".8"/>
-            <use href="#kcTicks" style="stroke:var(--text)" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
-            <path d="M0 2 L-15.5 -13 L-13 -15.5 Z" style="fill:var(--pink-400)"/>
-            <path d="M0 3 L7 -24.5 L10.5 -23.5 Z" style="fill:var(--heading)"/>
-            <circle r="5.2" style="fill:var(--red-400)"/>
-            <circle r="1.8" style="fill:var(--pink-300)"/>
+        <!-- the mark: a drop above still water, two rings where it will land -->
+        <symbol id="lt-drop" viewBox="0 0 64 64">
+            <path d="M32 6c5.5 7.6 8.6 13 8.6 17.3a8.6 8.6 0 0 1-17.2 0C23.4 19 26.5 13.6 32 6z" fill="currentColor"/>
+            <ellipse cx="32" cy="47" rx="18" ry="4.8" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
+            <ellipse cx="32" cy="47" rx="8.5" ry="2.1" fill="none" stroke="currentColor" stroke-width="2"/>
         </symbol>
-        <symbol id="kc-mark-line" viewBox="-50 -50 100 100">
-            <g fill="none" stroke="currentColor" stroke-width=".8">
-                <use href="#kcSpikes"/>
-                <circle r="34.5"/><circle r="26.5"/>
-                <use href="#kcTicks"/>
-                <path d="M0 2 L-15.5 -13 M0 3 L8.7 -24"/>
-                <circle r="5"/>
-            </g>
-        </symbol>
-        <symbol id="kc-gear" viewBox="-50 -50 100 100"><use href="#kcGearPath" style="fill:var(--red-500)"/></symbol>
-        <symbol id="kc-gear-line" viewBox="-50 -50 100 100"><use href="#kcGearPath" fill="none" stroke="currentColor" stroke-width=".9"/></symbol>
-        <!-- a brass round: casing, rim and ogive -->
-        <symbol id="kc-bullet" viewBox="-50 -50 100 100">
-            <path d="M-11 -6 C -11 -30, -4 -44, 0 -47 C 4 -44, 11 -30, 11 -6 Z" style="fill:var(--red-400)"/>
-            <rect x="-12" y="-7" width="24" height="44" rx="2" style="fill:var(--pink-400)"/>
-            <rect x="-14" y="36" width="28" height="7" rx="1.5" style="fill:var(--pink-300)"/>
-            <path d="M-12 4 H12" style="stroke:var(--ink-900)" stroke-width="1.6" opacity=".35"/>
+        <symbol id="lt-rings" viewBox="-50 -50 100 100">
+            <g fill="none" stroke="currentColor"><ellipse rx="46" ry="46" stroke-width=".6" opacity=".35"/><ellipse rx="34" ry="34" stroke-width=".8" opacity=".55"/><ellipse rx="22" ry="22" stroke-width="1"/><ellipse rx="10" ry="10" stroke-width="1.2"/></g>
         </symbol>
     </svg>
 
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Ambient layers: shadows that drift and pool (shadows.js), grain, the gunfire layer -->
-    <canvas id="shadowLayer" class="shadow-layer" aria-hidden="true"></canvas>
+    <!-- The opening: a name inks onto the dark, a line of light, one ripple; then the dark lifts off the lake -->
+    <div class="opening" id="opening" aria-hidden="true">
+        <div class="op-inner">
+            <p class="op-name" id="opName">Kenneth Cueto</p>
+            <span class="op-line"></span>
+            <span class="op-ring"></span>
+            <p class="op-sub">Software Developer · Applied AI &amp; Automation</p>
+        </div>
+    </div>
+
+    <!-- The deep water under the whole page: slow light, and a little grain -->
+    <div class="depths" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="grain" aria-hidden="true"></div>
-    <canvas id="fireLayer" class="fire-layer" aria-hidden="true"></canvas>
-    <div class="cur-dot" id="curDot" aria-hidden="true"><svg viewBox="-12 -12 24 24"><circle r="2.2"/><path d="M0 -10V-5M0 5V10M-10 0H-5M5 0H10"/></svg></div>
-    <div class="cur-ring" id="curRing" aria-hidden="true"><i class="cur-hand"></i><span>View</span></div>
-    <div class="time-veil" id="timeVeil" aria-hidden="true"><span class="tv-ring"></span></div>
-    <div class="time-sweep time-exempt" id="timeSweep" aria-hidden="true"></div>
-    <a class="time-status time-exempt" id="timeStatus" href="#skillsClock" role="status" aria-live="polite" hidden><svg class="ts-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ts-track" cx="18" cy="18" r="15"/><circle class="ts-fill" cx="18" cy="18" r="15" pathLength="100"/></svg><b class="ts-num"></b><span class="ts-name"></span><span class="ts-left"></span></a>
-    <div class="age-veil" id="ageVeil" aria-hidden="true"></div>
-    <div class="cast-banner time-exempt" id="castBanner" role="status" aria-live="polite"><span class="cb-ring" aria-hidden="true"></span><span class="cb-num"></span><span class="cb-name"></span></div>
+    <div class="cur-ring" id="curRing" aria-hidden="true"><i></i></div>
 
     <!-- ═══════════ NAVBAR ═══════════ -->
-    <header class="navbar" id="navbar">
+    <header class="navbar" id="navbar" data-tech="signal.js · decode() on hover · caret marks where you are">
         <a href="#hero" class="brand" aria-label="Kenneth Cueto, back to top">
-            <span class="brand-mark">
-                <svg class="brand-ring" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle class="ring-track" cx="24" cy="24" r="21"/>
-                    <circle class="ring-fill" id="ringFill" cx="24" cy="24" r="21" pathLength="100"/>
-                </svg>
-                <svg class="logo-mark" id="logoMark" viewBox="-50 -50 100 100" aria-hidden="true">
-                    <use href="#kcSpikes" class="lm-spikes"/>
-                    <circle r="34.5" class="lm-face"/>
-                    <use href="#kcTicks" class="lm-ticks"/>
-                    <g class="lm-hour" id="logoHour"><path d="M0 3 L-2.4 0 L0 -17 L2.4 0 Z"/></g>
-                    <g class="lm-min" id="logoMin"><path d="M0 4 L-1.6 0 L0 -27 L1.6 0 Z"/></g>
-                    <circle r="4.6" class="lm-hub"/>
-                </svg>
-            </span>
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#lt-drop"/></svg>
             <span class="brand-text"><b>Kenneth Cueto</b><small>Software Developer · AI &amp; Automation</small></span>
-            <span class="nav-chapter" id="navChapter" aria-hidden="true"></span>
         </a>
         <nav class="nav-links" aria-label="Primary" id="navLinks">
-            <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-            <a href="#hero" class="nav-link active"><i>I</i><span class="roll"><span data-t="Home">Home</span></span></a>
-            <a href="#about" class="nav-link"><i>II</i><span class="roll"><span data-t="About">About</span></span></a>
-            <a href="#skills" class="nav-link"><i>III</i><span class="roll"><span data-t="Skills">Skills</span></span></a>
-            <a href="#projects" class="nav-link"><i>IV</i><span class="roll"><span data-t="Projects">Projects</span></span></a>
-            <a href="#achievements" class="nav-link"><i>V</i><span class="roll"><span data-t="Credentials">Credentials</span></span></a>
-            <a href="#contact" class="nav-link"><i>VI</i><span class="roll"><span data-t="Contact">Contact</span></span></a>
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#achievements" class="nav-link">Credentials</a>
+            <a href="#contact" class="nav-link">Contact</a>
         </nav>
         <div class="nav-actions">
-            <button class="quick-toggle" type="button" aria-pressed="false" aria-label="Quick read: calm the effects and show a one-screen summary" title="Quick read"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.2"/><path d="M12 13.5V9.6M12 13.5l2.4 1.5M9.8 2.8h4.4M12 2.8v3.5M18.2 6.6l1.5-1.5"/></svg></button>
-            <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn clock sounds on">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="st-wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="st-mute" d="M16 9.6l5 5M21 9.6l-5 5"/></svg>
+            <button class="icon-btn quick-toggle" type="button" aria-pressed="false" aria-label="Read plainly: calm the effects and show a one-screen summary" title="Read plainly">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 11.5h16M4 16.5h10"/></svg>
             </button>
-            <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to Inverse, the light mode">
-                <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2Z"/><path class="tt-hand" d="M11 12.5V8.6M11 12.5l2.6 1.6"/></svg>
-                <svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M5.4 18.6l1.8-1.8M16.8 7.2l1.8-1.8"/><path class="tt-hand" d="M12 12V9.4M12 12l1.8 1"/></svg>
+            <button class="icon-btn flash-toggle" type="button" aria-pressed="false" aria-label="Reduce flashing: keep the slow effects, drop the ones that flash" title="Reduce flashing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.8 5.5 13.2h5.6L10 21.2l8.5-11h-5.8z"/><path class="ft-x" d="M4 4l16 16"/></svg></button>
+            <button class="icon-btn hour-toggle" type="button" aria-label="Change the hour">
+                <svg class="ht-day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="4"/><path d="M12 2.4v1.8M5.6 4.6l1.3 1.3M18.4 4.6l-1.3 1.3M3 10h1.8M19.2 10H21"/><path d="M3 17.5h18M6 20.5h12"/></svg>
+                <svg class="ht-dusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a5.5 5.5 0 0 1 11 0"/><path d="M3 15h18M5.5 18.2h13M8.5 21h7"/><path d="M12 4.5v2.2M5.4 7.6l1.5 1.4M18.6 7.6l-1.5 1.4"/></svg>
+                <svg class="ht-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 3.4A7 7 0 1 0 19.6 13 5.6 5.6 0 0 1 15.4 3.4Z"/><path d="M3 18h18M6 21h12"/></svg>
+                <span class="ht-label">Night</span>
             </button>
-            <a href="#contact" class="nav-cta"><span>Let's talk</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
-            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-                <span></span><span></span>
-            </button>
+            <a href="#contact" class="nav-cta word-link"><span>Let's talk</span></a>
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
         </div>
+        <span class="nav-progress" aria-hidden="true"><i id="navProgress"></i></span>
     </header>
-    <nav class="chapter-rail" id="chapterRail" aria-label="Chapters"><span class="cr-face" aria-hidden="true"></span><i class="cr-hand" id="chapterHand" aria-hidden="true"></i><span class="cr-hub" aria-hidden="true"></span></nav>
+    <nav class="depth-gauge" id="depthGauge" aria-label="Sections"></nav>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <div class="mn-links">
-            <a href="#hero"><i>I</i>Home</a>
-            <a href="#about"><i>II</i>About</a>
-            <a href="#skills"><i>III</i>Skills</a>
-            <a href="#projects"><i>IV</i>Projects</a>
-            <a href="#achievements"><i>V</i>Credentials</a>
-            <a href="#contact"><i>VI</i>Contact</a>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Credentials</a>
+            <a href="#contact">Contact</a>
         </div>
         <div class="mn-foot">
             <a href="mailto:kenn.dev4@gmail.com" class="mn-mail">kenn.dev4@gmail.com</a>
-            <div class="mn-actions"><button class="quick-toggle mn-quick" type="button" aria-pressed="false" aria-label="Quick read: calm the effects and show a one-screen summary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.2"/><path d="M12 13.5V9.6M12 13.5l2.4 1.5M9.8 2.8h4.4M12 2.8v3.5M18.2 6.6l1.5-1.5"/></svg></button><button class="sound-toggle mn-sound" type="button" aria-pressed="false" aria-label="Turn clock sounds on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="st-wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.6 7.6 0 0 1 0 10.4"/><path class="st-mute" d="M16 9.6l5 5M21 9.6l-5 5"/></svg></button><button class="theme-toggle mn-theme" type="button" aria-pressed="false" aria-label="Switch to Inverse, the light mode">
-                <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.5 3.2Z"/><path class="tt-hand" d="M11 12.5V8.6M11 12.5l2.6 1.6"/></svg>
-                <svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M5.4 18.6l1.8-1.8M16.8 7.2l1.8-1.8"/><path class="tt-hand" d="M12 12V9.4M12 12l1.8 1"/></svg>
-            </button><a href="#contact" class="btn btn-primary"><span>Let's talk</span></a></div>
+            <div class="mn-actions">
+                <button class="icon-btn quick-toggle mn-quick" type="button" aria-pressed="false" aria-label="Read plainly: calm the effects and show a one-screen summary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 11.5h16M4 16.5h10"/></svg></button>
+                <button class="icon-btn flash-toggle mn-flash" type="button" aria-pressed="false" aria-label="Reduce flashing: keep the slow effects, drop the ones that flash" title="Reduce flashing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.8 5.5 13.2h5.6L10 21.2l8.5-11h-5.8z"/><path class="ft-x" d="M4 4l16 16"/></svg></button>
+                <button class="icon-btn hour-toggle mn-hour" type="button" aria-label="Change the hour">
+                    <svg class="ht-day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="4"/><path d="M12 2.4v1.8M5.6 4.6l1.3 1.3M18.4 4.6l-1.3 1.3M3 10h1.8M19.2 10H21"/><path d="M3 17.5h18M6 20.5h12"/></svg>
+                    <svg class="ht-dusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a5.5 5.5 0 0 1 11 0"/><path d="M3 15h18M5.5 18.2h13M8.5 21h7"/><path d="M12 4.5v2.2M5.4 7.6l1.5 1.4M18.6 7.6l-1.5 1.4"/></svg>
+                    <svg class="ht-night" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 3.4A7 7 0 1 0 19.6 13 5.6 5.6 0 0 1 15.4 3.4Z"/><path d="M3 18h18M6 21h12"/></svg>
+                    <span class="ht-label">Night</span>
+                </button>
+                <a href="#contact" class="btn btn-primary"><span>Let's talk</span></a>
+            </div>
         </div>
     </nav>
 
     <main id="main">
-        <!-- ═══════════ HERO: the landing is the clock ═══════════ -->
-        <section id="hero" class="hero dial-hero">
-            <div class="intro-veil" id="introVeil" aria-hidden="true"><span class="iv-line"></span></div>
-            <div class="dial-stage" id="dialStage" role="group" aria-label="A giant gothic clock showing your local time. Numerals one to six travel to each chapter; seven to twelve are bullets that cast time powers. Drag the hour or minute hand to turn time.">
-                <svg class="clock-static" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-mark"/></svg>
-            </div>
-            <canvas class="shadow-hands" id="shadowHands" aria-hidden="true"></canvas>
-            <div class="dial-plate" id="dialPlate">
-                <div class="plate-inner">
-                    <p class="hero-eyebrow"><span class="eb-mark" aria-hidden="true"></span>Software Developer · Applied AI &amp; Automation</p>
-                    <h1 class="hero-title" id="heroTitle"><span class="w">Kenneth</span> <span class="w accent">Cueto</span></h1>
-                    <p class="hero-role"><span class="role-k">Now</span><span class="typed" id="typed"></span><span class="caret" aria-hidden="true">|</span></p>
+        <!-- ═══════════ HERO: the landing is the lake ═══════════ -->
+        <section id="hero" class="hero">
+            <canvas class="lake" id="lake" aria-hidden="true"></canvas>
+            <span class="tech-anchor" data-tech="lake.js · one WebGL fragment shader · 26-band tear + red/blue split"></span>
+            <canvas class="air" id="air" aria-hidden="true"></canvas>
+            <div class="hero-veil" aria-hidden="true"></div>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow"><span class="eb-k" aria-hidden="true">//</span>Software Developer · Applied AI &amp; Automation</p>
+                    <h1 class="hero-title" id="heroTitle" aria-label="Kenneth Cueto" data-tech="signal.js · decode(): block-element glyphs and static that lock into the name"><span class="w">Kenneth</span> <span class="w">Cueto</span></h1>
+                    <p class="hero-avail"><i class="pulse" aria-hidden="true"></i>Open to work <span aria-hidden="true">·</span> junior &amp; entry-level roles</p>
+                    <p class="hero-role"><span class="role-k">Now</span><span class="typed" id="typed"></span></p>
                     <p class="hero-lede">I build complete apps, from the database to the phone in your hand, and put AI to work inside them. <em>Local-first, private, made to last.</em></p>
                     <div class="hero-cta">
-                        <a href="#projects" class="btn btn-primary magnetic" data-fire><span>See my work</span></a>
-                        <a href="#contact" class="btn btn-ghost magnetic" data-fire><span>Get in touch</span></a>
+                        <a href="#projects" class="btn btn-primary"><span>See my work</span><i aria-hidden="true">→</i></a>
+                        <a href="#contact" class="btn btn-ghost"><span>Get in touch</span></a>
                     </div>
-                    <ul class="hero-stats plate-stats" id="heroStats" aria-label="Portfolio at a glance"></ul>
+                    <ul class="hero-stats" id="heroStats" aria-label="Portfolio at a glance"></ul>
                 </div>
             </div>
-            <div class="memory-tip" id="memoryTip" role="status" aria-live="polite"></div>
+            <div class="hero-bar">
+                <p class="hero-tips" id="heroTips" aria-live="off"><i aria-hidden="true"></i><span id="heroTipsText">Click the water to skip a stone</span></p>
+                <p class="lake-tally" id="lakeTally" role="status" aria-live="polite"></p>
+                <a class="hero-down" href="#about" aria-label="Scroll to About"><span>Scroll</span><i aria-hidden="true"></i></a>
+            </div>
         </section>
 
-        <div class="marquee" aria-hidden="true">
+        <div class="marquee" aria-hidden="true" data-tech="CSS animation · its speed follows your scroll">
             <div class="marquee-track" id="marqueeTrack"></div>
         </div>
 
-        <!-- ═══════════ ABOUT: text on the left, a pocket watch hanging on the right ═══════════ -->
-        <section id="about" class="section about-section">
-            <div class="container">
-                <div class="about-layout">
-                    <div class="about-main">
-                        <header class="section-head head-left" data-num="II" data-animate>
-                            <span class="chapter">Get to know me</span>
-                            <h2 class="section-title">About Me</h2>
-                        </header>
-                        <div class="about-text" data-animate>
-                            <p class="lead dropcap">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are part of how I build, wherever they genuinely save time or make a product smarter.</p>
+        <!-- ═══════════ ABOUT: a cup of tea; scroll reads the leaves ═══════════ -->
+        <section id="about" class="section te-section">
+            <div class="te-track" id="teaTrack" data-tech="tea.js · WebGL: a teacup whose leaves settle into a sign at each reading; the steam carries a line and frays it">
+                <div class="te-sticky">
+                    <canvas class="te-canvas" aria-hidden="true"></canvas>
+                    <header class="te-head">
+                        <span class="eyebrow"><b class="ix">01</b>Get to know me</span>
+                        <h2 class="section-title">About Me</h2>
+                        <p class="te-sub">a cup of tea on the night shift · read the leaves</p>
+                    </header>
+                    <div class="te-read" aria-live="polite"></div>
+                    <nav class="te-rail" aria-label="The readings"></nav>
+                    <div class="te-outro">
+                        <p class="te-o-k">the last of the steam</p>
+            <aside class="now-card glass" id="heroStatus" aria-label="Right now" data-tech="script.js · live: Manila time, the hour here, what I'm building">
+                <header class="hs-head"><span class="hs-k">right now</span><span class="hs-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></header>
+                <dl class="hs-rows">
+                    <div class="hs-row"><dt>Availability</dt><dd><i class="pulse" aria-hidden="true"></i>Open to work</dd></div>
+                    <div class="hs-row"><dt>Local time · Manila</dt><dd><b class="hs-time" id="hsTime">--:--:--</b><small id="hsNote"></small></dd></div>
+                    <div class="hs-row"><dt>The hour here</dt><dd><button type="button" class="hs-link" id="hsHour" aria-label="Change the hour"><span id="hsHourText">Night</span><i aria-hidden="true">↻</i></button></dd></div>
+                    <div class="hs-row"><dt>Building now</dt><dd><button type="button" class="hs-link" id="hsBuild" aria-label="Open the LETHE case file"><span>LETHE · visual novel</span><i aria-hidden="true">→</i></button></dd></div>
+                </dl>
+            </aside>
+                    </div>
+                    <p class="te-hint" aria-hidden="true"><i></i><span>scroll to read the leaves</span><em>stir it with your pointer</em></p>
+                    <div class="te-text">
+                        <p class="lead">I'm a software developer finishing my Bachelor's in Industrial Technology, major in Computer Technology. I build complete products end to end: the API, the database, the interface and the app on your phone. AI and automation are part of how I build, wherever they genuinely save time or make a product smarter.</p>
                             <p>I lean toward software that respects the people using it: private by default, dependable when the connection isn't, and built to keep working long after launch. I also enjoy turning repetitive work into systems that run on their own: assistants built into apps, background jobs that process data, monitoring that explains what went wrong, and tooling that checks my work before it ships.</p>
-                        </div>
-                        <div class="about-facts plaques" data-animate>
-                            <div><span class="fact-k">Focus</span><span class="fact-v">Software Development · Applied AI · Automation</span></div>
-                            <div><span class="fact-k">Degree</span><span class="fact-v">BIT, Computer Technology (graduating)</span></div>
-                            <div><span class="fact-k">Open to</span><span class="fact-v">Junior / entry-level roles</span></div>
-                        </div>
-                    </div>
-                    <div class="watch-hang">
-                        <div class="watch-swing" id="watchSwing">
-                            <span class="pw-chain" aria-hidden="true"></span>
-                            <div class="pocket-watch" id="pocketWatch">
-                                <span class="pw-bow" aria-hidden="true"></span>
-                                <div class="pw-case">
-                                    <div class="pw-face" id="pwFace" aria-hidden="true"></div>
-                                    <button class="pw-lid" id="pwLid" type="button" aria-expanded="false" aria-label="Open the pocket watch">
-                                        <span class="pw-lid-front" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#kc-mark-line"/></svg><b>KC</b></span>
-                                        <span class="pw-lid-back" aria-hidden="true"><em>Made to last.</em></span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="pw-caption" id="pwCaption">Swing it, or click the lid</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════ SKILLS: one clock that keeps real time; each numeral holds a card ═══════════ -->
-        <section id="skills" class="section section-band laced skills-section">
-            <div class="container">
-                <header class="section-head" data-num="III" data-animate>
-                    <span class="chapter">What I do</span>
-                    <h2 class="section-title">Skills &amp; Expertise</h2>
-                </header>
-                <div class="zk-stage time-exempt">
-                    <div class="zk-left" data-animate>
-                        <div class="zk-clock" id="skillsClock"></div>
-                        <p class="zk-drift" id="zkDrift" hidden><span id="zkDriftText"></span><button type="button" id="zkNow">Return to now</button></p>
-                    </div>
-                    <div class="zk-right" data-animate>
-                        <article class="skill-reader" id="skillReader" aria-live="off"></article>
-                        <div class="zk-fuse" aria-hidden="true"><i id="zkFuse"></i></div>
-                        <div class="zk-dock">
-                            <div class="zk-index" id="zkIndex" role="group" aria-label="Jump the clock to a numeral"></div>
-                            <div class="zk-legend" aria-hidden="true"><span class="pro"><i></i>Proficient · odd numerals</span><span class="fam"><i></i>Familiar · even numerals</span></div>
-                            <button type="button" class="ledger-open" id="ledgerOpen" aria-haspopup="dialog" aria-controls="ledgerWin">
-                                <span class="lo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17"/><path d="M10.4 6.4h3.2M10.4 12h3.2M10.4 17.6h3.2"/></svg></span>
-                                <span class="lo-text"><b>Open the ledger</b><small id="ledgerCount">Every skill, in one place</small></span>
-                                <span class="lo-arrow" aria-hidden="true">→</span>
-                            </button>
+                        <div class="te-facts">
+                            <div class="glass fact"><span class="fact-k">Focus</span><span class="fact-v">Software Development · Applied AI · Automation</span></div>
+                            <div class="glass fact"><span class="fact-k">Degree</span><span class="fact-v">BIT, Computer Technology (graduating)</span></div>
+                            <div class="glass fact"><span class="fact-k">Open to</span><span class="fact-v">Junior / entry-level roles</span></div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════ PROJECTS: anchor display cases, supporting cards, the archive ═══════════ -->
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <header class="section-head" data-num="IV" data-animate>
-                    <span class="chapter">What I've built</span>
-                    <h2 class="section-title">Projects</h2>
-                    <p class="section-sub">Three anchor projects and three supporting systems. Open any of them for an interactive case file; the rest wait in the archive.</p>
-                </header>
-
-                <div class="project-views" id="gridView">
-                    <div class="project-group showcase" data-tier="flagship">
-                        <h3 class="group-title"><span>Anchor Projects</span></h3>
-                        <div class="anchor-list" id="grid-flagship"></div>
-                    </div>
-                    <div class="project-group showcase" data-tier="supporting">
-                        <h3 class="group-title"><span>Supporting</span></h3>
-                        <div class="project-grid" id="grid-supporting"></div>
-                    </div>
-
-                    <div class="archive" id="archiveWrap">
-                        <button type="button" class="archive-strip" id="archiveToggle" aria-haspopup="dialog" aria-controls="archiveWin">
-                            <span class="as-pull" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18"/><path d="M9.5 8.6h5M9.5 15.4h5"/></svg></span>
-                            <span class="as-text"><b>The archive</b><small id="archiveSummary">More projects · long-term, academic and casual</small></span>
-                            <span class="as-glyphs" id="archiveGlyphs" aria-hidden="true"></span>
-                            <span class="as-go">Browse the catalogue <i aria-hidden="true">→</i></span>
-                        </button>
-                    </div>
+        <!-- ═══════════ SKILLS: one spider lily; scroll walks its six blooms ═══════════ -->
+        <section id="skills" class="section skills-section lily-section">
+            <div class="ly-track" id="lilyTrack" data-tech="lily.js · a spider lily in hand-written WebGL: ribbon tepals, tube stamens, lit like thin tissue; scroll walks its six blooms">
+                <div class="ly-sticky">
+                    <canvas class="ly-canvas" aria-hidden="true"></canvas>
+                    <svg class="ly-lines" aria-hidden="true"></svg>
+                    <div class="ly-labels" aria-hidden="true"></div>
+                    <header class="ly-head">
+                        <span class="eyebrow"><b class="ix">02</b>What I do</span>
+                        <h2 class="section-title">Skills &amp; Expertise</h2>
+                    </header>
+                    <div class="ly-read" aria-live="polite"></div>
+                    <nav class="ly-rail" aria-label="The six stacks"></nav>
+                    <p class="ly-outro" aria-hidden="true"></p>
+                    <p class="ly-hint" aria-hidden="true"><i></i><span>scroll to walk the six blooms</span><em>drag to turn it</em></p>
+                    <div class="ly-pop glass" hidden></div>
+                    <ul class="ly-sr sr-only"></ul>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
-        <section id="achievements" class="section section-band laced">
-            <div class="container">
-                <header class="section-head" data-num="V" data-animate>
-                    <span class="chapter">My credentials</span>
-                    <h2 class="section-title">Achievements &amp; Certifications</h2>
-                </header>
-                <div class="vault-plaques" id="vaultPlaques" data-animate></div>
-                <div class="cert-layout" data-animate>
-                    <div class="cert-stage">
-                        <div class="cert-head">
-                            <span class="cert-info-label">Certificate type</span>
-                            <h3 class="cert-type-text" id="certType">Professional Certificate</h3>
-                            <span class="cert-counter" id="certCounter">01 / 05</span>
-                        </div>
-                        <div class="cert-center">
-                        <svg class="cert-gear" id="certGear" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
-                        <span class="cert-ribbon" id="certRibbon" aria-hidden="true">Professional</span>
-                        <span class="cert-seal" id="certSeal" aria-hidden="true"><b>KC</b></span>
-                        <div class="coverflow" id="certScroll">
-                            <div class="cert-slide active" data-type="Professional Certificate" data-provider="Coursera by Google" data-link="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" data-name="Google Data Analytics" data-badge-png="google-data-analytics-professional-certificate.2.png">
-                                <span class="cert-badge">Professional</span>
-                                <img src="static/img/certificates/Professional1.png" alt="Google Data Analytics Professional Certificate" loading="lazy">
-                            </div>
-                            <div class="cert-slide" data-type="Professional Certificate" data-provider="Coursera by IBM" data-link="https://coursera.org/verify/professional-cert/QRH7Y940H59A" data-name="IBM AI Developer" data-badge-png="ibm-ai-developer-professional-certificate.png">
-                                <span class="cert-badge">Professional</span>
-                                <img src="static/img/certificates/Professional2.png" alt="IBM AI Developer Professional Certificate" loading="lazy">
-                            </div>
-                            <div class="cert-slide" data-type="Specialization" data-provider="Coursera by IBM" data-link="https://coursera.org/verify/specialization/NM0V4J7OQXKH" data-name="Data Analysis &amp; Visualization Foundations">
-                                <span class="cert-badge">Specialization</span>
-                                <img src="static/img/certificates/Specialization2.png" alt="Data Analysis and Visualization Foundations" loading="lazy">
-                            </div>
-                            <div class="cert-slide" data-type="Specialization" data-provider="Coursera by University of Michigan" data-link="https://coursera.org/verify/specialization/5TD3KF9CAGY7" data-name="Python for Everybody">
-                                <span class="cert-badge">Specialization</span>
-                                <img src="static/img/certificates/Specialization3.png" alt="Python for Everybody Specialization" loading="lazy">
-                            </div>
-                            <div class="cert-slide" data-type="Training Certificate" data-provider="YouView Company LTD" data-link="https://youview.uk/en/verifier-lauthenticite-dun-certificat/" data-name="Data Analytics Training">
-                                <span class="cert-badge">Training</span>
-                                <img src="static/img/certificates/TrainingCert1.png" alt="Data Analytics Training Certificate" loading="lazy">
-                            </div>
-                        </div>
-                        <div class="cert-nav-controls">
-                            <button class="cert-nav" id="certPrev" aria-label="Previous certificate">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-                            </button>
-                            <div class="cert-dots" id="certDots"></div>
-                            <button class="cert-nav" id="certNext" aria-label="Next certificate">
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-                            </button>
-                        </div>
-                        <div class="cert-bottom-bar">
-                            <span class="cert-current-name" id="certName">Google Data Analytics</span>
-                        </div>
-                        <p class="cert-hint">Click a side certificate, swipe, scroll or use the arrow keys</p>
-                    </div>
-                    </div>
-                    <aside class="cert-side">
-                        <div class="badge-display" id="badgeDisplay">
-                            <img class="cert-badge-png" id="badgeImg" alt="Certificate badge" hidden>
-                            <svg class="badge-fallback" id="badgeFallback" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-mark"/></svg>
-                        </div>
-                        <span class="cert-info-label">Issued by</span>
-                        <h3 class="cert-provider-text" id="certProvider">Coursera by Google</h3>
-                        <a class="verify-seal" id="certLink" href="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" target="_blank" rel="noopener noreferrer"><span class="vs-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.6 2.6 1 2.5-2 1.8-.4 2.7-2.7.6-1.7 2.1-2.5-1-2.5 1-1.7-2.1-2.7-.6-.4-2.7-2-1.8 1-2.5-.6-2.6 2.3-1.4.9-2.6 2.7.2z"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg></span><span>Verify credential ↗</span></a>
-                        <ol class="cert-index" id="certIndex" aria-label="All certificates"></ol>
-                    </aside>
-                </div>
-                <div class="badges-cta badge-shelf" data-animate>
-                    <button class="shelf-btn badges-open" id="badgesOpen" aria-haspopup="dialog" aria-controls="badgeOverlay">
-                        <span class="badge-stack" id="badgeStack" aria-hidden="true"></span>
-                        <span class="shelf-text"><b>Open the badge case</b><small><span class="badges-count" id="badgesCount"></span> verified badges from Credly</small></span>
-                        <span class="shelf-go" aria-hidden="true">→</span>
-                    </button>
+        <!-- ═══════════ PROJECTS: three worn journals on a desk, walked by scroll ═══════════ -->
+        <section id="projects" class="section projects-section jr-section">
+            <div class="jr-track" id="jrTrack" data-tech="journals.js · three journals in CSS 3D: a scripted camera, real page turns, and every page tears out and unfolds into its case file">
+                <div class="jr-sticky">
+                    <div class="jr-scene"><div class="jr-world"></div></div>
+                    <header class="jr-head">
+                        <span class="eyebrow"><b class="ix">03</b>What I've built</span>
+                        <h2 class="section-title">Projects</h2>
+                        <p class="jr-sub">Three journals: the anchors, the supporting work, and the archive. Open one and tear out any page for its case file.</p>
+                    </header>
+                    <div class="jr-read" aria-live="polite"></div>
+                    <nav class="jr-rail" aria-label="The three journals"></nav>
+                    <p class="jr-outro" aria-hidden="true"></p>
+                    <p class="jr-hint" aria-hidden="true"><i></i><span>scroll to take the journals down</span><em>click one to open it</em></p>
+                    <div class="jr-turn" hidden></div>
+                    <ul class="jr-sr sr-only" aria-label="Every project"></ul>
                 </div>
             </div>
         </section>
 
-        <!-- ═══════════ CONTACT ═══════════ -->
-        <section id="contact" class="section">
-            <div class="container">
-                <header class="section-head" data-num="VI" data-animate>
-                    <span class="chapter">Reach out</span>
-                    <h2 class="section-title">Get In Touch</h2>
-                </header>
-                <div class="contact-layout">
-                    <div class="letter" data-animate>
-                        <span class="letter-fold" aria-hidden="true"></span>
-                        <div class="letter-head">
-                            <span class="letter-to">To Kenneth Cueto ·</span>
-                            <h3>Hiring for a software developer, applied AI or automation role?</h3>
-                            <p>I'm graduating soon and open to work. Write to me here, or use any of the cards beside this letter. I'm also happy to talk about a project, a collaboration, or anything you saw on this page.</p>
+        <!-- ═══════════ CREDENTIALS: one porch light, throwing the certificates onto the wall ═══════════ -->
+        <section id="achievements" class="section pl-section">
+            <div class="pl-track" id="porchTrack" data-tech="porch.js · a WebGL porch lantern: each glass pane is etched with a credential, and the bulb projects it onto the boards; the ink falls as shadow">
+                <div class="pl-sticky">
+                    <canvas class="pl-canvas" aria-hidden="true"></canvas>
+                    <header class="pl-head">
+                        <span class="eyebrow"><b class="ix">04</b>My credentials</span>
+                        <h2 class="section-title">Achievements &amp; Certifications</h2>
+                        <p class="pl-sub"></p>
+                    </header>
+                    <div class="pl-read" aria-live="polite"></div>
+                    <nav class="pl-rail" aria-label="The certificates"></nav>
+                    <div class="pl-outro"></div>
+                    <p class="pl-hint" aria-hidden="true"><i></i><span>scroll to turn the light</span><em>tap the lantern</em></p>
+                    <ul class="pl-sr" aria-label="Certificates">
+                        <li data-type="Professional Certificate" data-provider="Coursera by Google" data-img="static/img/certificates/Professional1.png" data-badge="google-data-analytics-professional-certificate.2.png"><a href="https://coursera.org/verify/professional-cert/VKX3MZF9XGZ4" target="_blank" rel="noopener noreferrer">Google Data Analytics</a> <span>Professional Certificate · Coursera by Google</span><img src="static/img/certificates/Professional1.png" alt="" loading="lazy"></li>
+                        <li data-type="Professional Certificate" data-provider="Coursera by IBM" data-img="static/img/certificates/Professional2.png" data-badge="ibm-ai-developer-professional-certificate.png"><a href="https://coursera.org/verify/professional-cert/QRH7Y940H59A" target="_blank" rel="noopener noreferrer">IBM AI Developer</a> <span>Professional Certificate · Coursera by IBM</span><img src="static/img/certificates/Professional2.png" alt="" loading="lazy"></li>
+                        <li data-type="Specialization" data-provider="Coursera by IBM" data-img="static/img/certificates/Specialization2.png"><a href="https://coursera.org/verify/specialization/NM0V4J7OQXKH" target="_blank" rel="noopener noreferrer">Data Analysis &amp; Visualization Foundations</a> <span>Specialization · Coursera by IBM</span><img src="static/img/certificates/Specialization2.png" alt="" loading="lazy"></li>
+                        <li data-type="Specialization" data-provider="Coursera by University of Michigan" data-img="static/img/certificates/Specialization3.png"><a href="https://coursera.org/verify/specialization/5TD3KF9CAGY7" target="_blank" rel="noopener noreferrer">Python for Everybody</a> <span>Specialization · Coursera by University of Michigan</span><img src="static/img/certificates/Specialization3.png" alt="" loading="lazy"></li>
+                        <li data-type="Training Certificate" data-provider="YouView Company LTD" data-img="static/img/certificates/TrainingCert1.png"><a href="https://youview.uk/en/verifier-lauthenticite-dun-certificat/" target="_blank" rel="noopener noreferrer">Data Analytics Training</a> <span>Training Certificate · YouView Company LTD</span><img src="static/img/certificates/TrainingCert1.png" alt="" loading="lazy"></li>
+                    </ul>
+                    <button type="button" class="sr-only" id="badgesOpen" aria-haspopup="dialog" aria-controls="badgeOverlay">Open the badge case (<span id="badgesCount"></span> verified badges from Credly)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CONTACT: a paper crane; scroll unfolds it into a note ═══════════ -->
+        <section id="contact" class="section cr-section">
+            <div class="cr-track" id="craneTrack" data-tech="crane.js · WebGL: one sheet of paper with two poses; it unfolds facet by facet into the form, and folds back into a crane to carry your note">
+                <div class="cr-sticky">
+                    <canvas class="cr-canvas" aria-hidden="true"></canvas>
+                    <svg class="cr-lines" aria-hidden="true"></svg>
+                    <header class="cr-head">
+                        <span class="eyebrow"><b class="ix">05</b>Reach out</span>
+                        <h2 class="section-title">Get In Touch</h2>
+                        <p class="cr-sub">Hiring for a software developer, applied AI or automation role? I'm graduating soon and open to work. I'm also happy to talk about a project, a collaboration, or anything you saw on this page.</p>
+                    </header>
+                    <div class="cr-read">
+                        <div class="cr-card" id="localTime">
+                            <svg class="lt-scene cr-sky" viewBox="0 0 120 60" aria-hidden="true"><circle class="lt-orb" id="ltOrb" cx="60" cy="40" r="7"/><path class="lt-water" d="M4 44 H116 M18 50 H102"/></svg>
+                            <div class="cr-card-t">
+                                <p class="cr-k">ways to reach me</p>
+                                <p class="cr-avail">I'm graduating soon and open to work.</p>
+                                <p class="cr-time"><b class="lt-time" id="ltTime">--:--</b><small>Manila · UTC+8</small></p>
+                                <span class="lt-status" id="ltStatus"></span>
+                            </div>
                         </div>
-                        <form class="contact-form letter-form" id="contactForm" novalidate>
+                        <ul class="cr-links">
+                            <li><a class="contact-method" href="mailto:kenn.dev4@gmail.com"><span class="contact-label">Email</span><span class="contact-value">kenn.dev4@gmail.com</span></a></li>
+                            <li><a class="contact-method" href="tel:+639984264361"><span class="contact-label">Phone</span><span class="contact-value">+63 998 426 4361</span></a></li>
+                            <li><a class="contact-method" href="https://www.linkedin.com/in/kenneth-cueto-7776702b6" target="_blank" rel="noopener"><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/kenneth-cueto-7776702b6</span></a></li>
+                            <li><a class="contact-method" href="https://github.com/kenndev4-rgb" target="_blank" rel="noopener"><span class="contact-label">GitHub</span><span class="contact-value">github.com/kenndev4-rgb</span></a></li>
+                            <li><a class="contact-method" href="https://www.facebook.com/profile.php?id=61596769241559" target="_blank" rel="noopener"><span class="contact-label">Facebook</span><span class="contact-value">Kenneth Cueto</span></a></li>
+                        </ul>
+                    </div>
+                    <a class="cr-tag" href="mailto:kenn.dev4@gmail.com" tabindex="-1" aria-hidden="true"><b>Email</b><span>kenn.dev4@gmail.com</span></a>
+                    <a class="cr-tag" href="tel:+639984264361" tabindex="-1" aria-hidden="true"><b>Phone</b><span>+63 998 426 4361</span></a>
+                    <a class="cr-tag" href="https://www.linkedin.com/in/kenneth-cueto-7776702b6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><b>LinkedIn</b><span>linkedin.com/in/kenneth-cueto-7776702b6</span></a>
+                    <a class="cr-tag" href="https://github.com/kenndev4-rgb" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><b>GitHub</b><span>github.com/kenndev4-rgb</span></a>
+                    <a class="cr-tag" href="https://www.facebook.com/profile.php?id=61596769241559" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><b>Facebook</b><span>Kenneth Cueto</span></a>
+                    <div class="cr-sheet">
+                        <form class="contact-form" id="contactForm" novalidate>
                             <!-- Web3Forms: replace with your own access key from https://web3forms.com -->
                             <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
                             <input type="hidden" name="subject" value="New message from your portfolio">
                             <input type="hidden" name="from_name" value="Portfolio Contact Form">
                             <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-                            <div class="field"><input type="text" id="f-name" name="name" placeholder=" " required><label for="f-name">Your name</label></div>
-                            <div class="field"><input type="email" id="f-email" name="email" placeholder=" " required><label for="f-email">Your email</label></div>
-                            <div class="field"><textarea id="f-msg" name="message" rows="5" placeholder=" " required></textarea><label for="f-msg">Your message</label></div>
+                            <div class="field"><input type="text" id="f-name" name="name" placeholder=" " required autocomplete="name"><label for="f-name">your name</label></div>
+                            <div class="field"><input type="email" id="f-email" name="email" placeholder=" " required autocomplete="email"><label for="f-email">your email</label></div>
+                            <div class="field"><textarea id="f-msg" name="message" rows="5" placeholder=" " required></textarea><label for="f-msg">write your note</label></div>
                             <div class="letter-foot">
                                 <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                                <button type="submit" class="wax-seal" data-fire aria-label="Seal and send your message"><span class="ws-wax" aria-hidden="true"><b>KC</b></span><span class="ws-text">Seal &amp; send</span></button>
+                                <button type="submit" class="cr-send send-btn"><span>Fold &amp; send</span></button>
                             </div>
                         </form>
+                        <div class="tx-lane" id="txLane"></div>
                     </div>
-                    <aside class="calling-cards contact-methods" data-animate aria-label="Other ways to reach me">
-                            <div class="local-time" id="localTime">
-                                <svg class="lt-clock" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="o" r="46"/><circle class="i" r="41"/><g class="lt-ticks"></g><line class="h" id="ltH" x1="0" y1="5" x2="0" y2="-22"/><line class="m" id="ltM" x1="0" y1="6" x2="0" y2="-32"/><line class="s" id="ltS" x1="0" y1="9" x2="0" y2="-36"/><circle class="hub" r="3"/></svg>
-                                <div class="lt-text"><span class="contact-label">My local time</span><b class="lt-time" id="ltTime">--:--</b><small class="lt-zone">Manila, Philippines · UTC+8</small><span class="lt-status" id="ltStatus"></span><small class="lt-note">Usually replies within a day</small></div>
-                            </div>
-                            <a href="mailto:kenn.dev4@gmail.com" class="contact-method"><span class="contact-label">Email</span><span class="contact-value">kenn.dev4@gmail.com</span></a>
-                            <a href="tel:+639984264361" class="contact-method"><span class="contact-label">Phone</span><span class="contact-value">+63 998 426 4361</span></a>
-                            <a href="https://www.linkedin.com/in/kenneth-cueto-7776702b6" target="_blank" rel="noopener" class="contact-method"><span class="contact-label">LinkedIn</span><span class="contact-value">linkedin.com/in/kenneth-cueto-7776702b6</span></a>
-                            <a href="https://github.com/kenndev4-rgb" target="_blank" rel="noopener" class="contact-method"><span class="contact-label">GitHub</span><span class="contact-value">github.com/kenndev4-rgb</span></a>
-                            <a href="https://www.facebook.com/profile.php?id=61596769241559" target="_blank" rel="noopener" class="contact-method"><span class="contact-label">Facebook</span><span class="contact-value">Kenneth Cueto</span></a>
-                    </aside>
+                    <p class="cr-hint" aria-hidden="true"><i></i><span>scroll to unfold it</span></p>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer" id="footer">
-        <svg class="footer-tower" viewBox="0 0 120 150" aria-hidden="true">
-            <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-                <path class="ft-red" pathLength="1" d="M60 4 L52 34 H68 Z M52 34 L46 46 H74 L68 34"/>
-                <path class="ft-red" pathLength="1" d="M40 46 H80 V126 H40 Z"/>
-                <path class="ft-ink" pathLength="1" d="M28 126 H92 M34 126 V146 M86 126 V146 M22 146 H98"/>
-                <path class="ft-ink" pathLength="1" d="M50 100 V114 A10 10 0 0 1 70 114 V100 M54 92 A6 6 0 0 1 66 92"/>
-                <circle class="ft-gold" pathLength="1" cx="60" cy="68" r="14"/>
-                <path class="ft-gold" pathLength="1" d="M60 68 V58 M60 68 L67 72"/>
-                <path class="ft-ink" pathLength="1" d="M40 46 L32 56 V126 M80 46 L88 56 V126"/>
+    <footer class="footer" id="footer" data-tech="SVG strokes that draw themselves">
+        <svg class="footer-shore" viewBox="0 0 600 90" aria-hidden="true">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="fs-far" pathLength="1" d="M0 52 C70 40 130 38 190 44 S300 54 360 46 S450 36 500 40"/>
+                <path class="fs-near" pathLength="1" d="M420 58 C450 56 470 50 490 44 C510 38 540 36 600 42"/>
+                <path class="fs-house" pathLength="1" d="M506 40 V28 H522 V40 M503 29 L514 20 L525 29"/>
+                <path class="fs-line" pathLength="1" d="M0 58 H600"/>
+                <path class="fs-reflect" pathLength="1" d="M60 68 H160 M220 74 H340 M400 70 H520 M120 82 H230 M300 84 H420"/>
             </g>
         </svg>
         <nav class="footer-links" aria-label="Social links">
@@ -417,92 +330,43 @@
             <a href="https://www.facebook.com/profile.php?id=61596769241559" target="_blank" rel="noopener">Facebook</a><span aria-hidden="true">·</span>
             <a href="mailto:kenn.dev4@gmail.com">kenn.dev4@gmail.com</a>
         </nav>
-        <p>© 2026 Kenneth Cueto. All rights reserved.</p>
+        <p class="footer-note"><em>LETHE</em> is in development · Kendlelight</p>
+        <p class="footer-actions"><button type="button" class="word-link small" id="surfaceBtn" aria-pressed="false" hidden><span>Look under the surface</span></button></p>
+        <p class="footer-copy">© 2026 Kenneth Cueto. All rights reserved. <span aria-hidden="true">·</span> <button type="button" class="forget" id="forgetMe" title="This page keeps a small memory of your visits in your own browser. Nothing is sent anywhere.">Forget me</button></p>
     </footer>
 
-    <!-- ═══════════ THE LEDGER: every skill, in a watchmaker's cabinet ═══════════ -->
-    <div class="fw-overlay time-exempt" id="ledgerWin" aria-hidden="true">
-        <div class="fw ledger-win" role="dialog" aria-modal="true" aria-labelledby="lwTitle">
-            <button type="button" class="fw-x" aria-label="Close the ledger">&times;</button>
-            <header class="fw-head">
-                <p class="fw-eyebrow"><i aria-hidden="true"></i>The watchmaker's cabinet</p>
-                <h2 id="lwTitle">The Ledger</h2>
-                <p class="fw-sub">Everything on the clock, in one place. Pick a tray to see it on the clock.</p>
-                <div class="fw-tools">
-                    <div class="lw-switch" role="radiogroup" aria-label="Show">
-                        <span class="lw-knob" aria-hidden="true"></span>
-                        <button type="button" role="radio" data-f="all" aria-checked="true">All</button>
-                        <button type="button" role="radio" data-f="pro" aria-checked="false"><i class="seal pro" aria-hidden="true"></i>Proficient</button>
-                        <button type="button" role="radio" data-f="fam" aria-checked="false"><i class="seal fam" aria-hidden="true"></i>Familiar</button>
-                    </div>
-                    <label class="fw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="ledgerFind" placeholder="Find a skill…" aria-label="Find a skill" autocomplete="off"><small id="ledgerHits" aria-live="polite"></small></label>
-                </div>
-            </header>
-            <div class="fw-body">
-                            <div class="ledger" id="skillLedger">
-                                <div class="lg-head" aria-hidden="true">
-                                    <span class="lg-th cat">The ledger</span>
-                                    <span class="lg-th pro"><i class="seal pro"></i><b>Proficient</b><small>Tools I reach for first and ship with</small></span>
-                                    <span class="lg-th fam"><i class="seal fam"></i><b>Familiar</b><small>Used in real projects, still sharpening</small></span>
-                                </div>
-                                <div class="lg-row" data-cat="backend" data-short="Backend">
+    <!-- the skills, as data: read by rooms.js (the Frequencies pane and the Register) -->
+    <div class="ledger" id="skillLedger" hidden>
+<div class="lg-row" data-cat="backend" data-short="Backend">
                                     <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><div><h3>Backend &amp; APIs</h3><p>Services, databases and real-time sync</p></div></div>
-                                    <button class="lg-cell pro" type="button" data-slot="1" aria-label="I: Backend and APIs, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">I</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Python</span><span class="chip strong">Flask</span><span class="chip strong">PostgreSQL</span><span class="chip strong">REST APIs</span></span></button>
-                                    <button class="lg-cell fam" type="button" data-slot="2" aria-label="II: Backend and APIs, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">II</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">SQLAlchemy</span><span class="chip">WebSockets</span><span class="chip">Celery &amp; Redis</span><span class="chip">Node.js</span></span></button>
+                                    <button class="lg-cell pro" type="button" data-slot="1" aria-label="I: Backend and APIs, Proficient. Show it in the pane"><span class="lg-num" aria-hidden="true">I</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Python</span><span class="chip strong">Flask</span><span class="chip strong">PostgreSQL</span><span class="chip strong">REST APIs</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="2" aria-label="II: Backend and APIs, Familiar. Show it in the pane"><span class="lg-num" aria-hidden="true">II</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">SQLAlchemy</span><span class="chip">WebSockets</span><span class="chip">Celery &amp; Redis</span><span class="chip">Node.js</span></span></button>
                                 </div>
                                 <div class="lg-row" data-cat="frontend" data-short="Frontend">
                                     <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span><div><h3>Frontend &amp; 3D</h3><p>Interfaces, PWAs and interactive scenes</p></div></div>
-                                    <button class="lg-cell pro" type="button" data-slot="3" aria-label="III: Frontend and 3D, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">III</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">JavaScript</span><span class="chip strong">TypeScript</span><span class="chip strong">HTML &amp; CSS</span></span></button>
-                                    <button class="lg-cell fam" type="button" data-slot="4" aria-label="IV: Frontend and 3D, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">IV</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></span></button>
+                                    <button class="lg-cell pro" type="button" data-slot="3" aria-label="III: Frontend and 3D, Proficient. Show it in the pane"><span class="lg-num" aria-hidden="true">III</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">JavaScript</span><span class="chip strong">TypeScript</span><span class="chip strong">HTML &amp; CSS</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="4" aria-label="IV: Frontend and 3D, Familiar. Show it in the pane"><span class="lg-num" aria-hidden="true">IV</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">React</span><span class="chip">Three.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></span></button>
                                 </div>
                                 <div class="lg-row" data-cat="ai" data-short="Applied AI">
                                     <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Applied AI &amp; Automation</h3><p>LLMs, vision and automated workflows inside real apps</p></div></div>
-                                    <button class="lg-cell pro" type="button" data-slot="5" aria-label="V: Applied AI and Automation, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">V</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Ollama</span><span class="chip strong">RAG</span><span class="chip strong">OpenCV</span><span class="chip strong">Gemini API</span></span></button>
-                                    <button class="lg-cell fam" type="button" data-slot="6" aria-label="VI: Applied AI and Automation, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VI</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">PyTorch</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">Celery Pipelines</span><span class="chip">Playwright</span></span></button>
+                                    <button class="lg-cell pro" type="button" data-slot="5" aria-label="V: Applied AI and Automation, Proficient. Show it in the pane"><span class="lg-num" aria-hidden="true">V</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Ollama</span><span class="chip strong">RAG</span><span class="chip strong">OpenCV</span><span class="chip strong">Gemini API</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="6" aria-label="VI: Applied AI and Automation, Familiar. Show it in the pane"><span class="lg-num" aria-hidden="true">VI</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">PyTorch</span><span class="chip">MediaPipe</span><span class="chip">Scikit-learn</span><span class="chip">Celery Pipelines</span><span class="chip">Playwright</span></span></button>
                                 </div>
                                 <div class="lg-row" data-cat="mobile" data-short="Mobile &amp; IoT">
                                     <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></span><div><h3>Mobile, Desktop &amp; IoT</h3><p>Cross-platform apps and embedded devices</p></div></div>
-                                    <button class="lg-cell pro" type="button" data-slot="7" aria-label="VII: Mobile, Desktop and IoT, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">VII</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Flutter</span><span class="chip strong">Dart</span></span></button>
-                                    <button class="lg-cell fam" type="button" data-slot="8" aria-label="VIII: Mobile, Desktop and IoT, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">VIII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Kotlin</span><span class="chip">PyWebView</span><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">Unity &amp; C#</span></span></button>
+                                    <button class="lg-cell pro" type="button" data-slot="7" aria-label="VII: Mobile, Desktop and IoT, Proficient. Show it in the pane"><span class="lg-num" aria-hidden="true">VII</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Flutter</span><span class="chip strong">Dart</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="8" aria-label="VIII: Mobile, Desktop and IoT, Familiar. Show it in the pane"><span class="lg-num" aria-hidden="true">VIII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Kotlin</span><span class="chip">PyWebView</span><span class="chip">ESP32</span><span class="chip">Arduino C++</span><span class="chip">Unity &amp; C#</span></span></button>
                                 </div>
                                 <div class="lg-row" data-cat="analytics" data-short="Data">
                                     <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="9" width="3" height="9" rx=".5"/></svg></span><div><h3>Data &amp; Analytics</h3><p>The foundation: analysis, reporting, dashboards</p></div></div>
-                                    <button class="lg-cell pro" type="button" data-slot="9" aria-label="IX: Data and Analytics, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">IX</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">SQL</span><span class="chip strong">Pandas</span></span></button>
-                                    <button class="lg-cell fam" type="button" data-slot="10" aria-label="X: Data and Analytics, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">X</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span></span></button>
+                                    <button class="lg-cell pro" type="button" data-slot="9" aria-label="IX: Data and Analytics, Proficient. Show it in the pane"><span class="lg-num" aria-hidden="true">IX</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">SQL</span><span class="chip strong">Pandas</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="10" aria-label="X: Data and Analytics, Familiar. Show it in the pane"><span class="lg-num" aria-hidden="true">X</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Matplotlib</span></span></button>
                                 </div>
                                 <div class="lg-row" data-cat="tools" data-short="Tooling">
                                     <div class="lg-cat"><span class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/></svg></span><div><h3>Tooling &amp; DevOps</h3><p>Shipping, testing and running it</p></div></div>
-                                    <button class="lg-cell pro" type="button" data-slot="11" aria-label="XI: Tooling and DevOps, Proficient. Show on the clock"><span class="lg-num" aria-hidden="true">XI</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Git</span><span class="chip strong">GitHub</span><span class="chip strong">Docker</span></span></button>
-                                    <button class="lg-cell fam" type="button" data-slot="12" aria-label="XII: Tooling and DevOps, Familiar. Show on the clock"><span class="lg-num" aria-hidden="true">XII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">pytest</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Cloudflare Tunnel</span></span></button>
+                                    <button class="lg-cell pro" type="button" data-slot="11" aria-label="XI: Tooling and DevOps, Proficient. Show it in the pane"><span class="lg-num" aria-hidden="true">XI</span><span class="lg-tier">Proficient</span><span class="chips"><span class="chip strong">Git</span><span class="chip strong">GitHub</span><span class="chip strong">Docker</span></span></button>
+                                    <button class="lg-cell fam" type="button" data-slot="12" aria-label="XII: Tooling and DevOps, Familiar. Show it in the pane"><span class="lg-num" aria-hidden="true">XII</span><span class="lg-tier">Familiar</span><span class="chips"><span class="chip">pytest</span><span class="chip">PowerShell</span><span class="chip">Linux</span><span class="chip">Cloudflare Tunnel</span></span></button>
                                 </div>
-                            </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ═══════════ THE ARCHIVE: a card catalogue of every other project ═══════════ -->
-    <div class="fw-overlay time-exempt" id="archiveWin" aria-hidden="true">
-        <div class="fw archive-win" role="dialog" aria-modal="true" aria-labelledby="awTitle">
-            <button type="button" class="fw-x" aria-label="Close the archive">&times;</button>
-            <header class="fw-head">
-                <p class="fw-eyebrow"><i aria-hidden="true"></i>Card catalogue</p>
-                <h2 id="awTitle">The Archive</h2>
-                <p class="fw-sub">Long-term work, coursework and experiments. Open any card for its full case file.</p>
-                <div class="fw-tools">
-                    <div class="aw-tabs" role="tablist" aria-label="Archive categories" id="archiveTabs">
-                        <button type="button" class="archive-tab" role="tab" data-cat="all" aria-selected="true">All <span class="count"></span></button>
-                        <button type="button" class="archive-tab" role="tab" data-cat="longterm" aria-selected="false" tabindex="-1">Long-Term <span class="count"></span></button>
-                        <button type="button" class="archive-tab" role="tab" data-cat="academic" aria-selected="false" tabindex="-1">Academic <span class="count"></span></button>
-                        <button type="button" class="archive-tab" role="tab" data-cat="casual" aria-selected="false" tabindex="-1">Casual <span class="count"></span></button>
-                    </div>
-                    <label class="fw-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="archiveFind" placeholder="Search projects…" aria-label="Search the archive" autocomplete="off"></label>
-                </div>
-            </header>
-            <div class="fw-body">
-                <ol class="aw-list" id="archiveList"></ol>
-                <p class="aw-empty" id="archiveEmpty" hidden>No project matches that search.</p>
-            </div>
-        </div>
     </div>
 
     <!-- ═══════════ MY BADGES (Credly badges, served locally) ═══════════ -->
@@ -510,8 +374,7 @@
         <div class="modal badge-modal" role="dialog" aria-modal="true" aria-labelledby="badgeTitle">
             <button class="modal-close" id="badgeClose" aria-label="Close badges">&times;</button>
             <header class="bm-head">
-                <svg class="bm-flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
-                <span class="chapter">Credentials</span>
+                <span class="eyebrow">Credentials</span>
                 <h2 id="badgeTitle">My Badges</h2>
                 <p class="bm-sub" id="badgeSub"></p>
                 <div class="bm-filters" id="badgeFilters" role="tablist" aria-label="Filter badges by issuer"></div>
@@ -523,13 +386,14 @@
         </div>
     </div>
 
-    <div class="modal-overlay time-exempt" id="projectModal" aria-hidden="true">
+    <!-- ═══════════ THE CASE FILE ═══════════ -->
+    <div class="modal-overlay" id="projectModal" aria-hidden="true">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <svg class="modal-watermark" viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-gear-line"/></svg>
             <button class="modal-close" id="modalClose" aria-label="Close case file">&times;</button>
             <div class="modal-body" id="modalBody">
+                <p class="vg-fold" aria-hidden="true"><i></i><span>scroll up past the top to fold it away</span></p>
                 <header class="modal-head vg-head">
-                    <div class="modal-emblem"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kc-mark-line"/></svg><span id="modalGlyph"></span></div>
+                    <div class="modal-emblem"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#lt-rings"/></svg><span id="modalGlyph"></span></div>
                     <div class="vg-head-text">
                         <p class="vg-crumb"><span>Projects</span><i aria-hidden="true">›</i><span id="modalCategory"></span></p>
                         <h3 class="modal-title" id="modalTitle"></h3>
@@ -539,40 +403,44 @@
                 <nav class="vg-bar" id="vgBar" aria-label="Case file sections">
                     <span class="vg-bar-id" aria-hidden="true"><b id="vgBarGlyph"></b><span id="vgBarTitle"></span></span>
                     <div class="vg-bar-links">
-                        <button type="button" class="mtab active" data-tab="media" aria-current="true"><i aria-hidden="true">◆</i>Live Demo</button>
-                        <button type="button" class="mtab" data-tab="overview" aria-current="false"><i aria-hidden="true">I</i>About</button>
-                        <button type="button" class="mtab" data-tab="architecture" aria-current="false"><i aria-hidden="true">II</i>Architecture</button>
-                        <button type="button" class="mtab" data-tab="stack" aria-current="false"><i aria-hidden="true">III</i>Tech Stack</button>
-                        <button type="button" class="mtab" data-tab="timeline" aria-current="false"><i aria-hidden="true">IV</i>Timeline</button>
-                        <span class="vg-ind" id="vgInd" aria-hidden="true"><b></b></span>
+                        <button type="button" class="mtab active" data-tab="media" aria-current="true">Live Demo</button>
+                        <button type="button" class="mtab" data-tab="overview" aria-current="false">About</button>
+                        <button type="button" class="mtab" data-tab="architecture" aria-current="false">Architecture</button>
+                        <button type="button" class="mtab" data-tab="stack" aria-current="false">Tech Stack</button>
+                        <button type="button" class="mtab" data-tab="timeline" aria-current="false">Timeline</button>
+                        <span class="vg-ind" id="vgInd" aria-hidden="true"></span>
                     </div>
                     <span class="vg-bar-track" aria-hidden="true"><i id="drFill"></i></span>
                 </nav>
                 <div class="vg-content" id="vgContent"></div>
             </div>
-            <nav class="vg-dial" id="vgDial" aria-label="Chapter dial">
-                <svg class="vg-dial-face" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="t" r="44"/><circle class="f" id="vgDialArc" r="44" pathLength="100"/><circle class="i" r="36"/><g class="vg-dial-hand" id="vgDialHand"><path d="M0 6 L-1.6 0 L0 -30 L1.6 0 Z"/><circle r="3.4"/></g></svg>
-                <b class="vg-dial-n" id="vgDialN" aria-hidden="true">◆</b>
-                <button type="button" class="vg-dt" data-tab="media" data-label="Live Demo" style="--a:0deg" aria-label="Go to Live Demo"><i></i></button>
-                <button type="button" class="vg-dt" data-tab="overview" data-label="About" style="--a:72deg" aria-label="Go to About"><i></i></button>
-                <button type="button" class="vg-dt" data-tab="architecture" data-label="Architecture" style="--a:144deg" aria-label="Go to Architecture"><i></i></button>
-                <button type="button" class="vg-dt" data-tab="stack" data-label="Tech Stack" style="--a:216deg" aria-label="Go to Tech Stack"><i></i></button>
-                <button type="button" class="vg-dt" data-tab="timeline" data-label="Timeline" style="--a:288deg" aria-label="Go to Timeline"><i></i></button>
-            </nav>
         </div>
     </div>
 
-    <!-- Back to top -->
+    <aside class="surface-note glass" id="surfaceNote" hidden aria-live="polite">
+        <button type="button" class="fw-x" aria-label="Back to the surface">&times;</button>
+        <p class="rm-k">under the surface</p>
+        <p class="sn-text"></p>
+    </aside>
+
     <button class="back-to-top" id="backToTop" aria-label="Back to top">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <script src="theme.js"></script>
+    <script src="hours.js"></script>
     <script src="projects.js"></script>
     <script src="credly.js"></script>
     <script src="viz.js"></script>
-    <script src="shadows.js"></script>
-    <script src="clockwork.js"></script>
+    <script src="memory.js"></script>
+    <script src="signal.js"></script>
+    <script src="lake.js"></script>
+    <script src="ambience.js"></script>
+    <script src="rooms.js"></script>
+    <script src="lily.js"></script>
+    <script src="tea.js"></script>
+    <script src="journals.js"></script>
+    <script src="porch.js"></script>
+    <script src="crane.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
